@@ -191,7 +191,7 @@ const settings = { mode: "draw", questionDuration: 15, resultDisplayDuration: 4 
 
 test("draw and guess rounds get their own timings", () => {
   const { rounds } = buildDrawRounds(words);
-  assert.equal(getQuestionDuration(settings, rounds[0]), 50);
+  assert.equal(getQuestionDuration(settings, rounds[0]), 80);
   assert.equal(getResultDisplayDuration(settings, rounds[0]), 0);
   assert.equal(getQuestionDuration(settings, rounds[1]), DRAW_GUESS_SECONDS);
   assert.equal(getResultDisplayDuration(settings, rounds[1]), 10);
