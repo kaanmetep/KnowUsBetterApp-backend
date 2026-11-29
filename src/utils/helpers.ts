@@ -346,7 +346,7 @@ const SCALE_QUESTION_DURATION = 20;
 const SCALE_RESULT_DISPLAY_DURATION = 7;
 // draw: a word to draw (the app has a "done" button for whoever finishes
 // early), then the partner's drawing to guess while it replays.
-const DRAW_DRAW_DURATION = 50;
+const DRAW_DRAW_DURATION = 80;
 const DRAW_GUESS_DURATION = DRAW_GUESS_SECONDS;
 // Nothing to show after drawing; guessing starts right away.
 const DRAW_DRAW_RESULT_DURATION = 0;
