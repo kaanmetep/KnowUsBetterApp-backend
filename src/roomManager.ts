@@ -19,8 +19,11 @@ const ROOM_CLOSED_TTL = 6 * 3600;
 
 // Room TTL (Time To Live) - 3 hours (10800 seconds)
 const ROOM_TTL = 10800;
-// A room mapping is extended at most this often (it lives ROOM_TTL), see saveRoom.
+// A room mapping is extended at most this often, see saveRoom. It lives that
+// much longer than its room, so a mapping last extended up to MAPPING_REFRESH_MS
+// before the room's latest save still outlives the room.
 const MAPPING_REFRESH_MS = 30 * 60 * 1000;
+const MAPPING_TTL = ROOM_TTL + MAPPING_REFRESH_MS / 1000;
 const MAPPING_PRUNE_AT = 20_000;
 
 export class RoomManager {
@@ -94,10 +97,12 @@ export class RoomManager {
    * keys and nothing needs them written in one step, and MULTI/EXEC are two
    * more commands on every save, which Redis Cloud counts against the plan.
    *
-   * The mappings get the room's TTL when they're created (create, join,
-   * reclaim), so they only need extending once in a while, not on each of the
-   * many saves of a game: at most every MAPPING_REFRESH_MS per mapping, from
-   * this process's memory. Another process or a restart just refreshes again.
+   * The mappings get MAPPING_TTL (the room's TTL plus the refresh interval)
+   * when they're created (create, join, reclaim), so they only need extending
+   * once in a while, not on each of the many saves of a game: at most every
+   * MAPPING_REFRESH_MS per mapping, from this process's memory. The extra TTL
+   * keeps a mapping alive at least as long as its room. Another process or a
+   * restart just refreshes again.
    */
   private async saveRoom(room: Room): Promise<void> {
     const now = Date.now();
@@ -107,7 +112,7 @@ export class RoomManager {
     for (const player of room.players) {
       const last = this.mappingRefreshedAt.get(player.id);
       if (last !== undefined && now - last < MAPPING_REFRESH_MS) continue;
-      pipeline.expire(this.getPlayerRoomKey(player.id), ROOM_TTL);
+      pipeline.expire(this.getPlayerRoomKey(player.id), MAPPING_TTL);
       this.markMappingFresh(player.id, now);
     }
     // A failed or interrupted save may not have extended them: forget the
@@ -215,7 +220,7 @@ export class RoomManager {
         "NX"
       );
       if (created === "OK") {
-        await redis.setex(this.getPlayerRoomKey(socketId), ROOM_TTL, room.roomCode);
+        await redis.setex(this.getPlayerRoomKey(socketId), MAPPING_TTL, room.roomCode);
         this.markMappingFresh(socketId);
         return room;
       }
@@ -287,7 +292,7 @@ export class RoomManager {
 
     room.players.push(player);
 
-    await redis.setex(this.getPlayerRoomKey(socketId), ROOM_TTL, roomCode);
+    await redis.setex(this.getPlayerRoomKey(socketId), MAPPING_TTL, roomCode);
     this.markMappingFresh(socketId);
     await this.saveRoom(room);
 
@@ -428,7 +433,7 @@ export class RoomManager {
     await redis
       .multi()
       .del(this.getPlayerRoomKey(oldSocketId))
-      .setex(this.getPlayerRoomKey(newSocketId), ROOM_TTL, roomCode)
+      .setex(this.getPlayerRoomKey(newSocketId), MAPPING_TTL, roomCode)
       .exec();
     this.markMappingFresh(newSocketId);
     await this.saveRoom(room);

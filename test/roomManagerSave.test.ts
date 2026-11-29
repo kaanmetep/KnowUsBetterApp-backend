@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 
 const url = process.env.REDIS_TEST_URL;
 const ROOM_TTL = 10800;
+const MAPPING_TTL = ROOM_TTL + 30 * 60; // a mapping outlives its room by the refresh interval
 
 if (!url) {
   test("roomManager saves (skipped: set REDIS_TEST_URL)", { skip: true }, () => {});
@@ -39,8 +40,8 @@ if (!url) {
     assert.ok(near(await ttl(`room:${code}`), ROOM_TTL));
     assert.equal(await redis.get("playerRoom:sockA1"), code);
     assert.equal(await redis.get("playerRoom:sockB1"), code);
-    assert.ok(near(await ttl("playerRoom:sockA1"), ROOM_TTL));
-    assert.ok(near(await ttl("playerRoom:sockB1"), ROOM_TTL));
+    assert.ok(near(await ttl("playerRoom:sockA1"), MAPPING_TTL));
+    assert.ok(near(await ttl("playerRoom:sockB1"), MAPPING_TTL));
   });
 
   test("saves write the room every time but skip fresh mappings, then refresh after 30 min", async () => {
@@ -62,8 +63,8 @@ if (!url) {
     Date.now = () => realNow() + 31 * 60 * 1000;
     await rm.updateRoom((await rm.getRoom(code))!);
     Date.now = realNow;
-    assert.ok(near(await ttl("playerRoom:sockA2"), ROOM_TTL), "extended after the interval");
-    assert.ok(near(await ttl("playerRoom:sockB2"), ROOM_TTL));
+    assert.ok(near(await ttl("playerRoom:sockA2"), MAPPING_TTL), "extended after the interval");
+    assert.ok(near(await ttl("playerRoom:sockB2"), MAPPING_TTL));
   });
 
   test("after a save fails, the next one extends the mappings again", async () => {
@@ -81,7 +82,23 @@ if (!url) {
     assert.ok((await ttl("playerRoom:sockA6")) <= 100, "the failed save extended nothing");
     await rm.updateRoom((await rm.getRoom(code))!);
     Date.now = realNow;
-    assert.ok(near(await ttl("playerRoom:sockA6"), ROOM_TTL), "the next save did");
+    assert.ok(near(await ttl("playerRoom:sockA6"), MAPPING_TTL), "the next save did");
+  });
+
+  test("a mapping never expires before its room", async () => {
+    const code = await roomOfTwo("sockA7", "sockB7");
+    // The worst case: the mapping was last extended 29 min ago (as far as this
+    // process knows), so a save now skips it while giving the room its full TTL.
+    for (const key of ["playerRoom:sockA7", "playerRoom:sockB7"]) {
+      await redis.expire(key, (await ttl(key)) - 29 * 60);
+    }
+    Date.now = () => realNow() + 29 * 60 * 1000;
+    await rm.updateRoom((await rm.getRoom(code))!);
+    Date.now = realNow;
+    const room = await ttl(`room:${code}`);
+    assert.ok(near(room, ROOM_TTL));
+    assert.ok((await ttl("playerRoom:sockA7")) >= room, "mapping lasts at least as long as the room");
+    assert.ok((await ttl("playerRoom:sockB7")) >= room);
   });
 
   test("a save doesn't bring back a mapping that was deleted", async () => {
@@ -100,7 +117,7 @@ if (!url) {
     assert.ok(moved);
     assert.equal(await redis.exists("playerRoom:sockB4"), 0);
     assert.equal(await redis.get("playerRoom:sockB4new"), code);
-    assert.ok(near(await ttl("playerRoom:sockB4new"), ROOM_TTL));
+    assert.ok(near(await ttl("playerRoom:sockB4new"), MAPPING_TTL));
     assert.ok(moved!.room.players.some((p) => p.id === "sockB4new"));
     assert.equal(await rm.getPlayerRoom("sockB4new"), code);
   });
