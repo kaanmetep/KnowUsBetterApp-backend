@@ -110,11 +110,21 @@ export class RoomManager {
       pipeline.expire(this.getPlayerRoomKey(player.id), ROOM_TTL);
       this.markMappingFresh(player.id, now);
     }
-    const results = await pipeline.exec();
+    // A failed or interrupted save may not have extended them: forget the
+    // marks so the next save tries again.
+    const forget = () => {
+      for (const player of room.players) this.mappingRefreshedAt.delete(player.id);
+    };
+    let results;
+    try {
+      results = await pipeline.exec();
+    } catch (error) {
+      forget();
+      throw error;
+    }
     const failed = results?.find(([error]) => error)?.[0];
     if (failed) {
-      // Don't trust what this save may not have written.
-      for (const player of room.players) this.mappingRefreshedAt.delete(player.id);
+      forget();
       throw failed;
     }
   }

@@ -66,6 +66,24 @@ if (!url) {
     assert.ok(near(await ttl("playerRoom:sockB2"), ROOM_TTL));
   });
 
+  test("after a save fails, the next one extends the mappings again", async () => {
+    const code = await roomOfTwo("sockA6", "sockB6");
+    await redis.expire("playerRoom:sockA6", 100);
+    const realPipeline = redis.pipeline.bind(redis);
+    (redis as any).pipeline = () => {
+      const p = realPipeline();
+      p.exec = () => Promise.reject(new Error("connection lost")) as any;
+      return p;
+    };
+    Date.now = () => realNow() + 31 * 60 * 1000; // due for a refresh
+    await assert.rejects(rm.updateRoom((await rm.getRoom(code))!), /connection lost/);
+    (redis as any).pipeline = realPipeline;
+    assert.ok((await ttl("playerRoom:sockA6")) <= 100, "the failed save extended nothing");
+    await rm.updateRoom((await rm.getRoom(code))!);
+    Date.now = realNow;
+    assert.ok(near(await ttl("playerRoom:sockA6"), ROOM_TTL), "the next save did");
+  });
+
   test("a save doesn't bring back a mapping that was deleted", async () => {
     const code = await roomOfTwo("sockA3", "sockB3");
     await redis.del("playerRoom:sockB3");
