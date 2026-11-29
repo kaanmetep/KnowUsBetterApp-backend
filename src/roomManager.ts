@@ -19,6 +19,9 @@ const ROOM_CLOSED_TTL = 6 * 3600;
 
 // Room TTL (Time To Live) - 3 hours (10800 seconds)
 const ROOM_TTL = 10800;
+// A room mapping is extended at most this often (it lives ROOM_TTL), see saveRoom.
+const MAPPING_REFRESH_MS = 30 * 60 * 1000;
+const MAPPING_PRUNE_AT = 20_000;
 
 export class RoomManager {
   constructor() {
@@ -86,19 +89,50 @@ export class RoomManager {
   }
 
   /**
-   * Writes the room and extends its players' room mappings along with it, so
-   * a long session in one room can't outlive the mappings.
+   * Writes the room and keeps its players' room mappings from expiring before
+   * it. A plain pipeline, not MULTI: the room and the mappings are separate
+   * keys and nothing needs them written in one step, and MULTI/EXEC are two
+   * more commands on every save, which Redis Cloud counts against the plan.
+   *
+   * The mappings get the room's TTL when they're created (create, join,
+   * reclaim), so they only need extending once in a while, not on each of the
+   * many saves of a game: at most every MAPPING_REFRESH_MS per mapping, from
+   * this process's memory. Another process or a restart just refreshes again.
    */
   private async saveRoom(room: Room): Promise<void> {
+    const now = Date.now();
     const pipeline = redis
-      .multi()
+      .pipeline()
       .setex(this.getRoomKey(room.roomCode), ROOM_TTL, JSON.stringify(room));
     for (const player of room.players) {
+      const last = this.mappingRefreshedAt.get(player.id);
+      if (last !== undefined && now - last < MAPPING_REFRESH_MS) continue;
       pipeline.expire(this.getPlayerRoomKey(player.id), ROOM_TTL);
+      this.markMappingFresh(player.id, now);
     }
     const results = await pipeline.exec();
     const failed = results?.find(([error]) => error)?.[0];
-    if (failed) throw failed;
+    if (failed) {
+      // Don't trust what this save may not have written.
+      for (const player of room.players) this.mappingRefreshedAt.delete(player.id);
+      throw failed;
+    }
+  }
+
+  /** When this process last gave a socket's room mapping the full TTL. */
+  private readonly mappingRefreshedAt = new Map<string, number>();
+  private lastMappingPrune = 0;
+
+  private markMappingFresh(socketId: string, now = Date.now()): void {
+    this.mappingRefreshedAt.set(socketId, now);
+    // Entries older than the refresh interval are useless; drop them now and
+    // then (at most once a minute) so the map stays the size of the active players.
+    if (this.mappingRefreshedAt.size > MAPPING_PRUNE_AT && now - this.lastMappingPrune > 60_000) {
+      this.lastMappingPrune = now;
+      for (const [id, at] of this.mappingRefreshedAt) {
+        if (now - at >= MAPPING_REFRESH_MS) this.mappingRefreshedAt.delete(id);
+      }
+    }
   }
 
   // Create a new room
@@ -172,6 +206,7 @@ export class RoomManager {
       );
       if (created === "OK") {
         await redis.setex(this.getPlayerRoomKey(socketId), ROOM_TTL, room.roomCode);
+        this.markMappingFresh(socketId);
         return room;
       }
     }
@@ -243,6 +278,7 @@ export class RoomManager {
     room.players.push(player);
 
     await redis.setex(this.getPlayerRoomKey(socketId), ROOM_TTL, roomCode);
+    this.markMappingFresh(socketId);
     await this.saveRoom(room);
 
     return { success: true, player, room };
@@ -384,6 +420,7 @@ export class RoomManager {
       .del(this.getPlayerRoomKey(oldSocketId))
       .setex(this.getPlayerRoomKey(newSocketId), ROOM_TTL, roomCode)
       .exec();
+    this.markMappingFresh(newSocketId);
     await this.saveRoom(room);
     await this.setSeatOwner(roomCode, appUserId, newSocketId);
     return { room, renames };
