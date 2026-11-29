@@ -8,10 +8,12 @@ import { DRAWING_ID } from "../utils/draw.js";
  * is a few KB. Here each drawing has its own key, and the apps fetch them
  * with an acknowledged request, which never goes through the stream.
  *
- * Long enough to look through the finish screen's gallery after the game; the
- * apps keep their own copy afterwards.
+ * Long enough for a game (8 short rounds), its finish screen's gallery and an
+ * app restart mid-game; the apps keep their own copy once fetched, and a
+ * report copies the drawing into itself. Kept short because Redis refuses
+ * writes when full (noeviction), and drawings are its only bulky keys.
  */
-const DRAWING_TTL_SECONDS = 2 * 60 * 60;
+const DRAWING_TTL_SECONDS = 45 * 60;
 const MAX_IDS_PER_REQUEST = 40;
 
 const key = (id: string) => `drawing:${id}`;
