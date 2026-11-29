@@ -17,11 +17,16 @@ import {
   deviceOf,
   isLocalRoom,
   advancesManually,
-  LOCAL_UNTIMED_FALLBACK_SECONDS,
   MANUAL_ADVANCE_FALLBACK_SECONDS,
-  localRoundSeconds,
   makeLocalPartner,
 } from "./localPlay.js";
+import {
+  applyRoundTiming,
+  roundSeconds,
+  secondsUntil,
+  startPartnerCountdown,
+  timingPayload,
+} from "./roundTiming.js";
 import {
   CreateRoomData,
   JoinRoomData,
@@ -809,8 +814,6 @@ function notifyCoinsSpent(appUserId: string, newBalance: number): void {
 // Apps send their own (possibly blank) answer when their timer runs out, so
 // the server timer only closes rounds where an app stopped responding.
 const ROUND_GRACE_SECONDS = 8;
-// The first question appears after the app's start countdown.
-const FIRST_ROUND_EXTRA_SECONDS = 5;
 /** Stored for a player who never answered: never matches, grades as wrong, shows as "—". */
 const NO_ANSWER = "";
 
@@ -972,10 +975,17 @@ async function deliverDailyAnalysis(daily: DailyAnalysisStart): Promise<void> {
   try {
     const { report } = await writeDailyAnalysis(supabaseAdmin, daily.id);
     emitDailyAnalysisUpdate(socketIds, appUserIds, { id: daily.id, status: "ready", report });
-    // Players still on the results screen see it there; the others get a push.
-    const away = appUserIds.filter(
-      (id) => !findSocketByUserId(id, io, userSockets)?.rooms.has(daily.roomCode),
-    );
+    // Players reading it right now see it there; everyone else gets a push.
+    // Newer apps say whether the report is on screen in the foreground;
+    // older ones only show it on the results screen, so being in the room
+    // is the best guess for them.
+    const away = appUserIds.filter((id) => {
+      const socket = findSocketByUserId(id, io, userSockets);
+      if (!socket) return true;
+      const watching = socket.data.watchingDailyAnalysis;
+      if (watching !== undefined) return watching !== daily.id;
+      return !socket.rooms.has(daily.roomCode);
+    });
     if (away.length) await pushDailyAnalysisReady(supabaseAdmin, away, daily.id);
   } catch (error) {
     console.error(`❌ Daily analysis ${daily.id} failed:`, error);
@@ -1007,8 +1017,8 @@ function withoutOpenAnswers(room: Room): Room {
   };
 }
 
-function newRound(room: Room, question: Question): QuestionRound {
-  return {
+function newRound(room: Room, question: Question, isFirstRound = false): QuestionRound {
+  const round: QuestionRound = {
     question,
     answers: Object.fromEntries(
       room.players.slice(0, 2).map((player) => [player.id, null]),
@@ -1017,6 +1027,8 @@ function newRound(room: Room, question: Question): QuestionRound {
     status: "waiting_answers",
     startedAt: Date.now(),
   };
+  applyRoundTiming(room, round, isFirstRound);
+  return round;
 }
 
 function clearRoundTimer(roomCode: string): void {
@@ -1030,18 +1042,11 @@ function scheduleRoundTimeout(
   round: QuestionRound,
   isFirstRound: boolean,
 ): void {
-  const questionSeconds = getQuestionDuration(room.settings, round.question);
-  // Draw It on one phone: guessing has no clock, this only catches a phone
-  // that was put down mid-game.
-  const untimed = isLocalRoom(room) && round.question.drawIt?.phase === "guess";
-  const seconds =
-    (untimed
-      ? LOCAL_UNTIMED_FALLBACK_SECONDS
-      : isLocalRoom(room)
-        ? localRoundSeconds(questionSeconds)
-        : questionSeconds) +
-    ROUND_GRACE_SECONDS +
-    (isFirstRound ? FIRST_ROUND_EXTRA_SECONDS : 0);
+  // Apps send their blanks at `closesAt`; the grace covers a slow network.
+  const closesAt =
+    round.closesAt ??
+    (round.startedAt ?? Date.now()) + roundSeconds(room, round.question, isFirstRound) * 1000;
+  const seconds = Math.max(0, (closesAt - Date.now()) / 1000) + ROUND_GRACE_SECONDS;
   clearRoundTimer(room.roomCode);
   roundTimers.set(
     room.roomCode,
@@ -1343,6 +1348,7 @@ async function completeRound(
         currentQuestionIndex: upcoming.index,
         totalQuestions: room.questions.length,
         duration: getQuestionDuration(room.settings, upcoming.question),
+        ...timingPayload(room, upcoming.question),
       },
     }),
     playerAnswers: room.players.map((player) => ({
@@ -1377,7 +1383,13 @@ async function advanceRound(
   startedAt: number | undefined,
 ): Promise<void> {
   type Outcome =
-    | { kind: "next"; room: Room; round: QuestionRound; skipped: string[] }
+    | {
+        kind: "next";
+        room: Room;
+        round: QuestionRound;
+        skipped: string[];
+        countdownEnd: number | null;
+      }
     | { kind: "cancelled"; room: Room | null }
     | { kind: "finish" };
 
@@ -1430,8 +1442,14 @@ async function advanceRound(
           skipped.push(guesserId);
         }
       }
+      // Whoever is left has someone waiting on them: their countdown starts now.
+      // (Set before the round timer is scheduled below, so no reschedule needed.)
+      const countdownEnd =
+        skipped.length > 0
+          ? (startPartnerCountdown(room, room.currentRound)?.closesAt ?? null)
+          : null;
       await roomManager.updateRoom(room);
-      return { kind: "next", room, round: room.currentRound, skipped };
+      return { kind: "next", room, round: room.currentRound, skipped, countdownEnd };
     },
   );
   if (!outcome) return;
@@ -1450,13 +1468,14 @@ async function advanceRound(
     return;
   }
 
-  const { room, round, skipped } = outcome;
+  const { room, round, skipped, countdownEnd } = outcome;
   io.to(roomCode).emit("next-question", {
     question: round.question,
     currentQuestionIndex: room.currentQuestionIndex,
     totalQuestions: room.questions.length,
     serverTime: round.startedAt ?? Date.now(),
     duration: getQuestionDuration(room.settings, round.question),
+    ...timingPayload(room, round.question),
   });
   for (const playerId of skipped) {
     const partner = room.players.find((p) => p.id !== playerId);
@@ -1464,6 +1483,10 @@ async function advanceRound(
       io.to(partner.id).emit("player-answered", {
         playerId,
         playerName: room.players.find((p) => p.id === playerId)?.name,
+        ...(countdownEnd !== null && {
+          countdownSeconds: secondsUntil(countdownEnd),
+          closesAt: countdownEnd,
+        }),
       });
     }
   }
@@ -1564,6 +1587,7 @@ async function finishGame(roomCode: string): Promise<void> {
  */
 const STALE_GAME_MS = parseInt(process.env.STALE_GAME_MS || "600000", 10);
 const STALE_SWEEP_INTERVAL_MS = parseInt(process.env.STALE_SWEEP_INTERVAL_MS || "60000", 10);
+const STALE_PAST_CLOSE_MS = 2 * 60_000;
 
 /** Cancels games left `playing` with no live round timer anywhere. */
 async function sweepStaleGames(): Promise<void> {
@@ -1572,7 +1596,15 @@ async function sweepStaleGames(): Promise<void> {
   for (const room of await roomManager.getAllRooms()) {
     if (room.status !== "playing") continue;
     const startedAt = room.currentRound?.startedAt;
-    if (typeof startedAt !== "number" || now - startedAt < STALE_GAME_MS) continue;
+    if (typeof startedAt !== "number") continue;
+    // A round may stay open longer than STALE_GAME_MS on purpose (one phone,
+    // no clock): stale only once it's well past its own close.
+    const closesAt = room.currentRound?.closesAt;
+    const limit = Math.max(
+      STALE_GAME_MS,
+      typeof closesAt === "number" ? closesAt - startedAt + STALE_PAST_CLOSE_MS : 0,
+    );
+    if (now - startedAt < limit) continue;
     const reset = await roomManager.withRoomLock(room.roomCode, async () => {
       const fresh = await roomManager.getRoom(room.roomCode);
       if (fresh?.status !== "playing" || fresh.currentRound?.startedAt !== startedAt) return null;
@@ -2187,6 +2219,13 @@ io.on(
       if (typeof ack === "function") ack();
     });
 
+    // Whether the "report ready" push is needed: only an app showing that
+    // report in the foreground doesn't get one.
+    socket.on("daily-analysis-watching", (data) => {
+      const id = data?.id;
+      socket.data.watchingDailyAnalysis = typeof id === "string" && id ? id : null;
+    });
+
     socket.on("get-room", async ({ roomCode }: GetRoomData) => {
       try {
         let room =
@@ -2585,7 +2624,7 @@ io.on(
             latest.matchScore = 0;
             latest.totalQuestionsAnswered = 0;
             latest.players.forEach((p) => (p.hasAnswered = false));
-            latest.currentRound = newRound(latest, questions[0]);
+            latest.currentRound = newRound(latest, questions[0], true);
             await roomManager.updateRoom(latest);
             return { room: latest, round: latest.currentRound };
           });
@@ -2622,6 +2661,7 @@ io.on(
             totalQuestions: questions.length,
             serverTime: started.round.startedAt ?? Date.now(),
             duration: getQuestionDuration(started.room.settings, started.round.question),
+            ...timingPayload(started.room, started.round.question),
           });
           scheduleRoundTimeout(started.room, started.round, true);
           trackGameStarted(socket, appUserId, started.room, {
@@ -2850,6 +2890,10 @@ io.on(
               allAnswered: boolean;
               playerName?: string;
               startedAt?: number;
+              /** The partner's clock: when the round now closes, and whether that moved. */
+              countdown: { closesAt: number; moved: boolean } | null;
+              room: Room;
+              round: QuestionRound;
             } | null;
             try {
               saved = await roomManager.withRoomLock(roomCode, async () => {
@@ -2870,11 +2914,15 @@ io.on(
                 round.answers[actorId] = playerAnswer;
                 const player = lockedRoom.players.find((p) => p.id === actorId);
                 if (player) player.hasAnswered = true;
+                const countdown = startPartnerCountdown(lockedRoom, round);
                 await roomManager.updateRoom(lockedRoom);
                 return {
                   allAnswered: Object.values(round.answers).every((a) => a !== null),
                   playerName: player?.name,
                   startedAt: round.startedAt,
+                  countdown,
+                  room: lockedRoom,
+                  round,
                 };
               });
             } catch (error) {
@@ -2887,9 +2935,17 @@ io.on(
             }
             if (!saved) return;
 
+            if (saved.countdown?.moved) {
+              scheduleRoundTimeout(saved.room, saved.round, false);
+            }
             socket.to(roomCode).emit("player-answered", {
               playerId: actorId,
               playerName: saved.playerName,
+              // Newer apps start the clock for whoever is left.
+              ...(saved.countdown && {
+                countdownSeconds: secondsUntil(saved.countdown.closesAt),
+                closesAt: saved.countdown.closesAt,
+              }),
             });
 
             if (saved.allAnswered) {

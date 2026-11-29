@@ -108,6 +108,13 @@ export interface QuestionRound {
   status: "waiting_answers" | "completed";
   /** Server time the round was sent out; tells apart rounds of the same question in replays. */
   startedAt?: number;
+  /**
+   * No clock until the partner has answered (see roundTiming). Unset on
+   * timed rounds (trivia, Draw It) and on rounds stored before it existed.
+   */
+  untimed?: boolean;
+  /** Server time the round closes with blanks for whoever hasn't answered (before the grace). */
+  closesAt?: number;
 }
 
 export interface Player {

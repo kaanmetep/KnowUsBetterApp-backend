@@ -15,16 +15,18 @@ let claudeMode: Mode = "ok";
 let claudeCalls = 0;
 let openaiCalls = 0;
 
+/** What the model returns (report v2). */
 const REPORT = {
   headline: "Aynı şeyi farklı dillerde istiyorsunuz",
-  summary: "Özet.",
-  insights: [
-    { title: "Bir", text: "Metin bir." },
-    { title: "İki", text: "Metin iki." },
-    { title: "Üç", text: "Metin üç." },
+  story: "Hikâye.",
+  reads: [
+    { name: "Zeynep", line: "Zeynep satırı." },
+    { name: "Kaan", line: "Kaan satırı." },
   ],
-  blindSpot: "Kör nokta.",
-  verdict: "Hüküm.",
+  care: [
+    { name: "Zeynep", items: ["Zeynep bir.", "Zeynep iki."] },
+    { name: "Kaan", items: ["Kaan bir."] },
+  ],
 };
 
 const server = http.createServer((req, res) => {
@@ -229,4 +231,51 @@ test("without an Anthropic key nothing is paused and OpenAI writes everything", 
   const report = await daily.generateReport(row([2, 2]), [], []);
   assert.equal(report.headline, "openai");
   assert.equal(claudeCalls, 0);
+});
+
+test("the report keeps the players' order and fills the fields older apps draw", () => {
+  const report = daily.parseReport(JSON.stringify(REPORT), ["Kaan", "Zeynep"]);
+  assert.equal(report.version, 2);
+  assert.deepEqual(
+    report.reads?.map((r) => r.name),
+    ["Kaan", "Zeynep"],
+  );
+  assert.equal(report.summary, "Hikâye.");
+  assert.deepEqual(report.insights, [
+    { title: "Kaan", text: "Kaan satırı." },
+    { title: "Zeynep", text: "Zeynep satırı." },
+  ]);
+  assert.deepEqual(
+    report.care?.map((c) => c.name),
+    ["Kaan", "Zeynep"],
+  );
+  assert.equal(report.blindSpot, "Kaan: Kaan bir.\n\nZeynep: Zeynep bir. Zeynep iki.");
+  assert.throws(() => daily.parseReport(JSON.stringify({ ...REPORT, care: [] }), ["Kaan", "Zeynep"]));
+  assert.throws(() => daily.parseReport(JSON.stringify({ ...REPORT, story: "" }), ["Kaan", "Zeynep"]));
+});
+
+test("a question either player left blank never reaches the AI", () => {
+  const round = (a: unknown, b: unknown, text = "Q") => ({
+    question: { text_en: text, text_tr: text, questionType: typeof a === "string" ? "text" : "choice" },
+    isMatched: false,
+    isScored: true,
+    playerAnswers: [
+      { playerName: "Kaan", answer: a },
+      { playerName: "Zeynep", answer: b },
+    ],
+  });
+  const rounds = [
+    round("her gün beraber uyanmak", "", "Blank"),
+    round("daha geç kalkmak", "daha erken kalkmak", "Typed"),
+    round({ en: "Tidy", tr: "Toplu" }, null, "Skipped"),
+    round({ en: "Tidy", tr: "Toplu" }, { en: "Messy", tr: "Dağınık" }, "Chosen"),
+    round("gizli", "[[hidden]]", "Hidden"),
+  ] as any[];
+  assert.deepEqual(
+    daily.answeredRounds(rounds).map((r) => r.question.text_en),
+    ["Typed", "Chosen"],
+  );
+  const message = daily.buildUserMessage({ ...row([2, 2]), rounds }, [], []);
+  assert.ok(!message.includes("Blank") && !message.includes("Skipped") && !message.includes("Hidden"));
+  assert.ok(message.includes("Typed") && message.includes("Chosen"));
 });

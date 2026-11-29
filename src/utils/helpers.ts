@@ -34,6 +34,12 @@ export interface SocketData {
    * yet, so that socket can still look connected.
    */
   reportedDrop?: { previousSocketId?: string };
+  /**
+   * The daily analysis whose report this app has on screen, in the
+   * foreground; null when it shows none. Undefined on builds before 1.0.18,
+   * which don't say.
+   */
+  watchingDailyAnalysis?: string | null;
 }
 
 export interface ServerToClientEvents {
@@ -209,6 +215,8 @@ export interface ClientToServerEvents {
   "join-room": (data: JoinRoomData) => void;
   "get-room": (data: GetRoomData) => void;
   "app-ping": (ack?: () => void) => void;
+  /** 1.0.18+: the report on screen (foreground only), or null. */
+  "daily-analysis-watching": (data: { id: string | null }) => void;
   "leave-room": (data: { roomCode: string }) => void;
   /**
    * `appUserId` pays for the category when the socket isn't registered yet.
@@ -346,7 +354,7 @@ const SCALE_QUESTION_DURATION = 20;
 const SCALE_RESULT_DISPLAY_DURATION = 7;
 // draw: a word to draw (the app has a "done" button for whoever finishes
 // early), then the partner's drawing to guess while it replays.
-const DRAW_DRAW_DURATION = 50;
+const DRAW_DRAW_DURATION = 80;
 const DRAW_GUESS_DURATION = DRAW_GUESS_SECONDS;
 // Nothing to show after drawing; guessing starts right away.
 const DRAW_DRAW_RESULT_DURATION = 0;
