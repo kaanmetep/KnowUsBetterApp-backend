@@ -85,6 +85,7 @@ import { healthRateLimiter } from "./middleware/rateLimiter.js";
 import { createRevenueCatWebhookRouter } from "./routes/revenueCatWebhook.js";
 import { createIdentityRouter } from "./routes/identity.js";
 import { createSupportRouter } from "./routes/support.js";
+import { createWaitlistRouter } from "./routes/waitlist.js";
 import {
   allowLegacyClients,
   checkAppUser,
@@ -290,6 +291,7 @@ app.use(
 if (supabaseAdmin) {
   app.use("/api/identity", createIdentityRouter(supabaseAdmin));
   app.use("/api/support", createSupportRouter(supabaseAdmin));
+  app.use("/api/waitlist", createWaitlistRouter(supabaseAdmin));
   app.use(
     "/api/daily-analysis",
     createDailyAnalysisRouter(supabaseAdmin, {
