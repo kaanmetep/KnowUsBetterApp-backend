@@ -22,7 +22,13 @@ import { DAILY_ANALYSIS_CLAUDE_MODEL, getClaudeClient, reportClaudeFailure } fro
 
 export const SCENARIO_CATEGORY_ID = "scenario";
 export const SCENARIO_EPOCH = "2026-12-01";
-export const SCENARIO_MIN_WORDS = 15;
+/** Remote knob: SCENARIO_MIN_WORDS on the server; 1.1.0 builds still ask 15 themselves. */
+export const DEFAULT_SCENARIO_MIN_WORDS = 10;
+export function readScenarioMinWords(raw: string | undefined): number {
+  const value = Number(raw);
+  return Number.isInteger(value) && value >= 1 && value <= 50 ? value : DEFAULT_SCENARIO_MIN_WORDS;
+}
+export const SCENARIO_MIN_WORDS = readScenarioMinWords(process.env.SCENARIO_MIN_WORDS);
 export const SCENARIO_MAX_WORDS = 100;
 /** Characters kept of a typed answer: 100 words with room to spare. */
 export const SCENARIO_ANSWER_MAX_LENGTH = 900;
@@ -431,7 +437,7 @@ export const countWords = (text: string) =>
 
 /**
  * Japanese has no spaces between words: count ~2.5 characters as a word so
- * the same 15-100 limits mean about the same amount of writing.
+ * the same word limits mean about the same amount of writing.
  */
 export function wordCount(text: string): number {
   const cjk = (text.match(/[぀-ヿ㐀-鿿]/g) ?? []).length;

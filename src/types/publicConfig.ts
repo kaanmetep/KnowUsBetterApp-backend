@@ -42,6 +42,8 @@ export type PublicRuntimeConfig = {
       maxLength: number;
       /** Daily Analysis rounds; app builds before 1.1.0 ignore it and cap at maxLength. */
       dailyAnalysisMaxLength: number;
+      /** "Ne Yapardın?" answers; builds before 1.1.1 ignore it and ask 15. */
+      scenarioMinWords: number;
     };
     results: {
       /** Highest `min` first. */

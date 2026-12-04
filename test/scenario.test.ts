@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   checkScenarioAnswer,
+  readScenarioMinWords,
+  SCENARIO_MIN_WORDS,
   fallbackScenarioDay,
   isCompleteResult,
   isValidScenarioDay,
@@ -47,17 +49,30 @@ test("day → scenario cycles deterministically", () => {
   assert.equal(nextDay("2026-12-31"), "2027-01-01");
 });
 
-test("answers must be 15-100 words", () => {
+test("answers must be 10-100 words by default", () => {
+  assert.equal(SCENARIO_MIN_WORDS, 10);
   assert.equal(checkScenarioAnswer("çok kısa bir cevap"), "too_short");
-  const fifteen = Array.from({ length: 15 }, (_, i) => `kelime${i}`).join(" ");
-  assert.equal(checkScenarioAnswer(fifteen), "ok");
+  const nine = Array.from({ length: 9 }, (_, i) => `kelime${i}`).join(" ");
+  assert.equal(checkScenarioAnswer(nine), "too_short");
+  const ten = Array.from({ length: 10 }, (_, i) => `kelime${i}`).join(" ");
+  assert.equal(checkScenarioAnswer(ten), "ok");
   const long = Array.from({ length: 140 }, () => "söz").join(" ");
   assert.equal(checkScenarioAnswer(long), "too_long");
   // Punctuation alone isn't a word.
   assert.equal(wordCount("a - - - b ..."), 2);
   // Japanese: ~2.5 characters per word.
-  assert.equal(checkScenarioAnswer("まず落ち着いて話を聞くと思う。それから二人で決める。"), "too_short");
-  assert.ok(wordCount("まず落ち着いて話を聞くと思う。それから二人でどうするか決める。怒らないで最後まで待つつもり。") >= 15);
+  assert.equal(checkScenarioAnswer("落ち着いて話を聞く。"), "too_short");
+  assert.ok(wordCount("まず落ち着いて話を聞くと思う。それから二人で決める。") >= 10);
+});
+
+test("the minimum is a remote knob with a safe default", () => {
+  assert.equal(readScenarioMinWords(undefined), 10);
+  assert.equal(readScenarioMinWords(""), 10);
+  assert.equal(readScenarioMinWords("8"), 8);
+  assert.equal(readScenarioMinWords("0"), 10);
+  assert.equal(readScenarioMinWords("abc"), 10);
+  assert.equal(readScenarioMinWords("7.5"), 10);
+  assert.equal(readScenarioMinWords("500"), 10);
 });
 
 const FULL = `[[P1]]
