@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { DRAW_GUESS_SECONDS } from "../src/utils/draw.js";
 import test from "node:test";
 import {
   applyRoundTiming,
@@ -123,7 +124,7 @@ test("round length: cap on two phones, long fallback on one, old timing for triv
   const drawQ = question({ drawIt: { phase: "draw" } as Question["drawIt"] });
   const guessQ = question({ drawIt: { phase: "guess" } as Question["drawIt"] });
   assert.equal(roundSeconds(draw, drawQ, false), 80);
-  assert.equal(roundSeconds(draw, guessQ, false), 30);
+  assert.equal(roundSeconds(draw, guessQ, false), DRAW_GUESS_SECONDS);
   assert.equal(roundSeconds(drawLocal, guessQ, false), LOCAL_UNTIMED_FALLBACK_SECONDS);
   assert.equal(roundSeconds(drawLocal, drawQ, false), localRoundSeconds(80));
 });

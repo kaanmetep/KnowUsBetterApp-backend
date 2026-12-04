@@ -249,7 +249,7 @@ test("the report keeps the players' order and fills the fields older apps draw",
     report.care?.map((c) => c.name),
     ["Kaan", "Zeynep"],
   );
-  assert.equal(report.blindSpot, "Kaan: Kaan bir.\n\nZeynep: Zeynep bir. Zeynep iki.");
+  assert.equal(report.blindSpot, "Zeynep → Kaan: Kaan bir.\n\nKaan → Zeynep: Zeynep bir. Zeynep iki.");
   assert.throws(() => daily.parseReport(JSON.stringify({ ...REPORT, care: [] }), ["Kaan", "Zeynep"]));
   assert.throws(() => daily.parseReport(JSON.stringify({ ...REPORT, story: "" }), ["Kaan", "Zeynep"]));
 });
@@ -278,4 +278,14 @@ test("a question either player left blank never reaches the AI", () => {
   const message = daily.buildUserMessage({ ...row([2, 2]), rounds }, [], []);
   assert.ok(!message.includes("Blank") && !message.includes("Skipped") && !message.includes("Hidden"));
   assert.ok(message.includes("Typed") && message.includes("Chosen"));
+});
+
+test("an English report that guesses a gender is caught", () => {
+  const base = daily.parseReport(JSON.stringify(REPORT), ["Kaan", "Zeynep"]);
+  assert.equal(daily.guessesGender(base), false);
+  assert.equal(
+    daily.guessesGender({ ...base, care: [{ name: "Kaan", items: ["Ask about her day."] }] }),
+    true,
+  );
+  assert.equal(daily.guessesGender({ ...base, story: "They share the dishes." }), false);
 });

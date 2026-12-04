@@ -165,7 +165,8 @@ export class RoomManager {
     supportsDailyAnalysis = false,
     supportsTwoTruths = false,
     supportsScale = false,
-    supportsDraw = false
+    supportsDraw = false,
+    supportsScenario = false
   ): Promise<Room> {
     const player: Player = {
       id: socketId,
@@ -182,6 +183,7 @@ export class RoomManager {
       supportsTwoTruths,
       supportsScale,
       supportsDraw,
+      supportsScenario,
     };
 
     const room: Room = {
@@ -242,7 +244,8 @@ export class RoomManager {
     supportsDailyAnalysis = false,
     supportsTwoTruths = false,
     supportsScale = false,
-    supportsDraw = false
+    supportsDraw = false,
+    supportsScenario = false
   ): Promise<JoinRoomResult> {
     const roomKey = this.getRoomKey(roomCode);
     const roomData = await redis.get(roomKey);
@@ -288,6 +291,7 @@ export class RoomManager {
       supportsTwoTruths,
       supportsScale,
       supportsDraw,
+      supportsScenario,
     };
 
     room.players.push(player);

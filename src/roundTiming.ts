@@ -20,6 +20,12 @@ import { getQuestionDuration } from "./utils/helpers.js";
 /** Two phones, nobody answered yet: the round closes this long after it started. */
 export const UNTIMED_CAP_SECONDS = parseInt(process.env.UNTIMED_CAP_SECONDS || "120", 10);
 
+/**
+ * scenario: no clock at all, on two phones or one; the partner gets no
+ * countdown either. This only ends a game whose phones were put down.
+ */
+export const SCENARIO_CAP_SECONDS = parseInt(process.env.SCENARIO_CAP_SECONDS || "1200", 10);
+
 /** Turned off without a code change: `UNTIMED_ROUNDS=off` brings every clock back. */
 const untimedRoundsEnabled = () => process.env.UNTIMED_ROUNDS !== "off";
 
@@ -28,7 +34,10 @@ export function isUntimedQuestion(
   settings: Pick<RoomSettings, "mode">,
   question: Question | null | undefined,
 ): boolean {
-  if (!question || !untimedRoundsEnabled()) return false;
+  if (!question) return false;
+  // Writing a paragraph never had a clock, kill switch or not.
+  if (question.scenario) return true;
+  if (!untimedRoundsEnabled()) return false;
   // General knowledge: without a clock the answer is one search away.
   if (question.isTrivia) return false;
   // Drawing against the clock is part of the game.
@@ -38,6 +47,7 @@ export function isUntimedQuestion(
 
 /** Seconds from the round's start until it closes, if nobody shortens it. */
 export function roundSeconds(room: Room, question: Question, isFirstRound: boolean): number {
+  if (question.scenario) return SCENARIO_CAP_SECONDS + (isFirstRound ? FIRST_ROUND_EXTRA_SECONDS : 0);
   const questionSeconds = getQuestionDuration(room.settings, question);
   const local = isLocalRoom(room);
   // Draw It on one phone: guessing has no clock, this only catches a phone
@@ -77,6 +87,8 @@ export function startPartnerCountdown(
   now = Date.now(),
 ): { closesAt: number; moved: boolean } | null {
   if (!round.untimed || isLocalRoom(room) || round.status !== "waiting_answers") return null;
+  // scenario: the partner keeps writing at their own pace.
+  if (round.question.scenario) return null;
   // Everyone in: the round completes now, nothing to count down.
   if (Object.values(round.answers).every((answer) => answer !== null)) return null;
   const countdownEnd = now + getQuestionDuration(room.settings, round.question) * 1000;
@@ -100,6 +112,7 @@ export function timingPayload(
   question: Question,
 ): { untimed: true; capSeconds?: number } | Record<string, never> {
   if (!isUntimedQuestion(room.settings, question)) return {};
+  if (question.scenario) return { untimed: true };
   // One phone has no cap the players should see.
   return isLocalRoom(room) ? { untimed: true } : { untimed: true, capSeconds: UNTIMED_CAP_SECONDS };
 }

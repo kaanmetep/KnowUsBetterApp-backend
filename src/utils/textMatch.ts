@@ -56,6 +56,8 @@ Reply with JSON: {"correct": true} or {"correct": false}.`;
  */
 export function comparable(answer: string): string {
   return answer
+    // Emoji presentation selectors (❤️ vs ❤) mean nothing to a comparison.
+    .replace(/[\uFE0E\uFE0F]/g, "")
     .normalize("NFKC")
     .toLocaleLowerCase("tr")
     .replace(/ı/g, "i")
@@ -67,6 +69,19 @@ export function comparable(answer: string): string {
     .replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60))
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
     .trim();
+}
+
+/**
+ * The emoji an answer is made of, for answers `comparable` empties: spacing,
+ * presentation selectors and skin tones dropped ("👍🏽 👍" = "👍👍"). Empty when
+ * there is no emoji, so punctuation alone ("." vs ".") never counts as a match.
+ */
+export function emojiForm(answer: string): string {
+  const form = answer
+    .normalize("NFC")
+    .replace(/[\s\uFE0E\uFE0F]+/g, "")
+    .replace(/\p{Emoji_Modifier}/gu, "");
+  return /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(form) ? form : "";
 }
 
 function questionPrompt(question: Question): string {
@@ -145,8 +160,17 @@ export async function textAnswersMatch(
 
   const a = comparable(first);
   const b = comparable(second);
-  if (!a || !b) return false;
-  if (a === b) return true;
+  if (!a || !b) {
+    // `comparable` drops emoji, so emoji questions ("😂" vs "😂") compare them
+    // here. A side that is punctuation only is no answer; "😂" vs "laughing"
+    // still goes to the model.
+    const x = a ? null : emojiForm(first);
+    const y = b ? null : emojiForm(second);
+    if (x === "" || y === "") return false;
+    if (x !== null && x === y) return true;
+  } else if (a === b) {
+    return true;
+  }
 
   return (
     (await askModel("match", SYSTEM_PROMPT, {

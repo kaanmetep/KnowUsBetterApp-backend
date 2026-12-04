@@ -13,6 +13,7 @@ const GAME_MODES: readonly GameMode[] = [
   "two_truths",
   "scale",
   "draw",
+  "scenario",
 ];
 
 export type CategoryDifficulty = "hard" | "intimacy";

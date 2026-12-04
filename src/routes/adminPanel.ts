@@ -31,6 +31,7 @@ import {
 } from "../services/adminQuestionService.js";
 import {
   createAnnouncement,
+  createAnnouncementFromPush,
   deleteAnnouncement,
   listAnnouncements,
   setAnnouncementActive,
@@ -499,6 +500,8 @@ export function createAdminPanelRouter(): Router {
     handle(async (req, res) => {
       const payload = parseAdminPushRequest(req.body);
       const coins = parsePushCoinReward(req.body?.coins);
+      // Only a broadcast goes to the bell; a test send to one user never does.
+      const addToInbox = !payload.appUserId && req.body?.addToInbox === true;
       if (!payload.appUserId && req.body?.broadcast !== true) {
         throw new AppError("appUserId is required for a test send", 400, "VALIDATION_ERROR");
       }
@@ -514,12 +517,27 @@ export function createAdminPanelRouter(): Router {
       const deliveredUsers = new Set<string>();
       let summary: PushDispatchSummary;
       let coinReward: PushRewardSummary | null = null;
+      let inbox: { id: string } | { error: string } | null = null;
+      let finished = false;
       try {
         summary = await sendLocalizedPush(tokenStore(), payload, { deliveredUsers });
+        finished = true;
       } finally {
         // A send that fails halfway has still reached these users.
         if (coins > 0) {
           coinReward = await grantPushReward(getAdminPool(), deliveredUsers, coins);
+        }
+        // Skipped when the send failed before reaching anyone, so a retry
+        // doesn't leave a duplicate in the bell.
+        if (addToInbox && (finished || deliveredUsers.size > 0)) {
+          // The push is already out, so a failure here is reported, not thrown.
+          try {
+            const announcement = await createAnnouncementFromPush(payload.texts);
+            inbox = { id: announcement.id };
+          } catch (error) {
+            logger.error("Push sent but bell announcement failed", { error: String(error) });
+            inbox = { error: error instanceof Error ? error.message : String(error) };
+          }
         }
       }
       logger.info("Admin sent push notification", {
@@ -530,8 +548,9 @@ export function createAdminPanelRouter(): Router {
         totalTokens: summary.totalTokens,
         coins,
         coinsCreditedUsers: coinReward?.creditedUsers ?? 0,
+        inbox,
       });
-      res.json({ summary, coinReward });
+      res.json({ summary, coinReward, inbox });
     }),
   );
 

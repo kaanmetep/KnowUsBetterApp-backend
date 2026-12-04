@@ -11,7 +11,10 @@ import {
   resolveOpenAnswer,
   resolveQuestionText,
 } from "../utils/analysisText.js";
-import { HIDDEN_TEXT_ANSWER } from "../utils/helpers.js";
+import {
+  DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH,
+  HIDDEN_TEXT_ANSWER,
+} from "../utils/helpers.js";
 import { CategoryRecord, getCategoryCatalog } from "./categoryService.js";
 import {
   DAILY_ANALYSIS_CLAUDE_MODEL,
@@ -58,7 +61,7 @@ export type DailyAnalysisStatus = "playing" | "analyzing" | "ready" | "failed";
  * A written chapter. Version 2 (from 2026-11-28) is one short read: a
  * headline, a story paragraph, one line about each player and, for each of
  * them, what the partner can do for them. It also carries the version 1 fields (summary, insights,
- * blindSpot), filled from the new ones, because app builds before 1.0.18 only
+ * blindSpot), filled from the new ones, because app builds before 1.1.0 only
  * draw those. Version 1 reports (no `version`) have only the old fields.
  */
 export interface DailyAnalysisReport {
@@ -75,6 +78,9 @@ export interface DailyAnalysisReport {
   blindSpot: string;
   /** Missing from reports written before it was added, and from v2. */
   verdict?: string;
+  /** The language it's written in, so the app draws the report around it
+   *  in that language. Missing on reports before 2026-11-29. */
+  language?: string;
 }
 
 export interface DailyAnalysisPlayer {
@@ -293,10 +299,13 @@ export async function saveDailyAnalysisGame(
   id: string,
   game: FinishedGame,
   players: DailyAnalysisPlayer[],
+  /** The host's language at the end, if they switched it during the game. */
+  language?: Lang,
 ): Promise<void> {
   const { error } = await supabase
     .from(TABLE)
     .update({
+      ...(language ? { language } : {}),
       status: "analyzing",
       rounds: game.completedRounds,
       percentage: game.percentage,
@@ -334,7 +343,10 @@ export async function writeDailyAnalysis(
       listTopics(supabase),
       previousChapters(supabase, row),
     ]);
-    const report = await generateReport(row, topics, previous);
+    const report: DailyAnalysisReport = {
+      ...(await generateReport(row, topics, previous)),
+      language: isLang(row.language) ? row.language : "en",
+    };
     const { error } = await supabase
       .from(TABLE)
       .update({ status: "ready", report, ready_at: new Date().toISOString() })
@@ -501,6 +513,7 @@ Build everything around the strongest one. Do not skip a big finding for a safer
 
 HOW TO USE THE ANSWERS
 They saw their answers during the game, so do not recap them or list them ("Kaan chose X, Melis chose Y..."). The story and the lines are about what the answers MEAN. In the story use at most two concrete details from the answers as evidence, in a few plain words, and spend the rest on your reading of them: what it says about how they love, react, see each other. Never start a line by restating what the person answered; start with what you see in them.
+The person lines ("reads") are ONE insight about that person each: something you can only see by putting several of their answers together (why they are the way they are here, what they actually need, what they don't see about themselves). Never list or reword their choices ("you need X, you admit Y, you think Z"); that is a recap, and it reads like a machine. At most one short nod to a detail, only if the insight needs it. Same test as everywhere: if they could point at an answer and say "that's just what I answered, reworded", rewrite it.
 
 FACTS
 - Use only what is in the answers. Do not invent events, habits or quotes. Put something in quotation marks only if that person really wrote or chose those words.
@@ -513,11 +526,12 @@ FACTS
 - No filler: "remember", "every relationship is different", "communication is key", "a beautiful balance", "you complete each other", "journey", "bond", "great team", "at the end of the day", "in short". No exclamation marks, no emoji, no Markdown, no long dashes (—).
 
 WHAT HELPS EACH OF THEM ("care")
-This is the part they act on. For each person, 2 or 3 things the OTHER person can do for them, written to the partner as plain instructions ("you" is the partner). The screen shows "For Ece" above Ece's items, so the reader knows who each list is about.
-- Built on an inference, not on the answers. Work out the need underneath this person's answers: what they are really asking for, what quietly hurts them, what makes them feel seen or safe. Then write the concrete thing the partner can do that meets that need, and in a few words why it matters to this person.
-- Never mention, quote or paraphrase any answer, and never say "since they told you", "because they said", "as you saw". The reader should feel understood, not reminded of the game.
-  Wrong (restates an answer): "Can said money meant fights at home, so don't argue about money."
-  Right (the inference and the act): "Bring money up on a calm morning, never right after a bill arrives. For Can, a tense money talk feels like an old fight starting again."
+This is the part they act on. For each person, 2 or 3 things the OTHER person can do for them, written to the partner as plain instructions ("you" is the partner). The screen shows a heading like "Mert, here's what you can do for Ece" above Ece's list, so "you" is clearly the partner. Inside the items, call the person by their name, never by a vague pronoun that could mean either of them ("him/her/them", Turkish "onun/ona/onu", and their equivalents): "When you do something for Ece...", not "When you do something for them...".
+- Built on an inference, not on the answers. Work out the need underneath this person's answers: what they are really asking for, what quietly hurts them, what makes them feel seen or safe. Then write the concrete thing the partner can do that meets that need.
+- Each item has two parts. First, the concrete thing to do. Second, what it will change: the effect it has on this person or on the two of them, the thing that gets better. The second part is NOT a description of this person's preferences, feelings or habits ("Ece needs...", "for Ece, X means...", "Ece calms down when...", "Ece feels loved when..."): that is just their answers reworded, and they will notice. Say what doing it will bring, in plain words.
+- Never mention, quote or paraphrase any answer, and never say "since they told you", "because they said", "as you saw". Test every sentence: if the person could point at one of their answers and say "that's just what I answered, reworded", rewrite it. The reader should feel understood, not reminded of the game.
+  Wrong (second part rewords an answer): "Bring money up on a calm morning. For Can, a tense money talk feels like an old fight."
+  Right (second part is the effect): "Bring money up on a calm morning, never right after a bill arrives. That way it becomes a decision you make together, not something Can has to get through."
 - Concrete and small: something they can do this week, with a specific moment or way to do it. Nothing generic ("communicate more", "spend quality time", "be supportive", "show appreciation").
 - Go one step deeper than the obvious, but stay logical: anyone reading their answers should agree it follows. Never claim more than the answers support.
 - Each item 1 or 2 short sentences, at most 30 words. The same plain-language rules apply. Items in one list must not overlap.
@@ -585,7 +599,7 @@ export function buildUserMessage(
     message += `${index + 1}. "${resolveQuestionText(round.question, language)}"\n`;
     for (const answer of round.playerAnswers ?? []) {
       const text = typed
-        ? resolveOpenAnswer(answer.answer, language)
+        ? resolveOpenAnswer(answer.answer, language, DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH)
         : resolveAnswer(answer.answer, language);
       message += `   ${answer.playerName}: ${text}\n`;
     }
@@ -666,7 +680,12 @@ export function parseReport(content: string, playerNames: string[]): DailyAnalys
     summary: story,
     insights: reads.map((r) => ({ title: r.name, text: r.line })),
     // Older builds show this as one box of text.
-    blindSpot: care.map((c) => `${c.name}: ${c.items.join(" ")}`).join("\n\n"),
+    blindSpot: care
+      .map((c) => {
+        const giver = playerNames.find((n) => n !== c.name);
+        return `${giver ? `${giver} → ` : ""}${c.name}: ${c.items.join(" ")}`;
+      })
+      .join("\n\n"),
   };
 }
 
@@ -777,6 +796,17 @@ async function generateWithOpenAI(
  * instead so a paid game still gets its report. Players who only agreed to
  * OpenAI (older app versions) get OpenAI.
  */
+/** English he/she/him/her/his in the text written about the players. */
+export function guessesGender(report: DailyAnalysisReport): boolean {
+  const text = [
+    report.headline,
+    report.story ?? "",
+    ...(report.reads ?? []).map((r) => r.line),
+    ...(report.care ?? []).flatMap((c) => c.items),
+  ].join(" ");
+  return /\b(he|she|him|her|hers|his|himself|herself)\b/i.test(text);
+}
+
 export async function generateReport(
   row: Row,
   topics: CategoryRecord[],
@@ -786,7 +816,14 @@ export async function generateReport(
   const playerNames = (row.players ?? []).map((p) => p.name).filter(Boolean);
   if (everyoneAllowsClaude(row.players ?? []) && getClaudeClient()) {
     try {
-      return await generateWithClaude(userMessage, playerNames);
+      const report = await generateWithClaude(userMessage, playerNames);
+      // The prompt forbids guessing genders, but a he/she can still slip into
+      // English; one more draft is cheaper than a misgendered player.
+      if (row.language === "en" && guessesGender(report)) {
+        console.warn(`⚠️ Daily analysis ${row.id} used a gendered pronoun; writing it again`);
+        return await generateWithClaude(userMessage, playerNames);
+      }
+      return report;
     } catch (error) {
       await reportClaudeFailure(error);
       console.warn(

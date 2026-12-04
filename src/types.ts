@@ -28,6 +28,8 @@ export const CLIENT_FEATURE_TWO_TRUTHS = "two_truths";
 export const CLIENT_FEATURE_SCALE = "scale";
 // Builds with the drawing pad; older ones would show a text box.
 export const CLIENT_FEATURE_DRAW = "draw";
+// Builds with the "Ne Yapardın?" scenario screens (write, AI read, answers).
+export const CLIENT_FEATURE_SCENARIO = "scenario";
 
 export type GameMode =
   | "see_your_match"
@@ -38,7 +40,8 @@ export type GameMode =
   | "daily_analysis"
   | "two_truths"
   | "scale"
-  | "draw";
+  | "draw"
+  | "scenario";
 
 /**
  * two_truths: every turn is a write round followed by a guess round (see
@@ -77,6 +80,21 @@ export interface Question {
   twoTruths?: TwoTruthsRound;
   /** draw only: which half of a turn this round is (see utils/draw). */
   drawIt?: DrawItRound;
+  /** scenario only: the evening's situation both players write about (see services/scenario). */
+  scenario?: ScenarioRound;
+}
+
+/** One round of a scenario game: one of the night's situations. Texts per language. */
+export interface ScenarioRound {
+  id: string;
+  /** The scenario day ("YYYY-MM-DD", date of the host's last local 21:00). */
+  day: string;
+  /** The night's topic. */
+  title: Record<string, string>;
+  situation: Record<string, string>;
+  /** 0-based position of this situation, and how many the night has. */
+  index: number;
+  total: number;
 }
 
 /** What clients get as `question.correctAnswer` once a trivia round is over. */
@@ -134,6 +152,7 @@ export interface Player {
   supportsTwoTruths?: boolean;
   supportsScale?: boolean;
   supportsDraw?: boolean;
+  supportsScenario?: boolean;
   /** Agreed (on their device) to their answers going to an AI provider for a daily analysis. */
   aiConsent?: boolean;
   /** Which consent text: 1 (or missing) named only OpenAI, 2 names Anthropic and OpenAI. */
@@ -221,6 +240,12 @@ export type RoomErrorCode =
   | "DAILY_ANALYSIS_COOLDOWN"
   | "DAILY_ANALYSIS_PARTNER_COOLDOWN"
   | "AI_CONSENT_REQUIRED"
+  | "SCENARIO_PLAYED"
+  | "SCENARIO_PARTNER_PLAYED"
+  | "SCENARIO_UNAVAILABLE"
+  | "SCENARIO_ANSWER_TOO_SHORT"
+  | "SCENARIO_ANSWER_TOO_LONG"
+  | "SCENARIO_ANSWER_REJECTED"
   | "REQUEST_FAILED";
 
 export interface JoinRoomError {

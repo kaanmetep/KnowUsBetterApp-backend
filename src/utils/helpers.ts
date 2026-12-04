@@ -18,6 +18,7 @@ import {
 import { LANGS, type Lang } from "../languages.js";
 import { maskProfanity } from "./profanity.js";
 import { DRAW_GUESS_SECONDS, type DrawItReveal } from "./draw.js";
+import type { ScenarioResult } from "../services/scenario.js";
 import type { GameSummary } from "../services/finishedGames.js";
 import type { AiAnalysisUpdate } from "../services/sharedAnalysis.js";
 import type { DailyAnalysisReport } from "../services/dailyAnalysis.js";
@@ -36,10 +37,13 @@ export interface SocketData {
   reportedDrop?: { previousSocketId?: string };
   /**
    * The daily analysis whose report this app has on screen, in the
-   * foreground; null when it shows none. Undefined on builds before 1.0.18,
+   * foreground; null when it shows none. Undefined on builds before 1.1.0,
    * which don't say.
    */
   watchingDailyAnalysis?: string | null;
+  /** The app's language now (start-game and set-language); a daily
+   *  analysis report is written in the host's. */
+  language?: string;
 }
 
 export interface ServerToClientEvents {
@@ -61,8 +65,11 @@ export interface ServerToClientEvents {
     balance?: number;
     /** DAILY_ANALYSIS_COOLDOWN / _PARTNER_COOLDOWN: when it opens again (ISO). */
     availableAt?: string;
-    /** UPDATE_REQUIRED / PARTNER_UPDATE_REQUIRED caused by the room's category. */
-    reason?: "category";
+    /**
+     * UPDATE_REQUIRED / PARTNER_UPDATE_REQUIRED caused by the room's category;
+     * "coming_soon" when that category's app build isn't out yet.
+     */
+    reason?: "category" | "coming_soon";
   }) => void;
   "critical-error": (data: { message: string; code?: string }) => void;
   "room-left": () => void;
@@ -139,7 +146,7 @@ export interface ServerToClientEvents {
   }) => void;
   "game-cancelled": (data: {
     message: string;
-    code: "PLAYER_LEFT" | "SERVER_ERROR";
+    code: "PLAYER_LEFT" | "SERVER_ERROR" | "SCENARIO_TIMEOUT";
     room: any;
   }) => void;
   /** The player's Unlimited pass changed (a webhook arrived); the app re-checks it. */
@@ -171,6 +178,14 @@ export interface ServerToClientEvents {
   "daily-analysis-update": (
     data:
       | { id: string; status: "ready"; report: DailyAnalysisReport }
+      | { id: string; status: "failed" },
+  ) => void;
+  /** scenario: the read so far while Claude writes it (full text parsed, not a delta). */
+  "scenario-stream": (data: { id: string; seq: number; result: ScenarioResult }) => void;
+  /** scenario: the read is done (or failed: the day and coins were given back). */
+  "scenario-update": (
+    data:
+      | { id: string; status: "ready"; result: ScenarioResult }
       | { id: string; status: "failed" },
   ) => void;
   /** Payload-free broadcast that gives the app a recent recovery offset. */
@@ -215,14 +230,21 @@ export interface ClientToServerEvents {
   "join-room": (data: JoinRoomData) => void;
   "get-room": (data: GetRoomData) => void;
   "app-ping": (ack?: () => void) => void;
-  /** 1.0.18+: the report on screen (foreground only), or null. */
+  /** 1.1.0+: the report on screen (foreground only), or null. */
   "daily-analysis-watching": (data: { id: string | null }) => void;
+  "set-language": (data: { language: string }) => void;
   "leave-room": (data: { roomCode: string }) => void;
   /**
    * `appUserId` pays for the category when the socket isn't registered yet.
    * `language` is the host's, for the daily analysis report.
    */
-  "start-game": (data: { roomCode: string; appUserId?: string; language?: string }) => void;
+  "start-game": (data: {
+    roomCode: string;
+    appUserId?: string;
+    language?: string;
+    /** scenario: the app's scenario day ("YYYY-MM-DD" of its last local 21:00). */
+    scenarioDay?: string;
+  }) => void;
   "submit-answer": (data: SubmitAnswerData) => void;
   "kick-player": (data: { roomCode: string; targetPlayerId: string }) => void;
   "set-local-partner": (
@@ -250,6 +272,11 @@ export interface ClientToServerEvents {
   "change-category": (data: { roomCode: string; category: Category }) => void;
   /** `playerId`: single-phone mode, the partner on this phone who agreed. */
   "ai-consent": (data: { roomCode: string; playerId?: string; version?: number }) => void;
+  /** Waiting room only: the sender's own new name and avatar. */
+  "update-player": (
+    data: { roomCode: string; name: string; avatar?: string },
+    ack?: (result: { ok: true; room: any } | { ok: false; code: RoomErrorCode }) => void,
+  ) => void;
   /** Single phone, host only: done with this round's result, move on. */
   "advance-round": (
     data: { roomCode: string; questionId: string },
@@ -341,6 +368,24 @@ export function sanitizeMessage(message: string): string {
 }
 
 export const TEXT_ANSWER_MAX_LENGTH = 30;
+/**
+ * Daily Analysis asks about feelings and moments, so people write a sentence or two
+ * (at 30, 1 in 10 typed answers hit the cap mid-word). Other modes keep 30:
+ * their answers are a word or a name the partner has to match.
+ */
+export const DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH = 100;
+
+/** The cap for a typed answer in a room of this mode (rooms stored before `mode` existed get 30). */
+export function textAnswerMaxLength(mode: GameMode | undefined): number {
+  return mode === "daily_analysis"
+    ? DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH
+    : mode === "scenario"
+      ? SCENARIO_TEXT_ANSWER_MAX_LENGTH
+      : TEXT_ANSWER_MAX_LENGTH;
+}
+
+/** scenario: 15-100 words (see services/scenario), with room to spare. */
+export const SCENARIO_TEXT_ANSWER_MAX_LENGTH = 900;
 /** Stored in place of a typed answer the moderation model flagged; clients render it as "answer hidden". */
 export const HIDDEN_TEXT_ANSWER = "[[hidden]]";
 const DEFAULT_TEXT_QUESTION_DURATION = 30;
@@ -484,6 +529,8 @@ export function getResultDisplayDuration(
 ): number {
   if (settings.mode === "rank_it") return RANK_RESULT_DISPLAY_DURATION;
   if (settings.mode === "scale") return SCALE_RESULT_DISPLAY_DURATION;
+  // The answers wait for the AI read; the game finishes straight away.
+  if (settings.mode === "scenario" || question?.scenario) return 0;
   if (settings.mode === "draw") {
     return question?.drawIt?.phase === "guess"
       ? DRAW_GUESS_RESULT_DURATION

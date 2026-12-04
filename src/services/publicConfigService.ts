@@ -1,4 +1,7 @@
-import { TEXT_ANSWER_MAX_LENGTH } from "../utils/helpers.js";
+import {
+  DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH,
+  TEXT_ANSWER_MAX_LENGTH,
+} from "../utils/helpers.js";
 import { PublicRuntimeConfig } from "../types/publicConfig.js";
 
 /** Served to the app at /api/config/public and read by the server itself. */
@@ -34,6 +37,7 @@ export const PUBLIC_RUNTIME_CONFIG: PublicRuntimeConfig = {
     },
     textAnswers: {
       maxLength: TEXT_ANSWER_MAX_LENGTH,
+      dailyAnalysisMaxLength: DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH,
     },
     results: {
       matchTiers: [
@@ -77,6 +81,14 @@ export const PUBLIC_RUNTIME_CONFIG: PublicRuntimeConfig = {
       triggerGames: [2, 5, 8],
       minMatchPercent: 60,
       promptDelayMs: 1500,
+      minPlayDays: 2,
+      minDaysBetweenAsks: 28,
+      maxAutoAsksPerYear: 2,
+    },
+    // Remote kill switch for the 1.1.0+ What's New sheet: WHATS_NEW=off.
+    whatsNew: {
+      enabled: process.env.WHATS_NEW !== "off",
+      reviewStepEnabled: process.env.WHATS_NEW_REVIEW !== "off",
     },
   },
 };
