@@ -1,0 +1,242 @@
+[
+ {
+  "key": "love_es",
+  "report": {
+   "version": 2,
+   "headline": "A los dos les llega lo que mejor hace su pareja",
+   "story": "Lucía dice que lo que más necesita es oír las cosas en voz alta, pero el momento en que más sintió el cariño de Diego fue una sopa que le preparó cuando se encontraba mal. Diego, que valora los gestos prácticos, recuerda sobre todo el discurso de Lucía en su cumpleaños. Los dos piden el amor a su manera, pero lo que más les llega es justo la manera de su pareja. Se quieren mejor de lo que creen.",
+   "reads": [
+    {
+     "name": "Lucía",
+     "line": "Pides palabras y las das sin parar, con un mensaje cada noche. Pero cuando de verdad sentiste el cariño de Diego no hubo discurso, hubo una sopa. Diego te dice mucho más de lo que crees, solo que sin hablar."
+    },
+    {
+     "name": "Diego",
+     "line": "Haces mucho por Lucía en silencio, como ese café de cada día, y a menudo sientes que nadie lo ve. Pero lo que más te llegó fueron unas palabras de Lucía. Te importa que te lo digan más de lo que admites."
+    }
+   ],
+   "care": [
+    {
+     "name": "Lucía",
+     "items": [
+      "Cuando hagas algo por Lucía, añade una frase corta: «lo hago pensando en ti». Así el gesto le llega dos veces, con hechos y con palabras.",
+      "Si Lucía tiene un mal día, siéntate a su lado y pregúntale qué pasa, aunque tú prefieras dar espacio. Para Lucía, el silencio en esos momentos se siente como distancia.",
+      "Dale un abrazo o tócale la mano al pasar, varias veces al día. Para Lucía ese contacto es la forma más rápida de saber que todo va bien."
+     ]
+    },
+    {
+     "name": "Diego",
+     "items": [
+      "Cuando Diego te facilite algo, dale las gracias por eso en concreto, no con un «gracias» general. Diego necesita saber que lo que hace se nota.",
+      "Cuando Diego tenga un mal día, déjale un rato a solas antes de sacar el tema. Para Diego, ese espacio primero es lo que hace posible hablar después.",
+      "De vez en cuando, sin ocasión especial, dile en voz alta algo que admiras de Diego. Aunque no lo pida, tus palabras le llegan más de lo que deja ver."
+     ]
+    }
+   ],
+   "summary": "Lucía dice que lo que más necesita es oír las cosas en voz alta, pero el momento en que más sintió el cariño de Diego fue una sopa que le preparó cuando se encontraba mal. Diego, que valora los gestos prácticos, recuerda sobre todo el discurso de Lucía en su cumpleaños. Los dos piden el amor a su manera, pero lo que más les llega es justo la manera de su pareja. Se quieren mejor de lo que creen.",
+   "insights": [
+    {
+     "title": "Lucía",
+     "text": "Pides palabras y las das sin parar, con un mensaje cada noche. Pero cuando de verdad sentiste el cariño de Diego no hubo discurso, hubo una sopa. Diego te dice mucho más de lo que crees, solo que sin hablar."
+    },
+    {
+     "title": "Diego",
+     "text": "Haces mucho por Lucía en silencio, como ese café de cada día, y a menudo sientes que nadie lo ve. Pero lo que más te llegó fueron unas palabras de Lucía. Te importa que te lo digan más de lo que admites."
+    }
+   ],
+   "blindSpot": "Lucía: Cuando hagas algo por Lucía, añade una frase corta: «lo hago pensando en ti». Así el gesto le llega dos veces, con hechos y con palabras. Si Lucía tiene un mal día, siéntate a su lado y pregúntale qué pasa, aunque tú prefieras dar espacio. Para Lucía, el silencio en esos momentos se siente como distancia. Dale un abrazo o tócale la mano al pasar, varias veces al día. Para Lucía ese contacto es la forma más rápida de saber que todo va bien.\n\nDiego: Cuando Diego te facilite algo, dale las gracias por eso en concreto, no con un «gracias» general. Diego necesita saber que lo que hace se nota. Cuando Diego tenga un mal día, déjale un rato a solas antes de sacar el tema. Para Diego, ese espacio primero es lo que hace posible hablar después. De vez en cuando, sin ocasión especial, dile en voz alta algo que admiras de Diego. Aunque no lo pida, tus palabras le llegan más de lo que deja ver."
+  }
+ },
+ {
+  "key": "love_pt",
+  "report": {
+   "version": 2,
+   "headline": "O que mais toca vocês é o jeito do outro",
+   "story": "Ana diz que precisa ouvir o amor em voz alta, mas a lembrança mais forte é uma sopa que Lucas fez quando Ana estava doente. Com Lucas é o contrário: o que conta é ter a vida facilitada, mas o que ficou foi o discurso de Ana no aniversário. Vocês amam do jeito que sabem, e esse jeito chega no outro mais do que pensam. Só que Lucas sente com frequência que o esforço passa batido, e Ana quase nunca.",
+   "reads": [
+    {
+     "name": "Ana",
+     "line": "Você fala que vive de palavras, mas foi uma sopa que ficou na sua memória. Você percebe o cuidado sem frase de Lucas melhor do que imagina. E raramente sente que seu amor passa batido, o que mostra que ele chega."
+    },
+    {
+     "name": "Lucas",
+     "line": "Você prefere fazer a falar, mas o que te marcou foi ouvir Ana falar de você no seu aniversário. Pra quem pede espaço, você gosta bastante de um bom discurso. E como faz muito sem avisar, sente que pouca gente nota."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ana",
+     "items": [
+      "Quando fizer algo por Ana, diga junto uma frase curta, tipo \"fiz porque te amo\". Assim o gesto chega inteiro.",
+      "Ao passar por Ana em casa, encoste: mão no ombro, um abraço rápido. Para Ana, carinho pequeno e frequente vale mais que um grande de vez em quando.",
+      "Quando o dia de Ana for pesado, sente perto e pergunte como foi, sem tentar resolver. Ana se acalma falando."
+     ]
+    },
+    {
+     "name": "Lucas",
+     "items": [
+      "Repare em uma coisa que Lucas fez hoje e diga em voz alta: \"vi isso, valeu\". Para Lucas, esforço notado é amor recebido.",
+      "Quando Lucas tiver um dia ruim, dê meia hora de sossego antes de puxar conversa. Com espaço primeiro, a conversa depois flui melhor.",
+      "Tire uma tarefa da lista de Lucas sem avisar, como pagar uma conta ou resolver um recado. Lucas sente cuidado quando a vida fica mais leve."
+     ]
+    }
+   ],
+   "summary": "Ana diz que precisa ouvir o amor em voz alta, mas a lembrança mais forte é uma sopa que Lucas fez quando Ana estava doente. Com Lucas é o contrário: o que conta é ter a vida facilitada, mas o que ficou foi o discurso de Ana no aniversário. Vocês amam do jeito que sabem, e esse jeito chega no outro mais do que pensam. Só que Lucas sente com frequência que o esforço passa batido, e Ana quase nunca.",
+   "insights": [
+    {
+     "title": "Ana",
+     "text": "Você fala que vive de palavras, mas foi uma sopa que ficou na sua memória. Você percebe o cuidado sem frase de Lucas melhor do que imagina. E raramente sente que seu amor passa batido, o que mostra que ele chega."
+    },
+    {
+     "title": "Lucas",
+     "text": "Você prefere fazer a falar, mas o que te marcou foi ouvir Ana falar de você no seu aniversário. Pra quem pede espaço, você gosta bastante de um bom discurso. E como faz muito sem avisar, sente que pouca gente nota."
+    }
+   ],
+   "blindSpot": "Ana: Quando fizer algo por Ana, diga junto uma frase curta, tipo \"fiz porque te amo\". Assim o gesto chega inteiro. Ao passar por Ana em casa, encoste: mão no ombro, um abraço rápido. Para Ana, carinho pequeno e frequente vale mais que um grande de vez em quando. Quando o dia de Ana for pesado, sente perto e pergunte como foi, sem tentar resolver. Ana se acalma falando.\n\nLucas: Repare em uma coisa que Lucas fez hoje e diga em voz alta: \"vi isso, valeu\". Para Lucas, esforço notado é amor recebido. Quando Lucas tiver um dia ruim, dê meia hora de sossego antes de puxar conversa. Com espaço primeiro, a conversa depois flui melhor. Tire uma tarefa da lista de Lucas sem avisar, como pagar uma conta ou resolver um recado. Lucas sente cuidado quando a vida fica mais leve."
+  }
+ },
+ {
+  "key": "love_it",
+  "report": {
+   "version": 2,
+   "headline": "Vi colpisce di più proprio ciò che non chiedete",
+   "story": "Giulia dice che le parole contano più di tutto, ma il momento in cui ha sentito più amore è stata la zuppa di Marco quando stava male. Marco mette al primo posto i gesti pratici, eppure ricorda soprattutto il discorso di Giulia al compleanno. Il modo di amare che non chiedete vi arriva benissimo. Il punto debole è un altro: Marco sente spesso che il suo impegno passa inosservato, Giulia quasi mai.",
+   "reads": [
+    {
+     "name": "Giulia",
+     "line": "Le parole per te contano tanto, e le sai usare bene: il discorso al compleanno di Marco ha lasciato il segno. Però quando stavi male è bastata una zuppa, senza frasi. I gesti silenziosi ti arrivano più di quanto pensi."
+    },
+    {
+     "name": "Marco",
+     "line": "Dici che ti basta una vita più semplice, ma la cosa che ti è rimasta dentro è un discorso. Le parole ti fanno effetto, solo che non le chiedi. E intanto fai tanto in silenzio, e ci resti male se nessuno se ne accorge."
+    }
+   ],
+   "care": [
+    {
+     "name": "Giulia",
+     "items": [
+      "Di' a Giulia ad alta voce una cosa precisa che apprezzi della giornata, anche piccola. Per Giulia, sentirlo dire rende l'amore reale.",
+      "Quando hai bisogno di spazio, dillo con una frase, tipo: \"ho bisogno di un'ora, poi ne parliamo\". Così Giulia non legge il silenzio come distanza.",
+      "Abbraccia Giulia senza un motivo, quando passi in cucina o prima di uscire. Il contatto fisico è il modo più semplice per dare conferme senza aspettare che vengano chieste."
+     ]
+    },
+    {
+     "name": "Marco",
+     "items": [
+      "Domattina, quando arriva il caffè, guarda Marco e di': \"grazie, questo mi cambia la mattina\". Per Marco, un gesto notato vale più di dieci complimenti.",
+      "Quando Marco è sotto stress, proponi una volta sola di parlarne e poi lascia tempo. Per Marco, avere spazio è un segno di fiducia.",
+      "Occupati di una piccola cosa pratica che di solito fa Marco, senza annunciarlo. Per Marco, una giornata più leggera parla più di tante frasi."
+     ]
+    }
+   ],
+   "summary": "Giulia dice che le parole contano più di tutto, ma il momento in cui ha sentito più amore è stata la zuppa di Marco quando stava male. Marco mette al primo posto i gesti pratici, eppure ricorda soprattutto il discorso di Giulia al compleanno. Il modo di amare che non chiedete vi arriva benissimo. Il punto debole è un altro: Marco sente spesso che il suo impegno passa inosservato, Giulia quasi mai.",
+   "insights": [
+    {
+     "title": "Giulia",
+     "text": "Le parole per te contano tanto, e le sai usare bene: il discorso al compleanno di Marco ha lasciato il segno. Però quando stavi male è bastata una zuppa, senza frasi. I gesti silenziosi ti arrivano più di quanto pensi."
+    },
+    {
+     "title": "Marco",
+     "text": "Dici che ti basta una vita più semplice, ma la cosa che ti è rimasta dentro è un discorso. Le parole ti fanno effetto, solo che non le chiedi. E intanto fai tanto in silenzio, e ci resti male se nessuno se ne accorge."
+    }
+   ],
+   "blindSpot": "Giulia: Di' a Giulia ad alta voce una cosa precisa che apprezzi della giornata, anche piccola. Per Giulia, sentirlo dire rende l'amore reale. Quando hai bisogno di spazio, dillo con una frase, tipo: \"ho bisogno di un'ora, poi ne parliamo\". Così Giulia non legge il silenzio come distanza. Abbraccia Giulia senza un motivo, quando passi in cucina o prima di uscire. Il contatto fisico è il modo più semplice per dare conferme senza aspettare che vengano chieste.\n\nMarco: Domattina, quando arriva il caffè, guarda Marco e di': \"grazie, questo mi cambia la mattina\". Per Marco, un gesto notato vale più di dieci complimenti. Quando Marco è sotto stress, proponi una volta sola di parlarne e poi lascia tempo. Per Marco, avere spazio è un segno di fiducia. Occupati di una piccola cosa pratica che di solito fa Marco, senza annunciarlo. Per Marco, una giornata più leggera parla più di tante frasi."
+  }
+ },
+ {
+  "key": "love_pl",
+  "report": {
+   "version": 2,
+   "headline": "Ola chce słów, a pamięta zupę, Kuba ma odwrotnie",
+   "story": "Ola mówi, że najbardziej liczą się słowa, a ostatnia chwila prawdziwej miłości to dla Oli zupa w czasie choroby. Kuba stawia na pomoc w codziennych sprawach, a dla Kuby taką chwilą jest przemowa na urodzinach. Czyli sposób drugiej strony trafia do was mocniej, niż myślicie. Różnica jest jedna: Ola prawie nigdy nie ma wrażenia, że coś przechodzi bez echa, a Kuba ma je często.",
+   "reads": [
+    {
+     "name": "Ola",
+     "line": "Słowa przychodzą ci łatwo i dajesz ich dużo, co wieczór. Ale kiedy jest naprawdę ciężko, najbardziej trafia do ciebie coś zrobionego, a nie powiedzianego. Kuba zna ten sposób lepiej, niż ci się wydaje."
+    },
+    {
+     "name": "Kuba",
+     "line": "Okazujesz miłość czynami, jak codzienna kawa, i liczysz, że Ola to zauważy bez słowa. A najmocniej działa na ciebie przemowa, czyli słowa na głos. Pochwała jest ci bardziej potrzebna, niż przyznajesz."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ola",
+     "items": [
+      "Powiedz Oli coś miłego choć raz dziennie, nawet krótko przy wyjściu z domu. Dzień bez takiego słowa Ola odczuwa mocniej, niż widać.",
+      "Kiedy Ola się stresuje, usiądź obok i zapytaj, co się dzieje, zamiast czekać, aż minie. Dla Oli rozmowa to sposób, żeby się uspokoić.",
+      "Przytul Olę bez okazji, na przykład przy mijaniu się w kuchni. Dla Oli dotyk w zwykły dzień to znak, że wszystko jest w porządku."
+     ]
+    },
+    {
+     "name": "Kuba",
+     "items": [
+      "Nazwij na głos jedną konkretną rzecz, w której Kuba ci dziś pomaga, zamiast ogólnego „kocham”. Dla Kuby konkretne „dzięki” znaczy więcej niż ogólne słowa.",
+      "Gdy Kuba jest pod presją, daj Kubie godzinę spokoju, a dopiero potem zapytaj, jak się trzyma. Wtedy Kuba ma siłę rozmawiać.",
+      "Od czasu do czasu powiedz przy znajomych albo rodzinie, co w Kubie cenisz. Takie słowa przy innych zostają Kubie w pamięci na długo."
+     ]
+    }
+   ],
+   "summary": "Ola mówi, że najbardziej liczą się słowa, a ostatnia chwila prawdziwej miłości to dla Oli zupa w czasie choroby. Kuba stawia na pomoc w codziennych sprawach, a dla Kuby taką chwilą jest przemowa na urodzinach. Czyli sposób drugiej strony trafia do was mocniej, niż myślicie. Różnica jest jedna: Ola prawie nigdy nie ma wrażenia, że coś przechodzi bez echa, a Kuba ma je często.",
+   "insights": [
+    {
+     "title": "Ola",
+     "text": "Słowa przychodzą ci łatwo i dajesz ich dużo, co wieczór. Ale kiedy jest naprawdę ciężko, najbardziej trafia do ciebie coś zrobionego, a nie powiedzianego. Kuba zna ten sposób lepiej, niż ci się wydaje."
+    },
+    {
+     "title": "Kuba",
+     "text": "Okazujesz miłość czynami, jak codzienna kawa, i liczysz, że Ola to zauważy bez słowa. A najmocniej działa na ciebie przemowa, czyli słowa na głos. Pochwała jest ci bardziej potrzebna, niż przyznajesz."
+    }
+   ],
+   "blindSpot": "Ola: Powiedz Oli coś miłego choć raz dziennie, nawet krótko przy wyjściu z domu. Dzień bez takiego słowa Ola odczuwa mocniej, niż widać. Kiedy Ola się stresuje, usiądź obok i zapytaj, co się dzieje, zamiast czekać, aż minie. Dla Oli rozmowa to sposób, żeby się uspokoić. Przytul Olę bez okazji, na przykład przy mijaniu się w kuchni. Dla Oli dotyk w zwykły dzień to znak, że wszystko jest w porządku.\n\nKuba: Nazwij na głos jedną konkretną rzecz, w której Kuba ci dziś pomaga, zamiast ogólnego „kocham”. Dla Kuby konkretne „dzięki” znaczy więcej niż ogólne słowa. Gdy Kuba jest pod presją, daj Kubie godzinę spokoju, a dopiero potem zapytaj, jak się trzyma. Wtedy Kuba ma siłę rozmawiać. Od czasu do czasu powiedz przy znajomych albo rodzinie, co w Kubie cenisz. Takie słowa przy innych zostają Kubie w pamięci na długo."
+  }
+ },
+ {
+  "key": "love_fr",
+  "report": {
+   "version": 2,
+   "headline": "La façon d'aimer de l'autre vous touche le plus",
+   "story": "Léa dit que les mots comptent le plus, mais son dernier vrai moment d'amour, c'est une soupe de Hugo. Hugo préfère les gestes, et pourtant son moment à retenir, c'est le discours de Léa pour son anniversaire. Le plus fort pour vous deux, c'est quand l'autre sort de sa façon habituelle d'aimer. Il y a aussi un écart : Léa sent presque toujours qu'on l'aime, alors que Hugo a souvent l'impression que ses efforts passent inaperçus.",
+   "reads": [
+    {
+     "name": "Léa",
+     "line": "Tu dis l'amour avec des mots, tous les soirs s'il le faut. Pourtant, ton souvenir le plus fort, c'est une soupe, sans grand discours. Les petits gestes de Hugo comptent plus pour toi que tu ne le penses."
+    },
+    {
+     "name": "Hugo",
+     "line": "Tu montres ton amour en faisant, sans bruit, jour après jour. Mais ce que tu gardes en tête, c'est un discours, donc des mots. Tu as plus besoin d'entendre que tu comptes que tu ne veux l'admettre."
+    }
+   ],
+   "care": [
+    {
+     "name": "Léa",
+     "items": [
+      "Quand tu fais quelque chose pour Léa, ajoute une phrase simple : « je l'ai fait pour toi ». Le geste touche Léa, mais les mots rassurent vraiment.",
+      "Prends la main de Léa en passant ou devant un film, sans raison particulière. Ce petit contact dit à Léa que tout va bien.",
+      "Quand le stress monte chez Léa, pose une question et écoute dix minutes, sans chercher de solution. En parler apaise Léa plus que n'importe quel conseil."
+     ]
+    },
+    {
+     "name": "Hugo",
+     "items": [
+      "Remarque à voix haute un petit truc précis que Hugo fait pour toi, surtout le matin. Hugo donne beaucoup sans rien dire et a besoin de savoir que ça se voit.",
+      "Quand le stress monte chez Hugo, laisse un peu d'air avant de proposer d'en parler. Ce calme aide Hugo à revenir vers toi plus vite.",
+      "De temps en temps, dis à Hugo pourquoi tu l'aimes, avec un exemple précis. Hugo ne le demande jamais, mais ces mots comptent beaucoup."
+     ]
+    }
+   ],
+   "summary": "Léa dit que les mots comptent le plus, mais son dernier vrai moment d'amour, c'est une soupe de Hugo. Hugo préfère les gestes, et pourtant son moment à retenir, c'est le discours de Léa pour son anniversaire. Le plus fort pour vous deux, c'est quand l'autre sort de sa façon habituelle d'aimer. Il y a aussi un écart : Léa sent presque toujours qu'on l'aime, alors que Hugo a souvent l'impression que ses efforts passent inaperçus.",
+   "insights": [
+    {
+     "title": "Léa",
+     "text": "Tu dis l'amour avec des mots, tous les soirs s'il le faut. Pourtant, ton souvenir le plus fort, c'est une soupe, sans grand discours. Les petits gestes de Hugo comptent plus pour toi que tu ne le penses."
+    },
+    {
+     "title": "Hugo",
+     "text": "Tu montres ton amour en faisant, sans bruit, jour après jour. Mais ce que tu gardes en tête, c'est un discours, donc des mots. Tu as plus besoin d'entendre que tu comptes que tu ne veux l'admettre."
+    }
+   ],
+   "blindSpot": "Léa: Quand tu fais quelque chose pour Léa, ajoute une phrase simple : « je l'ai fait pour toi ». Le geste touche Léa, mais les mots rassurent vraiment. Prends la main de Léa en passant ou devant un film, sans raison particulière. Ce petit contact dit à Léa que tout va bien. Quand le stress monte chez Léa, pose une question et écoute dix minutes, sans chercher de solution. En parler apaise Léa plus que n'importe quel conseil.\n\nHugo: Remarque à voix haute un petit truc précis que Hugo fait pour toi, surtout le matin. Hugo donne beaucoup sans rien dire et a besoin de savoir que ça se voit. Quand le stress monte chez Hugo, laisse un peu d'air avant de proposer d'en parler. Ce calme aide Hugo à revenir vers toi plus vite. De temps en temps, dis à Hugo pourquoi tu l'aimes, avec un exemple précis. Hugo ne le demande jamais, mais ces mots comptent beaucoup."
+  }
+ }
+]

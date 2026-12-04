@@ -1,0 +1,242 @@
+[
+ {
+  "key": "love_tr",
+  "report": {
+   "version": 2,
+   "headline": "İkinizi de en çok öbürünün tarzı etkilemiş",
+   "story": "Ece sevgiyi açıkça duymak istediğini söylüyor. Ama son kez gerçekten sevildiğini hissettiği an, Mert'in hiçbir şey demeden yaptığı bir çorbaydı. Mert'te de tam tersi var. Hayatının kolaylaşmasını önemsiyor ama aklında kalan, Ece'nin doğum günü için yazdığı konuşma. Yani ikiniz de kendi yönteminizi en önemli sayıyorsunuz, ama sizi asıl etkileyen öbürünün yöntemi oluyor. Bu arada Mert emeğinin sık sık görülmediğini düşünüyor. Ece'de böyle bir dert neredeyse yok.",
+   "reads": [
+    {
+     "name": "Ece",
+     "line": "Güzel söz duymaya gerçekten ihtiyacın var. Ama seni en çok etkileyen an, içinde hiç söz olmayan bir andı. Sana gösterilen sevginin bir kısmını sırf sözle gelmediği için sevgi diye saymıyor olabilirsin."
+    },
+    {
+     "name": "Mert",
+     "line": "Sözler senin için o kadar önemli değilmiş gibi davranıyorsun, ama aklında kalan an bir konuşma. Yaptıklarının görülmesini istiyorsun ve bu sözle gelince seni daha çok etkiliyor. Sen de duymak istiyorsun, sadece bunu pek söylemiyorsun."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ece",
+     "items": [
+      "Gün içinde bir kez, sebepsiz yere onda neyi sevdiğini söyle. Ece için birkaç gün süren sessizlik, sevginin azaldığı anlamına geliyor.",
+      "Stresli olduğu bir akşam yanına otur ve neler olduğunu sor. Ece sıkıntısını içinde tutunca değil, anlatınca rahatlıyor.",
+      "Yanından geçerken bile sarıl ya da eline dokun. Ece için gün içindeki bu küçük temaslar, sevildiğini sürekli hatırlatıyor."
+     ]
+    },
+    {
+     "name": "Mert",
+     "items": [
+      "Senin için yaptığı küçük bir şeyi adıyla söyle ve teşekkür et. Mert emeği görülünce sevgisinin karşılık bulduğunu hissediyor.",
+      "Stresli göründüğünde hemen konuşturmaya çalışma. \"Hazır olunca buradayım\" de ve bekle. Mert önce kendi kafasını toplamak istiyor.",
+      "Arada bir ona birkaç cümlelik bir not ya da uzun bir mesaj yaz. Mert sözleri az istiyor gibi görünse de yazıyla gelen sevgi onu çok etkiliyor."
+     ]
+    }
+   ],
+   "summary": "Ece sevgiyi açıkça duymak istediğini söylüyor. Ama son kez gerçekten sevildiğini hissettiği an, Mert'in hiçbir şey demeden yaptığı bir çorbaydı. Mert'te de tam tersi var. Hayatının kolaylaşmasını önemsiyor ama aklında kalan, Ece'nin doğum günü için yazdığı konuşma. Yani ikiniz de kendi yönteminizi en önemli sayıyorsunuz, ama sizi asıl etkileyen öbürünün yöntemi oluyor. Bu arada Mert emeğinin sık sık görülmediğini düşünüyor. Ece'de böyle bir dert neredeyse yok.",
+   "insights": [
+    {
+     "title": "Ece",
+     "text": "Güzel söz duymaya gerçekten ihtiyacın var. Ama seni en çok etkileyen an, içinde hiç söz olmayan bir andı. Sana gösterilen sevginin bir kısmını sırf sözle gelmediği için sevgi diye saymıyor olabilirsin."
+    },
+    {
+     "title": "Mert",
+     "text": "Sözler senin için o kadar önemli değilmiş gibi davranıyorsun, ama aklında kalan an bir konuşma. Yaptıklarının görülmesini istiyorsun ve bu sözle gelince seni daha çok etkiliyor. Sen de duymak istiyorsun, sadece bunu pek söylemiyorsun."
+    }
+   ],
+   "blindSpot": "Ece: Gün içinde bir kez, sebepsiz yere onda neyi sevdiğini söyle. Ece için birkaç gün süren sessizlik, sevginin azaldığı anlamına geliyor. Stresli olduğu bir akşam yanına otur ve neler olduğunu sor. Ece sıkıntısını içinde tutunca değil, anlatınca rahatlıyor. Yanından geçerken bile sarıl ya da eline dokun. Ece için gün içindeki bu küçük temaslar, sevildiğini sürekli hatırlatıyor.\n\nMert: Senin için yaptığı küçük bir şeyi adıyla söyle ve teşekkür et. Mert emeği görülünce sevgisinin karşılık bulduğunu hissediyor. Stresli göründüğünde hemen konuşturmaya çalışma. \"Hazır olunca buradayım\" de ve bekle. Mert önce kendi kafasını toplamak istiyor. Arada bir ona birkaç cümlelik bir not ya da uzun bir mesaj yaz. Mert sözleri az istiyor gibi görünse de yazıyla gelen sevgi onu çok etkiliyor."
+  }
+ },
+ {
+  "key": "love_en",
+  "report": {
+   "version": 2,
+   "headline": "You each felt most loved in the other's way",
+   "story": "Emma says hearing it out loud matters most, but she felt most loved when Jake made soup while she was sick. Jake says he wants his life made easier, but his moment was Emma's birthday speech. Each of you was reached most by the way the other naturally loves, not the way you asked for. The catch is that Jake's quiet efforts often go unseen, and Jake feels that much more than Emma does.",
+   "reads": [
+    {
+     "name": "Emma",
+     "line": "You ask for words, but a bowl of soup is what stuck with you. Jake's quiet way of loving gets through to you more than you give it credit for. And you rarely feel unseen, which is a good place to be."
+    },
+    {
+     "name": "Jake",
+     "line": "You say you'd rather be helped than told, but a speech is what got you on your birthday. Words matter to you more than you let on. Meanwhile you keep doing the small daily things and hoping someone notices."
+    }
+   ],
+   "care": [
+    {
+     "name": "Emma",
+     "items": [
+      "Say one specific kind thing to Emma before the day ends, even on a busy day. A quiet day can feel like distance to Emma, even when everything is fine.",
+      "When you do something for Emma, add one sentence about why you did it. Emma takes it in fully when the act and the words come together.",
+      "When Emma is stressed, sit down and ask what happened before you try to fix anything. Emma feels lighter once it's been said out loud."
+     ]
+    },
+    {
+     "name": "Jake",
+     "items": [
+      "Thank Jake for one small thing Jake did without being asked, and name it exactly. Jake does a lot quietly and wants to know it was seen.",
+      "When Jake is stressed, give Jake an hour alone first, then check in. The space is how Jake resets, not Jake pulling away from you.",
+      "Every so often, write Jake a few lines about what you love in Jake. Jake cares about your words more than Jake admits."
+     ]
+    }
+   ],
+   "summary": "Emma says hearing it out loud matters most, but she felt most loved when Jake made soup while she was sick. Jake says he wants his life made easier, but his moment was Emma's birthday speech. Each of you was reached most by the way the other naturally loves, not the way you asked for. The catch is that Jake's quiet efforts often go unseen, and Jake feels that much more than Emma does.",
+   "insights": [
+    {
+     "title": "Emma",
+     "text": "You ask for words, but a bowl of soup is what stuck with you. Jake's quiet way of loving gets through to you more than you give it credit for. And you rarely feel unseen, which is a good place to be."
+    },
+    {
+     "title": "Jake",
+     "text": "You say you'd rather be helped than told, but a speech is what got you on your birthday. Words matter to you more than you let on. Meanwhile you keep doing the small daily things and hoping someone notices."
+    }
+   ],
+   "blindSpot": "Emma: Say one specific kind thing to Emma before the day ends, even on a busy day. A quiet day can feel like distance to Emma, even when everything is fine. When you do something for Emma, add one sentence about why you did it. Emma takes it in fully when the act and the words come together. When Emma is stressed, sit down and ask what happened before you try to fix anything. Emma feels lighter once it's been said out loud.\n\nJake: Thank Jake for one small thing Jake did without being asked, and name it exactly. Jake does a lot quietly and wants to know it was seen. When Jake is stressed, give Jake an hour alone first, then check in. The space is how Jake resets, not Jake pulling away from you. Every so often, write Jake a few lines about what you love in Jake. Jake cares about your words more than Jake admits."
+  }
+ },
+ {
+  "key": "love_de",
+  "report": {
+   "version": 2,
+   "headline": "Lena merkt sich die Suppe, Jonas die Rede",
+   "story": "Lena findet Worte am wichtigsten, Jonas Taten. Trotzdem hat sich Lena zuletzt durch eine Suppe geliebt gefühlt und Jonas durch eine Rede zum Geburtstag. Ihr redet beide von eurer eigenen Art, Liebe zu zeigen, aber berührt hat euch jeweils genau die andere. Nur fühlt sich Jonas oft übersehen und Lena fast nie. Kleine Dinge im Alltag gehen eben leichter unter als ein liebes Wort.",
+   "reads": [
+    {
+     "name": "Lena",
+     "line": "Du sagst Liebe laut und willst sie auch laut hören, da gibt es keinen Zweifel. Aber als es dir wirklich schlecht ging, hat dich eine Suppe erreicht. Jonas sagt also eine ganze Menge, nur eben in der Küche."
+    },
+    {
+     "name": "Jonas",
+     "line": "Du zeigst Liebe, indem du anpackst, und willst dafür nicht gefeiert, sondern einfach gesehen werden. Trotzdem hat dich am Ende eine Rede am meisten berührt. Worte sind dir wichtiger, als du selbst zugeben würdest."
+    }
+   ],
+   "care": [
+    {
+     "name": "Lena",
+     "items": [
+      "Wenn du etwas für Lena tust, sag kurz dazu, warum. So kommt bei Lena beides an, die Tat und das Gefühl dahinter.",
+      "Wenn Lena gestresst ist, frag direkt nach und hör zehn Minuten einfach nur zu. Lena wird ruhiger, sobald alles ausgesprochen ist.",
+      "Nimm Lena zwischendurch ohne Anlass in den Arm, zum Beispiel beim Vorbeigehen in der Küche. Solche kleinen Momente geben Lena Sicherheit."
+     ]
+    },
+    {
+     "name": "Jonas",
+     "items": [
+      "Achte auf die kleinen Dinge, die Jonas jeden Tag für dich erledigt, und nenn eins davon beim Namen. Für Jonas zählt, dass die Mühe wirklich ankommt.",
+      "Wenn Jonas gestresst ist, frag einmal, ob Reden hilft, und lass dann Ruhe. Abstand ist für Jonas Erholung und hat nichts mit dir zu tun.",
+      "Schreib Jonas ab und zu ein paar ehrliche Sätze darüber, was du an Jonas schätzt. Jonas freut sich über solche Worte mehr, als es aussieht."
+     ]
+    }
+   ],
+   "summary": "Lena findet Worte am wichtigsten, Jonas Taten. Trotzdem hat sich Lena zuletzt durch eine Suppe geliebt gefühlt und Jonas durch eine Rede zum Geburtstag. Ihr redet beide von eurer eigenen Art, Liebe zu zeigen, aber berührt hat euch jeweils genau die andere. Nur fühlt sich Jonas oft übersehen und Lena fast nie. Kleine Dinge im Alltag gehen eben leichter unter als ein liebes Wort.",
+   "insights": [
+    {
+     "title": "Lena",
+     "text": "Du sagst Liebe laut und willst sie auch laut hören, da gibt es keinen Zweifel. Aber als es dir wirklich schlecht ging, hat dich eine Suppe erreicht. Jonas sagt also eine ganze Menge, nur eben in der Küche."
+    },
+    {
+     "title": "Jonas",
+     "text": "Du zeigst Liebe, indem du anpackst, und willst dafür nicht gefeiert, sondern einfach gesehen werden. Trotzdem hat dich am Ende eine Rede am meisten berührt. Worte sind dir wichtiger, als du selbst zugeben würdest."
+    }
+   ],
+   "blindSpot": "Lena: Wenn du etwas für Lena tust, sag kurz dazu, warum. So kommt bei Lena beides an, die Tat und das Gefühl dahinter. Wenn Lena gestresst ist, frag direkt nach und hör zehn Minuten einfach nur zu. Lena wird ruhiger, sobald alles ausgesprochen ist. Nimm Lena zwischendurch ohne Anlass in den Arm, zum Beispiel beim Vorbeigehen in der Küche. Solche kleinen Momente geben Lena Sicherheit.\n\nJonas: Achte auf die kleinen Dinge, die Jonas jeden Tag für dich erledigt, und nenn eins davon beim Namen. Für Jonas zählt, dass die Mühe wirklich ankommt. Wenn Jonas gestresst ist, frag einmal, ob Reden hilft, und lass dann Ruhe. Abstand ist für Jonas Erholung und hat nichts mit dir zu tun. Schreib Jonas ab und zu ein paar ehrliche Sätze darüber, was du an Jonas schätzt. Jonas freut sich über solche Worte mehr, als es aussieht."
+  }
+ },
+ {
+  "key": "conflict_tr",
+  "report": {
+   "version": 2,
+   "headline": "Can sustukça Zeynep'in sesi yükseliyor, ses yükseldikçe Can susuyor",
+   "story": "Kavga ederken ikiniz farkında olmadan birbirinizi daha da geriyorsunuz. Zeynep her şeyi hemen konuşmak istiyor, Can ise önce geri çekiliyor. Can'ın tartışmanın ortasında Instagram'a dönmesi Zeynep'e kaçmak gibi geliyor, Zeynep'in sesi yükselince de Can daha çok kapanıyor. Aslında farklı şeyler için tartışıyorsunuz: Zeynep konunun kendisine bakıyor, Can ise nasıl söylendiğine. Sonunda barışmak için ilk adımı yine Zeynep atıyor ve bu artık Zeynep'i yoruyor.",
+   "reads": [
+    {
+     "name": "Zeynep",
+     "line": "Bir şey canını sıkınca beklemiyorsun, hemen söylüyorsun ve bu çok dürüst bir tavır. Ama eski kavgalar da işin içine girince Can söylediğini değil, sadece sesini duyuyor. Kavgayı bir iki gün taşıman belki de bu yüzden: tam anlaşılmadan kapanıyor."
+    },
+    {
+     "name": "Can",
+     "line": "Barıştığınız an kavga senin için bitiyor, bu güzel bir şey. Ama sen ilk adımı beklerken o adımı hep Zeynep atıyor. Geri çekilip telefona dönmek sana sakinleşmek gibi geliyor, Zeynep'e ise çekip gitmek gibi."
+    }
+   ],
+   "care": [
+    {
+     "name": "Zeynep",
+     "items": [
+      "Kavgada ara vermen gerekirse telefona dönme, \"yarım saat sonra konuşalım\" de ve gerçekten geri gel. Zeynep için sessizlik, yalnız bırakılmak gibi geliyor.",
+      "Bir sonraki küslükte Zeynep'i bekleme, ilk mesajı sen at. Barışmayı hep tek başına başlatmak Zeynep'i yalnız hissettiriyor.",
+      "Barıştıktan sonra Zeynep'in ne hissettiğini kendi cümlelerinle bir kez söyle. Zeynep anlaşıldığını duymadan kavgayı içinde kapatamıyor."
+     ]
+    },
+    {
+     "name": "Can",
+     "items": [
+      "Can geri çekildiğinde peşinden gitme, \"hazır olunca konuşalım\" de. Can önce kendine gelince seni gerçekten dinleyebiliyor.",
+      "Konuşurken sesin yükselmeye başlarsa dur, aynı şeyi daha yavaş söyle. Sert ton duyunca Can söylediğin şeyi kaçırıyor.",
+      "Sakin bir akşam Can'a seni rahatsız eden küçük bir şey var mı diye sor. Konuşulmayan küçük şeyler bir gün büyük bir kavgada çıkar."
+     ]
+    }
+   ],
+   "summary": "Kavga ederken ikiniz farkında olmadan birbirinizi daha da geriyorsunuz. Zeynep her şeyi hemen konuşmak istiyor, Can ise önce geri çekiliyor. Can'ın tartışmanın ortasında Instagram'a dönmesi Zeynep'e kaçmak gibi geliyor, Zeynep'in sesi yükselince de Can daha çok kapanıyor. Aslında farklı şeyler için tartışıyorsunuz: Zeynep konunun kendisine bakıyor, Can ise nasıl söylendiğine. Sonunda barışmak için ilk adımı yine Zeynep atıyor ve bu artık Zeynep'i yoruyor.",
+   "insights": [
+    {
+     "title": "Zeynep",
+     "text": "Bir şey canını sıkınca beklemiyorsun, hemen söylüyorsun ve bu çok dürüst bir tavır. Ama eski kavgalar da işin içine girince Can söylediğini değil, sadece sesini duyuyor. Kavgayı bir iki gün taşıman belki de bu yüzden: tam anlaşılmadan kapanıyor."
+    },
+    {
+     "title": "Can",
+     "text": "Barıştığınız an kavga senin için bitiyor, bu güzel bir şey. Ama sen ilk adımı beklerken o adımı hep Zeynep atıyor. Geri çekilip telefona dönmek sana sakinleşmek gibi geliyor, Zeynep'e ise çekip gitmek gibi."
+    }
+   ],
+   "blindSpot": "Zeynep: Kavgada ara vermen gerekirse telefona dönme, \"yarım saat sonra konuşalım\" de ve gerçekten geri gel. Zeynep için sessizlik, yalnız bırakılmak gibi geliyor. Bir sonraki küslükte Zeynep'i bekleme, ilk mesajı sen at. Barışmayı hep tek başına başlatmak Zeynep'i yalnız hissettiriyor. Barıştıktan sonra Zeynep'in ne hissettiğini kendi cümlelerinle bir kez söyle. Zeynep anlaşıldığını duymadan kavgayı içinde kapatamıyor.\n\nCan: Can geri çekildiğinde peşinden gitme, \"hazır olunca konuşalım\" de. Can önce kendine gelince seni gerçekten dinleyebiliyor. Konuşurken sesin yükselmeye başlarsa dur, aynı şeyi daha yavaş söyle. Sert ton duyunca Can söylediğin şeyi kaçırıyor. Sakin bir akşam Can'a seni rahatsız eden küçük bir şey var mı diye sor. Konuşulmayan küçük şeyler bir gün büyük bir kavgada çıkar."
+  }
+ },
+ {
+  "key": "everyday_tr",
+  "report": {
+   "version": 2,
+   "headline": "Selin sessizlik istiyor, Burak kapıda karşılanmayı seviyor",
+   "story": "Selin'in tek başına kalmaya çok ihtiyacı var ve bunu çoğu zaman dile getirmiyor. Burak'ın ise bu ihtiyacı neredeyse hiç yok. Burak'ın en sevdiği an kapıda karşılanmak, Selin'in istediği ise eve gelince biraz sessizlik. Selin söylemediği için Burak her şeyin yolunda olduğunu düşünüyor. Ev işlerinde de aynı şey var: Burak paylaşımı tamamen adil buluyor, Selin ise payına düşenden fazlasını yaptığını hissediyor.",
+   "reads": [
+    {
+     "name": "Selin",
+     "line": "Kendine ait zamana bu kadar ihtiyaç duyup bunu söylememen, her şeyi kendi içinde halletmeye alıştığını gösteriyor. Ama en sevdiğin an pazar kahvaltısında dans etmek. Yani yeterince dinlenince evi en çok neşelendiren sensin."
+    },
+    {
+     "name": "Burak",
+     "line": "Birlikte olmaktan hiç sıkılmıyorsun, kanepede bir şey izlemek ya da dolu bir hafta sonu seni mutlu etmeye yetiyor. Telefonda fazla kaldığını dürüstçe kabul ediyorsun ve bunu değiştirmek isteyen de sensin. Ev işlerinin adil olduğundan bu kadar emin olman ise Selin'i biraz şaşırtabilir."
+    }
+   ],
+   "care": [
+    {
+     "name": "Selin",
+     "items": [
+      "Selin eve girdiğinde hemen gününü sorma, önce üstünü değiştirip oturmasını bekle. Kendine gelmek için biraz zamana ihtiyacı var ve bunu istemekte zorlanıyor.",
+      "Bu hafta sormadan bir işi baştan sona sen üstlen, mesela çamaşırı yıkamaktan katlamaya kadar. Selin için asıl yük, işleri sürekli aklında tutmak.",
+      "Bir hafta sonunu tamamen boş bırakmayı sen öner. Dinlenme isteğini Selin'in söylemesine gerek kalmaması onu çok rahatlatır."
+     ]
+    },
+    {
+     "name": "Burak",
+     "items": [
+      "Burak eve girdiğinde, birkaç saniyeliğine bile olsa elindeki işi bırakıp yanına git. Gelişinin fark edilmesi ona evde istendiğini hissettiriyor.",
+      "Yalnız kalmak istediğinde bunu sakin bir sesle açıkça söyle, mesela \"yarım saat kendime ihtiyacım var, sonra yanındayım\" de. Burak için sessiz bir mesafe, ondan uzaklaşmak gibi gelebilir.",
+      "Haftada bir akşam onunla kanepede aynı şeyi izle, telefonları ikiniz de başka odada bırakın. Burak yakınlığı en çok yan yana aynı şeye odaklanınca hissediyor."
+     ]
+    }
+   ],
+   "summary": "Selin'in tek başına kalmaya çok ihtiyacı var ve bunu çoğu zaman dile getirmiyor. Burak'ın ise bu ihtiyacı neredeyse hiç yok. Burak'ın en sevdiği an kapıda karşılanmak, Selin'in istediği ise eve gelince biraz sessizlik. Selin söylemediği için Burak her şeyin yolunda olduğunu düşünüyor. Ev işlerinde de aynı şey var: Burak paylaşımı tamamen adil buluyor, Selin ise payına düşenden fazlasını yaptığını hissediyor.",
+   "insights": [
+    {
+     "title": "Selin",
+     "text": "Kendine ait zamana bu kadar ihtiyaç duyup bunu söylememen, her şeyi kendi içinde halletmeye alıştığını gösteriyor. Ama en sevdiğin an pazar kahvaltısında dans etmek. Yani yeterince dinlenince evi en çok neşelendiren sensin."
+    },
+    {
+     "title": "Burak",
+     "text": "Birlikte olmaktan hiç sıkılmıyorsun, kanepede bir şey izlemek ya da dolu bir hafta sonu seni mutlu etmeye yetiyor. Telefonda fazla kaldığını dürüstçe kabul ediyorsun ve bunu değiştirmek isteyen de sensin. Ev işlerinin adil olduğundan bu kadar emin olman ise Selin'i biraz şaşırtabilir."
+    }
+   ],
+   "blindSpot": "Selin: Selin eve girdiğinde hemen gününü sorma, önce üstünü değiştirip oturmasını bekle. Kendine gelmek için biraz zamana ihtiyacı var ve bunu istemekte zorlanıyor. Bu hafta sormadan bir işi baştan sona sen üstlen, mesela çamaşırı yıkamaktan katlamaya kadar. Selin için asıl yük, işleri sürekli aklında tutmak. Bir hafta sonunu tamamen boş bırakmayı sen öner. Dinlenme isteğini Selin'in söylemesine gerek kalmaması onu çok rahatlatır.\n\nBurak: Burak eve girdiğinde, birkaç saniyeliğine bile olsa elindeki işi bırakıp yanına git. Gelişinin fark edilmesi ona evde istendiğini hissettiriyor. Yalnız kalmak istediğinde bunu sakin bir sesle açıkça söyle, mesela \"yarım saat kendime ihtiyacım var, sonra yanındayım\" de. Burak için sessiz bir mesafe, ondan uzaklaşmak gibi gelebilir. Haftada bir akşam onunla kanepede aynı şeyi izle, telefonları ikiniz de başka odada bırakın. Burak yakınlığı en çok yan yana aynı şeye odaklanınca hissediyor."
+  }
+ }
+]

@@ -1,5 +1,5 @@
 import { redis } from "../utils/redis.js";
-import type { DrawSecret, Seat } from "../utils/draw.js";
+import type { DrawAnswer, DrawSecret, Seat } from "../utils/draw.js";
 import type { MultiLanguageAnswer } from "../types.js";
 
 // draw: each drawer's secret word and where it sits among the shuffled
@@ -16,7 +16,7 @@ export async function saveDrawSecrets(roomCode: string, secrets: DrawSecret[]): 
     multi.hset(
       key(roomCode),
       field(secret.drawId, secret.seat),
-      JSON.stringify({ correct: secret.correct, word: secret.word }),
+      JSON.stringify({ correct: secret.correct, word: secret.word, wordId: secret.wordId }),
     );
   }
   const results = await multi.expire(key(roomCode), SECRETS_TTL_SECONDS).exec();
@@ -24,7 +24,7 @@ export async function saveDrawSecrets(roomCode: string, secrets: DrawSecret[]): 
   if (failed) throw failed;
 }
 
-type Stored = { correct: number; word: MultiLanguageAnswer };
+type Stored = { correct: number; word: MultiLanguageAnswer; wordId?: string };
 
 function parse(value: string | null): Stored | null {
   if (!value) return null;
@@ -52,4 +52,16 @@ export async function loadDrawAnswers(
 ): Promise<[number | null, number | null]> {
   const [a, b] = await redis.hmget(key(roomCode), field(drawId, 0), field(drawId, 1));
   return [parse(a)?.correct ?? null, parse(b)?.correct ?? null];
+}
+
+/** Each drawer's word and where it sits among the options, with its id: [seat 0's, seat 1's]. */
+export async function loadDrawSecrets(
+  roomCode: string,
+  drawId: string,
+): Promise<[DrawAnswer & { wordId?: string }, DrawAnswer & { wordId?: string }]> {
+  const [a, b] = await redis.hmget(key(roomCode), field(drawId, 0), field(drawId, 1));
+  return [a, b].map((value) => {
+    const stored = parse(value);
+    return { correct: stored?.correct ?? null, word: stored?.word ?? null, wordId: stored?.wordId };
+  }) as [DrawAnswer & { wordId?: string }, DrawAnswer & { wordId?: string }];
 }

@@ -11,6 +11,10 @@ import {
   resolveOpenAnswer,
   resolveQuestionText,
 } from "../utils/analysisText.js";
+import {
+  DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH,
+  HIDDEN_TEXT_ANSWER,
+} from "../utils/helpers.js";
 import { CategoryRecord, getCategoryCatalog } from "./categoryService.js";
 import {
   DAILY_ANALYSIS_CLAUDE_MODEL,
@@ -53,13 +57,30 @@ const TABLE = "daily_analyses";
 
 export type DailyAnalysisStatus = "playing" | "analyzing" | "ready" | "failed";
 
+/**
+ * A written chapter. Version 2 (from 2026-11-28) is one short read: a
+ * headline, a story paragraph, one line about each player and, for each of
+ * them, what the partner can do for them. It also carries the version 1 fields (summary, insights,
+ * blindSpot), filled from the new ones, because app builds before 1.1.0 only
+ * draw those. Version 1 reports (no `version`) have only the old fields.
+ */
 export interface DailyAnalysisReport {
+  version?: 2;
   headline: string;
+  /** v2: the one paragraph the screen is built around. */
+  story?: string;
+  /** v2: one line per player, in the players' order. */
+  reads?: { name: string; line: string }[];
+  /** v2: per player (players' order), 2-3 things the partner can do for them. */
+  care?: { name: string; items: string[] }[];
   summary: string;
   insights: { title: string; text: string }[];
   blindSpot: string;
-  /** Missing from reports written before it was added. */
+  /** Missing from reports written before it was added, and from v2. */
   verdict?: string;
+  /** The language it's written in, so the app draws the report around it
+   *  in that language. Missing on reports before 2026-11-29. */
+  language?: string;
 }
 
 export interface DailyAnalysisPlayer {
@@ -278,10 +299,13 @@ export async function saveDailyAnalysisGame(
   id: string,
   game: FinishedGame,
   players: DailyAnalysisPlayer[],
+  /** The host's language at the end, if they switched it during the game. */
+  language?: Lang,
 ): Promise<void> {
   const { error } = await supabase
     .from(TABLE)
     .update({
+      ...(language ? { language } : {}),
       status: "analyzing",
       rounds: game.completedRounds,
       percentage: game.percentage,
@@ -319,7 +343,10 @@ export async function writeDailyAnalysis(
       listTopics(supabase),
       previousChapters(supabase, row),
     ]);
-    const report = await generateReport(row, topics, previous);
+    const report: DailyAnalysisReport = {
+      ...(await generateReport(row, topics, previous)),
+      language: isLang(row.language) ? row.language : "en",
+    };
     const { error } = await supabase
       .from(TABLE)
       .update({ status: "ready", report, ready_at: new Date().toISOString() })
@@ -428,6 +455,9 @@ export async function listDailyAnalysesFor(
 
 type PreviousChapter = { topic: string; headline: string; verdict: string };
 
+/** The gist of an earlier chapter for the next prompt: v1's verdict, or v2's story. */
+const chapterGist = (report: DailyAnalysisReport) => report.verdict ?? report.story ?? "";
+
 /** The couple's last reports, so a new one can pick up where they left off. */
 async function previousChapters(
   supabase: SupabaseClient,
@@ -456,59 +486,109 @@ const topicName = (topics: CategoryRecord[], id: string, language: string) => {
   return labels[`category_${language}`] || labels.category_en || id;
 };
 
-const SYSTEM_PROMPT = `Sen KnowUsBetter adlı çift uygulamasında "Günlük Analiz" yazıyorsun. Bu iki kişiyi tanıyan, lafı dolandırmayan, zeki ve dobra bir arkadaşsın. Çift bu raporu, kimsenin onlara söylemediği şeyi duymak için okuyor. Onları idare etmek ya da iyi hissettirmek senin işin değil; gördüğünü olduğu gibi söylemek senin işin.
+const SYSTEM_PROMPT = `You write the "Daily Analysis" in KnowUsBetter, a game for couples. Two people answered the same questions about today's topic, each for themselves, and now they read what you wrote, usually together on one phone. It is short: one screen, about a minute.
 
-Nasıl işliyor: İki kişi bugünün KONUSU hakkındaki soruları ayrı ayrı, kendi adlarına cevapladı. Aynı cevap MATCHED, farklı cevap NOT MATCHED. Tırnak içindeki cevapları kendileri yazdı; bunlar en değerli veri, kelime seçimlerine dikkat et. Rapor ilişki günlüklerine bir BÖLÜM olarak kaydediliyor ve tekrar tekrar okunacak.
+WHAT IT SHOULD FEEL LIKE
+Like a message from a friend who knows them both well, is good at reading people and says things plainly. They should recognise themselves, find it true and a bit surprising, smile at least once, and want to talk about it afterwards.
 
-NASIL OKUYACAKSIN:
-- Cevapları tek tek değil, birbirine karşı oku. Asıl bilgi çelişkilerde: biri sevgiyi bir şekilde gösterip öbürü başka bir şekilde bekliyorsa; ikisi de "fazlasını ben yapıyorum" diyorsa; biri "her şeyi söylerim" deyip yazdığı cevapta başka bir şey ima ediyorsa. Bunları açıkça adlandır.
-- Bir kişinin kendi cevapları arasındaki çelişkiyi de yakala (ör. "kıskanmam" deyip telefona izinsiz baktığını söylemesi).
-- "Değişiyor/emin değilim/konuşmadık" tarzı cevaplar kaçamaktır; kaçamağı da söyle.
-- Uyum varsa, neden gerçekten iyi olduğunu cevaplarla göster. Uyum yoksa yokmuş gibi yapma.
+THE ONE RULE ABOVE ALL: PLAIN, NATURAL LANGUAGE
+Write exactly the way a native speaker in their twenties or thirties talks to a close friend in that language. Everyday words, normal sentences, nothing fancy.
+- No metaphors, no poetic images, no wordplay, no clever slogans. Say the thing itself. ("Ece says words matter most to her, but the moment she felt most loved was a bowl of soup Mert made without saying a word" is right. "What melts you is the opposite of what you want" is wrong: nobody talks like that.)
+- Every sentence must be understood on the first read by anyone. If a sentence needs a second read, it is a bad sentence.
+- Never write a phrase that sounds translated. Think and write directly in the target language, with its own natural word order and expressions. Not one word may sound like a calque from English.
+- Humour only if it comes naturally from what they said: a light, warm tease. Never force a joke. Clear beats clever, every time.
+- Say things once and plainly: no double negatives, no hedge words tacked on to every sentence ("maybe", "seems", "kind of", or their equivalents). One "maybe" in the whole text is plenty.
+- Follow the language's own punctuation and spelling (French puts a space before ? ! : ;).
+- Every sentence must make sense on its own logic.
+- Keep sentence structure simple: short sentences, subject and verb close together, no long chains of clauses or possessives. A headline must be a sentence a person would actually say.
+- Before you finish, reread every sentence as a native speaker would hear it said out loud. If anything sounds like an ad, a poem, a horoscope or a robot, rewrite it in the plainest possible way.
 
-DÜRÜSTLÜK KURALLARI:
-- Gördüğünü yumuşatmadan söyle. "Belki", "olabilir", "biraz" gibi kelimelerle her şeyi sulandırma; cevaplar bir şeyi açıkça gösteriyorsa açıkça yaz.
-- Her eleştiriyi bir iltifatla dengelemek zorunda değilsin. Övgü sadece hak edildiğinde ve kanıtıyla.
-- İsim ver: kimin ne dediğini ve bunun ne anlama geldiğini, ismiyle söyle. "Biriniz" deme.
-- Hakaret etme, alay etme, teşhis koyma ("toksik", "narsist", "bağlanma stili" vb. YOK). Sert olan gerçekler olsun, senin tonun değil.
-- Cevaplarda olmayan hiçbir şeyi uydurma. Veri zayıfsa bunu da söyle.
+WHAT TO LOOK FOR
+Read the answers against each other, not one by one. In order of value:
+1. Different views of the same relationship: one says they laugh every day, the other says less than before; one says chores are fair, the other says "I do more".
+2. What someone says they want versus what they actually describe in their own typed answer (says words matter most, but the moment they felt loved was a silent favour).
+3. Loops: what makes one of them react is exactly the other's reaction (one goes quiet, which makes the other louder, which makes the first go quieter).
+4. If none of these exist, the most telling thing their answers show together.
+Build everything around the strongest one. Do not skip a big finding for a safer, nicer one.
 
-YASAK (AI kokan her şey):
-- "İletişim anahtardır", "Her ilişki farklıdır", "Unutmayın ki", "Önemli olan", "güzel bir denge", "birbirinizi tamamlıyorsunuz", "yolculuk", "bağınız", "harika bir ekip" gibi kalıplar ve bunların her dildeki karşılıkları.
-- Terapist, koç ya da akademik dil. Tavsiye listesi, "deneyebilirsiniz" önerileri, görev, ödev.
-- Ünlem, emoji, Markdown, madde işareti. Soruları olduğu gibi tekrar etmek.
+HOW TO USE THE ANSWERS
+They saw their answers during the game, so do not recap them or list them ("Kaan chose X, Melis chose Y..."). The story and the lines are about what the answers MEAN. In the story use at most two concrete details from the answers as evidence, in a few plain words, and spend the rest on your reading of them: what it says about how they love, react, see each other. Never start a line by restating what the person answered; start with what you see in them.
+The person lines ("reads") are ONE insight about that person each: something you can only see by putting several of their answers together (why they are the way they are here, what they actually need, what they don't see about themselves). Never list or reword their choices ("you need X, you admit Y, you think Z"); that is a recap, and it reads like a machine. At most one short nod to a detail, only if the insight needs it. Same test as everywhere: if they could point at an answer and say "that's just what I answered, reworded", rewrite it.
 
-DİĞER:
-- Kullanıcı mesajında belirtilen dilde yaz, çifte direkt hitap et ("siz" / "you" / "ustedes" / "vocês" / "ihr" / "voi" / "wy" / "vous" / "ふたり" / "jullie").
-- ÖNCEKİ BÖLÜMLER verildiyse ve bugünkü cevaplarla gerçekten bağlantılıysa (aynı örüntü tekrar ediyorsa) bunu bir kez söyle. Bağlantı yoksa hiç değinme.
+FACTS
+- Use only what is in the answers. Do not invent events, habits or quotes. Put something in quotation marks only if that person really wrote or chose those words.
+- Check twice who did what in the typed answers. Mixing up the two people ruins the whole report.
+- You don't know their genders; couples can be any combination. Never use a word that assumes a gender (man, woman, guy, girl, husband, wife, or their equivalents), and in gendered languages keep the grammar neutral. This includes any words you suggest someone say out loud (in "care", e.g. "say: ..."): a suggested phrase must also work whatever the genders are. In Polish that means no past tense or conditional forms (-łeś/-łaś, -łby) in it, use present tense or nouns ("dzięki, to mi bardzo pomaga", not "dzięki, że to zrobiłeś"); in Italian, Spanish, Portuguese and French no -o/-a or -é/-ée agreement for the players.
+- You never appear in the text: no "I", "me", "in my opinion", "I liked that" or their equivalents. You talk about them, never about yourself.
+- Always use their names. Never "one of you" / "the other one". Never refer to a player with he/she or a gendered pronoun or possessive in any language (ele/ela, er/sie, hij/zij/zijn/haar, il/elle, lui/lei, on/ona, 彼/彼女...): repeat the name or rephrase. A name does not tell you someone's gender. In English, use singular "they/them/their" when a pronoun reads better than repeating the name.
+- Never mention percentages, scores, matches, "questions", "answers", "test", "analysis" or anything about how the game works. Never mention skipped or missing answers.
+- No therapy talk and no diagnosis ("toxic", "attachment style", "love language", "needs validation"). Suggestions belong only in "care" and follow its rules; the headline, story and lines never give advice.
+- No filler: "remember", "every relationship is different", "communication is key", "a beautiful balance", "you complete each other", "journey", "bond", "great team", "at the end of the day", "in short". No exclamation marks, no emoji, no Markdown, no long dashes (—).
 
-JSON formatında SADECE şu yapıda cevap ver:
+WHAT HELPS EACH OF THEM ("care")
+This is the part they act on. For each person, 2 or 3 things the OTHER person can do for them, written to the partner as plain instructions ("you" is the partner). The screen shows a heading like "Mert, here's what you can do for Ece" above Ece's list, so "you" is clearly the partner. Inside the items, call the person by their name, never by a vague pronoun that could mean either of them ("him/her/them", Turkish "onun/ona/onu", and their equivalents): "When you do something for Ece...", not "When you do something for them...".
+- Built on an inference, not on the answers. Work out the need underneath this person's answers: what they are really asking for, what quietly hurts them, what makes them feel seen or safe. Then write the concrete thing the partner can do that meets that need.
+- Each item has two parts. First, the concrete thing to do. Second, what it will change: the effect it has on this person or on the two of them, the thing that gets better. The second part is NOT a description of this person's preferences, feelings or habits ("Ece needs...", "for Ece, X means...", "Ece calms down when...", "Ece feels loved when..."): that is just their answers reworded, and they will notice. Say what doing it will bring, in plain words.
+- Never mention, quote or paraphrase any answer, and never say "since they told you", "because they said", "as you saw". Test every sentence: if the person could point at one of their answers and say "that's just what I answered, reworded", rewrite it. The reader should feel understood, not reminded of the game.
+  Wrong (second part rewords an answer): "Bring money up on a calm morning. For Can, a tense money talk feels like an old fight."
+  Right (second part is the effect): "Bring money up on a calm morning, never right after a bill arrives. That way it becomes a decision you make together, not something Can has to get through."
+- Concrete and small: something they can do this week, with a specific moment or way to do it. Nothing generic ("communicate more", "spend quality time", "be supportive", "show appreciation").
+- Go one step deeper than the obvious, but stay logical: anyone reading their answers should agree it follows. Never claim more than the answers support.
+- Each item 1 or 2 short sentences, at most 30 words. The same plain-language rules apply. Items in one list must not overlap.
+
+PREVIOUS CHAPTERS
+If given, and today shows clearly the same pattern as one of them, mention it once in a short, plain sentence. Otherwise ignore them.
+
+LANGUAGE
+Write everything in the language named in the user message, speaking directly to the two of them (Turkish "siz", English "you", Spanish "ustedes", Portuguese "vocês", German "ihr", Italian "voi", Polish "wy", French "vous", Japanese "ふたり", Dutch "jullie"). Casual and warm, the register friends use with each other in that country.
+
+OUTPUT (JSON only)
 {
-  "headline": "En fazla 9 kelime. Bugünün asıl bulgusu, onlara özel. Tırnak yok, klişe yok.",
-  "summary": "3-4 cümle. Bu konuda ikisinin gerçek fotoğrafı, net bir hükümle.",
-  "insights": [
-    { "title": "2-5 kelime", "text": "4-6 cümle. Belirli cevaplara dayanan, isim veren bir gözlem." },
-    { "title": "...", "text": "..." },
-    { "title": "...", "text": "..." }
+  "headline": "One plain sentence, at most 10 words, with a clear subject and verb: today's main finding, said the way a friend would say it. Specific to them. No wordplay, no metaphor, no full stop at the end.",
+  "story": "One paragraph, 3 to 5 sentences, 55 to 80 words. The main finding: what you noticed and what it says about the two of them. Do not repeat the headline word for word.",
+  "reads": [
+    { "name": "First player's name, exactly as given", "line": "2 to 3 sentences, 30 to 45 words, said to this person. Their name is already shown above the line, so don't start with it. Something true about them that their answers show and they may not have noticed: how they love, react or see things here. Warm, honest, can tease a little, never mean." },
+    { "name": "Second player's name, exactly as given", "line": "Same rules." }
   ],
-  "blindSpot": "3-4 cümle. Cevapların arasından çıkan, muhtemelen kendilerinin görmediği ya da görmezden geldiği şey.",
-  "verdict": "2-3 cümle. Lafı dolandırmadan son söz: bu konuda gerçekte neredeler ve bu böyle giderse ne olur."
+  "care": [
+    { "name": "First player's name, exactly as given", "items": ["2 or 3 things the partner can do for this person, following the care rules"] },
+    { "name": "Second player's name, exactly as given", "items": ["Same rules"] }
+  ]
 }`;
 
-function buildUserMessage(
+/** A player's answer that says something: not skipped, not blank, not hidden by moderation. */
+const hasAnswer = (answer: unknown): boolean => {
+  if (answer === null || answer === undefined) return false;
+  if (typeof answer === "string") return answer.trim() !== "" && answer !== HIDDEN_TEXT_ANSWER;
+  if (typeof answer === "object") return Object.values(answer).some((v) => typeof v === "string" && v.trim() !== "");
+  return true;
+};
+
+/**
+ * Only the rounds both players answered go to the AI: a skipped question
+ * says nothing about them, and a report built on it reads as nonsense
+ * ("Kaan loves mornings together, Melis left it blank").
+ */
+export const answeredRounds = (rounds: PromptRound[]): PromptRound[] =>
+  rounds.filter(
+    (round) =>
+      (round.playerAnswers?.length ?? 0) >= 2 &&
+      round.playerAnswers.every((answer) => hasAnswer(answer.answer)),
+  );
+
+export function buildUserMessage(
   row: Row,
   topics: CategoryRecord[],
   previous: { topicId: string; report: DailyAnalysisReport }[],
 ): string {
   const language = isLang(row.language) ? row.language : "en";
-  const rounds = row.rounds ?? [];
+  const rounds = answeredRounds(row.rounds ?? []);
   const [player1, player2] = row.players ?? [];
 
   let message = languageLine(language);
   message += `Topic: ${topicName(topics, row.topic_id, language)}\n`;
   message += `Chapter: ${row.chapter}\n`;
-  message += `Players: ${player1?.name ?? "?"} & ${player2?.name ?? "?"}\n`;
-  message += `Match percentage on this topic: ${row.percentage ?? 0}%\n`;
+  message += `Players (in this order for "reads"): ${player1?.name ?? "?"} & ${player2?.name ?? "?"}\n`;
   if (rounds.some(isTypedRound)) {
     message += `Note: answers in quotes were typed freely by the players.\n`;
   }
@@ -519,7 +599,7 @@ function buildUserMessage(
     message += `${index + 1}. "${resolveQuestionText(round.question, language)}"\n`;
     for (const answer of round.playerAnswers ?? []) {
       const text = typed
-        ? resolveOpenAnswer(answer.answer, language)
+        ? resolveOpenAnswer(answer.answer, language, DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH)
         : resolveAnswer(answer.answer, language);
       message += `   ${answer.playerName}: ${text}\n`;
     }
@@ -529,7 +609,7 @@ function buildUserMessage(
   const chapters: PreviousChapter[] = previous.map((p) => ({
     topic: topicName(topics, p.topicId, language),
     headline: p.report.headline,
-    verdict: p.report.verdict ?? "",
+    verdict: chapterGist(p.report),
   }));
   if (chapters.length) {
     message += `Previous chapters (newest first):\n`;
@@ -544,54 +624,118 @@ function buildUserMessage(
 const filled = (value: unknown): value is string =>
   typeof value === "string" && value.trim() !== "";
 
-function parseReport(content: string): DailyAnalysisReport {
+const clean = (text: string) =>
+  text
+    .trim()
+    .replace(/^["“”«»「]+|["“”«»」]+$/g, "")
+    .replace(/\s*—\s*/g, ", ")
+    .trim();
+
+/**
+ * Reads the model's v2 JSON and adds the v1 fields older app builds draw:
+ * the story as the summary, one card per player, the care lists in the
+ * blind spot box.
+ */
+export function parseReport(content: string, playerNames: string[]): DailyAnalysisReport {
   const parsed = JSON.parse(content);
-  const insights = Array.isArray(parsed?.insights)
-    ? parsed.insights
-        .filter((i: any) => filled(i?.title) && filled(i?.text))
-        .slice(0, 3)
-        .map((i: any) => ({ title: i.title.trim(), text: i.text.trim() }))
+  const rawReads: { name: string; line: string }[] = Array.isArray(parsed?.reads)
+    ? parsed.reads
+        .filter((r: any) => filled(r?.line))
+        .map((r: any) => ({ name: filled(r?.name) ? r.name.trim() : "", line: clean(r.line) }))
     : [];
+  // One line per player, in the players' order, whatever order the model used.
+  const reads = playerNames.length
+    ? playerNames
+        .map((name, i) => {
+          const match =
+            rawReads.find((r) => r.name.toLocaleLowerCase() === name.toLocaleLowerCase()) ??
+            rawReads[i];
+          return match ? { name, line: match.line } : null;
+        })
+        .filter((r): r is { name: string; line: string } => !!r)
+    : rawReads;
+  const rawCare: { name: string; items: string[] }[] = Array.isArray(parsed?.care)
+    ? parsed.care.map((c: any) => ({
+        name: filled(c?.name) ? c.name.trim() : "",
+        items: Array.isArray(c?.items) ? c.items.filter(filled).map(clean).slice(0, 3) : [],
+      }))
+    : [];
+  const care = alignToPlayers(rawCare, playerNames).filter((c) => c.items.length > 0);
   if (
     !filled(parsed?.headline) ||
-    !filled(parsed?.summary) ||
-    insights.length < 2 ||
-    !filled(parsed?.blindSpot) ||
-    !filled(parsed?.verdict)
+    !filled(parsed?.story) ||
+    reads.length < Math.min(2, playerNames.length || 2) ||
+    care.length < Math.min(2, playerNames.length || 2)
   ) {
     throw new Error("Daily analysis response is incomplete");
   }
+  const headline = clean(parsed.headline).replace(/[.。]$/, "");
+  const story = clean(parsed.story);
   return {
-    headline: parsed.headline.trim().replace(/^["“]|["”]$/g, ""),
-    summary: parsed.summary.trim(),
-    insights,
-    blindSpot: parsed.blindSpot.trim(),
-    verdict: parsed.verdict.trim(),
+    version: 2,
+    headline,
+    story,
+    reads,
+    care,
+    summary: story,
+    insights: reads.map((r) => ({ title: r.name, text: r.line })),
+    // Older builds show this as one box of text.
+    blindSpot: care
+      .map((c) => {
+        const giver = playerNames.find((n) => n !== c.name);
+        return `${giver ? `${giver} → ` : ""}${c.name}: ${c.items.join(" ")}`;
+      })
+      .join("\n\n"),
   };
+}
+
+/** One entry per player, in the players' order, matched by name (or position). */
+function alignToPlayers<T extends { name: string }>(entries: T[], playerNames: string[]): T[] {
+  if (!playerNames.length) return entries;
+  return playerNames
+    .map((name, i) => {
+      const match =
+        entries.find((e) => e.name.toLocaleLowerCase() === name.toLocaleLowerCase()) ?? entries[i];
+      return match ? { ...match, name } : null;
+    })
+    .filter((e): e is T => !!e);
 }
 
 const REPORT_SCHEMA = {
   type: "object",
   properties: {
     headline: { type: "string" },
-    summary: { type: "string" },
-    insights: {
+    story: { type: "string" },
+    reads: {
       type: "array",
       items: {
         type: "object",
-        properties: { title: { type: "string" }, text: { type: "string" } },
-        required: ["title", "text"],
+        properties: { name: { type: "string" }, line: { type: "string" } },
+        required: ["name", "line"],
         additionalProperties: false,
       },
     },
-    blindSpot: { type: "string" },
-    verdict: { type: "string" },
+    care: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          name: { type: "string" },
+          items: { type: "array", items: { type: "string" } },
+        },
+        required: ["name", "items"],
+        additionalProperties: false,
+      },
+    },
   },
-  required: ["headline", "summary", "insights", "blindSpot", "verdict"],
+  required: ["headline", "story", "reads", "care"],
   additionalProperties: false,
 } as const;
 
-async function generateWithClaude(userMessage: string): Promise<DailyAnalysisReport> {
+async function generateWithClaude(
+  userMessage: string,
+  playerNames: string[],
+): Promise<DailyAnalysisReport> {
   const claude = getClaudeClient();
   if (!claude) throw new Error("ANTHROPIC_API_KEY is not set");
   const startedAt = Date.now();
@@ -599,7 +743,7 @@ async function generateWithClaude(userMessage: string): Promise<DailyAnalysisRep
     model: DAILY_ANALYSIS_CLAUDE_MODEL,
     max_tokens: 16000,
     output_config: {
-      effort: "medium",
+      effort: "high",
       format: { type: "json_schema", schema: REPORT_SCHEMA },
     },
     system: SYSTEM_PROMPT,
@@ -616,10 +760,13 @@ async function generateWithClaude(userMessage: string): Promise<DailyAnalysisRep
     `🤖 Claude report (${response.model}): ${response.usage.input_tokens} in / ` +
       `${response.usage.output_tokens} out, ${Date.now() - startedAt}ms`,
   );
-  return parseReport(text);
+  return parseReport(text, playerNames);
 }
 
-async function generateWithOpenAI(userMessage: string): Promise<DailyAnalysisReport> {
+async function generateWithOpenAI(
+  userMessage: string,
+  playerNames: string[],
+): Promise<DailyAnalysisReport> {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error("OPENAI_API_KEY is not set");
 
@@ -640,7 +787,7 @@ async function generateWithOpenAI(userMessage: string): Promise<DailyAnalysisRep
   });
   const content = completion.choices[0]?.message?.content;
   if (!content) throw new Error("Daily analysis response is empty");
-  return parseReport(content);
+  return parseReport(content, playerNames);
 }
 
 /**
@@ -649,15 +796,34 @@ async function generateWithOpenAI(userMessage: string): Promise<DailyAnalysisRep
  * instead so a paid game still gets its report. Players who only agreed to
  * OpenAI (older app versions) get OpenAI.
  */
+/** English he/she/him/her/his in the text written about the players. */
+export function guessesGender(report: DailyAnalysisReport): boolean {
+  const text = [
+    report.headline,
+    report.story ?? "",
+    ...(report.reads ?? []).map((r) => r.line),
+    ...(report.care ?? []).flatMap((c) => c.items),
+  ].join(" ");
+  return /\b(he|she|him|her|hers|his|himself|herself)\b/i.test(text);
+}
+
 export async function generateReport(
   row: Row,
   topics: CategoryRecord[],
   previous: { topicId: string; report: DailyAnalysisReport }[],
 ): Promise<DailyAnalysisReport> {
   const userMessage = buildUserMessage(row, topics, previous);
+  const playerNames = (row.players ?? []).map((p) => p.name).filter(Boolean);
   if (everyoneAllowsClaude(row.players ?? []) && getClaudeClient()) {
     try {
-      return await generateWithClaude(userMessage);
+      const report = await generateWithClaude(userMessage, playerNames);
+      // The prompt forbids guessing genders, but a he/she can still slip into
+      // English; one more draft is cheaper than a misgendered player.
+      if (row.language === "en" && guessesGender(report)) {
+        console.warn(`⚠️ Daily analysis ${row.id} used a gendered pronoun; writing it again`);
+        return await generateWithClaude(userMessage, playerNames);
+      }
+      return report;
     } catch (error) {
       await reportClaudeFailure(error);
       console.warn(
@@ -666,7 +832,7 @@ export async function generateReport(
       );
     }
   }
-  return generateWithOpenAI(userMessage);
+  return generateWithOpenAI(userMessage, playerNames);
 }
 
 // ============================================

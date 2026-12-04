@@ -1197,6 +1197,9 @@ RETURNING id, category_id, texts;`;
         `🪙 Bildirim ulaşan her kullanıcıya ${coins} coin${users == null ? "" : ` · en fazla ~${users} kullanıcı, ~${users * coins} coin`}`,
       );
     }
+    if ($("p-inbox").checked) {
+      lines.push(`🔔 Zile de eklenecek (${filled.map((l) => LANG_META[l].code).join(", ")})`);
+    }
     box.replaceChildren(
       el("div", { class: `banner ${skipped.length ? "warn" : "ok"}`, text: lines.join("\n") }),
     );
@@ -1222,6 +1225,7 @@ RETURNING id, category_id, texts;`;
   $("p-type").addEventListener("change", renderPushType);
   $("p-texts").addEventListener("input", renderPushPreview);
   $("p-coins").addEventListener("input", renderPushPreview);
+  $("p-inbox").addEventListener("change", renderPushPreview);
   renderPushType();
 
   function collectPush(appUserId) {
@@ -1256,7 +1260,12 @@ RETURNING id, category_id, texts;`;
       : base;
   }
 
-  function renderPushResult(summary, target, coinReward) {
+  function inboxLine(inbox) {
+    if (!inbox) return "";
+    return inbox.error ? `🔔 Zile EKLENEMEDİ: ${inbox.error}` : "🔔 Zile eklendi (Duyurular sekmesinde)";
+  }
+
+  function renderPushResult(summary, target, coinReward, inbox) {
     const perLanguage = LANGS.filter((lang) => summary.byLanguage?.[lang])
       .map((lang) => {
         const s = summary.byLanguage[lang];
@@ -1269,8 +1278,10 @@ RETURNING id, category_id, texts;`;
       summary.invalidatedTokenCount ? `${summary.invalidatedTokenCount} geçersiz token pasif yapıldı` : "",
       summary.totalTokens === 0 ? "Hiç cihaz bulunamadı (dil veya appUserId eşleşmedi)" : "",
       coinRewardLine(coinReward),
+      inboxLine(inbox),
     ].filter(Boolean);
-    const warn = summary.totalFailure || !summary.totalTokens || coinReward?.failedUsers;
+    const warn =
+      summary.totalFailure || !summary.totalTokens || coinReward?.failedUsers || inbox?.error;
     $("push-results").replaceChildren(
       el("div", { class: `banner ${warn ? "warn" : "ok"}`, text: lines.join("\n") }),
     );
@@ -1278,8 +1289,9 @@ RETURNING id, category_id, texts;`;
 
   async function sendPush(body, target) {
     try {
-      const { summary, coinReward } = await api("notifications/send", { method: "POST", body });
-      renderPushResult(summary, target, coinReward);
+      const { summary, coinReward, inbox } = await api("notifications/send", { method: "POST", body });
+      renderPushResult(summary, target, coinReward, inbox);
+      if (inbox?.id) loadAnnouncements().catch(() => {});
       return summary;
     } catch (err) {
       $("push-results").replaceChildren(el("div", { class: "banner err", text: err.message }));
@@ -1313,9 +1325,10 @@ RETURNING id, category_id, texts;`;
       const summaryText = filled
         .map((lang) => `${LANG_META[lang].code}: ${body.texts[lang].title}`)
         .join("\n");
-      const coinText = body.coins
-        ? `\n\n🪙 Bildirim ulaşan HER kullanıcıya ${body.coins} coin eklenecek.`
-        : "";
+      const addToInbox = $("p-inbox").checked;
+      const coinText =
+        (body.coins ? `\n\n🪙 Bildirim ulaşan HER kullanıcıya ${body.coins} coin eklenecek.` : "") +
+        (addToInbox ? "\n\n🔔 Uygulama içi zile de eklenecek." : "");
       const typed = prompt(
         `${target} kullanıcılarına ${reach} cihaza bildirim gidecek:\n\n${summaryText}${coinText}\n\nEmin misin? Göndermek için HERKESE yaz:`,
       );
@@ -1325,7 +1338,7 @@ RETURNING id, category_id, texts;`;
         return;
       }
       if (!state.localBypass) await passkeyAssertion("step-up");
-      await sendPush({ ...body, broadcast: true }, "Gönderildi");
+      await sendPush({ ...body, broadcast: true, addToInbox }, "Gönderildi");
       toast("Bildirim gönderildi");
       loadPushAudience().catch(() => {});
     }),
@@ -1415,6 +1428,7 @@ RETURNING id, category_id, texts;`;
       a.message?.[lang] ? el("div", { class: "a-message", text: a.message[lang] }) : null,
     ]);
     const missing = LANGS.filter((lang) => !a.title?.[lang]);
+    const onlyLanguages = Array.isArray(a.languages) ? a.languages : null;
 
     const dates = [
       a.start_date ? `Başlangıç: ${formatDate(a.start_date)}` : "Başlangıç: hemen",
@@ -1425,9 +1439,14 @@ RETURNING id, category_id, texts;`;
       el("div", { class: "q-meta" }, [
         el("span", { class: `badge ${status.cls}`, text: status.label }),
         el("span", { text: `Öncelik ${a.priority ?? 0}` }),
-        missing.length
-          ? el("span", { class: "badge warn", text: `${missing.map((l) => l.toUpperCase()).join(", ")} yok → EN gösterilir` })
-          : null,
+        a.source === "push" ? el("span", { class: "badge", text: "📲 Bildirimden" }) : null,
+        onlyLanguages
+          ? missing.length
+            ? el("span", { class: "badge", text: `Sadece ${onlyLanguages.map((l) => l.toUpperCase()).join(", ")}` })
+            : null
+          : missing.length
+            ? el("span", { class: "badge warn", text: `${missing.map((l) => l.toUpperCase()).join(", ")} yok → EN gösterilir` })
+            : null,
       ]),
       ...lines,
       el("div", { class: "a-dates", text: dates }),

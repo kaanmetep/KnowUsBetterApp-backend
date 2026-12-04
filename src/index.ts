@@ -17,11 +17,16 @@ import {
   deviceOf,
   isLocalRoom,
   advancesManually,
-  LOCAL_UNTIMED_FALLBACK_SECONDS,
   MANUAL_ADVANCE_FALLBACK_SECONDS,
-  localRoundSeconds,
   makeLocalPartner,
 } from "./localPlay.js";
+import {
+  applyRoundTiming,
+  roundSeconds,
+  secondsUntil,
+  startPartnerCountdown,
+  timingPayload,
+} from "./roundTiming.js";
 import {
   CreateRoomData,
   JoinRoomData,
@@ -43,6 +48,7 @@ import {
   CLIENT_FEATURE_TWO_TRUTHS,
   CLIENT_FEATURE_SCALE,
   CLIENT_FEATURE_DRAW,
+  CLIENT_FEATURE_SCENARIO,
   DailyTopic,
 } from "./types.js";
 import {
@@ -67,6 +73,7 @@ import {
   findAnswerObject,
   isTextQuestion,
   normalizeTextAnswer,
+  textAnswerMaxLength,
   getQuestionDuration,
   getResultDisplayDuration,
   withRevealedAnswer,
@@ -75,6 +82,7 @@ import {
   refundsUnfinishedGame,
   cleanAvatar,
   HIDDEN_TEXT_ANSWER,
+  SCENARIO_TEXT_ANSWER_MAX_LENGTH,
   type SendReactionResult,
   type SocketData,
   type ServerToClientEvents,
@@ -113,6 +121,25 @@ import {
   DAILY_ANALYSIS_LOCK_SECONDS,
   dailyAnalysisLockKey,
 } from "./routes/dailyAnalysis.js";
+import { createScenarioRouter } from "./routes/scenario.js";
+import { createPlayerRouter } from "./routes/player.js";
+import {
+  checkScenarioAnswer,
+  claimScenarioDay,
+  fallbackScenarioDay,
+  gameOnDay,
+  isValidScenarioDay,
+  parseScenarioText,
+  pickText,
+  releaseScenarioGame,
+  saveScenarioAnswers,
+  saveScenarioResult,
+  scenarioForDay,
+  streamScenarioRead,
+  ScenarioUnreadableError,
+  toScenarioRounds,
+  type ScenarioPlayer,
+} from "./services/scenario.js";
 import {
   claimDailyAnalysis,
   CLAUDE_CONSENT_VERSION,
@@ -126,7 +153,7 @@ import {
   saveDailyAnalysisGame,
   writeDailyAnalysis,
 } from "./services/dailyAnalysis.js";
-import { isLang } from "./languages.js";
+import { isLang, LANGS } from "./languages.js";
 import { isClaudePaused } from "./services/claude.js";
 import { createContentRouter } from "./routes/content.js";
 import { logger } from "./utils/logger.js";
@@ -193,7 +220,8 @@ import {
   type Seat,
 } from "./utils/draw.js";
 import { loadDrawings, saveDrawing } from "./services/drawings.js";
-import { loadDrawAnswers, loadDrawWord, saveDrawSecrets } from "./services/drawItSecrets.js";
+import { loadDrawSecrets, loadDrawWord, saveDrawSecrets } from "./services/drawItSecrets.js";
+import { reportDrawGuesses } from "./services/drawGuessStats.js";
 import { pickNextQuestion } from "./nextQuestion.js";
 import { anyActivePass, getPassStatus } from "./services/unlimitedPass.js";
 
@@ -291,6 +319,8 @@ app.use(
 if (supabaseAdmin) {
   app.use("/api/identity", createIdentityRouter(supabaseAdmin));
   app.use("/api/support", createSupportRouter(supabaseAdmin));
+  app.use("/api/scenario", createScenarioRouter(supabaseAdmin));
+  app.use("/api/player", createPlayerRouter(supabaseAdmin));
   app.use("/api/waitlist", createWaitlistRouter(supabaseAdmin));
   app.use(
     "/api/daily-analysis",
@@ -566,6 +596,10 @@ const supportsDraw = (clientFeatures: unknown): boolean =>
   Array.isArray(clientFeatures) &&
   clientFeatures.includes(CLIENT_FEATURE_DRAW);
 
+const supportsScenario = (clientFeatures: unknown): boolean =>
+  Array.isArray(clientFeatures) &&
+  clientFeatures.includes(CLIENT_FEATURE_SCENARIO);
+
 captureConsoleErrors();
 
 type AppSocket = Socket<ClientToServerEvents, ServerToClientEvents, {}, SocketData>;
@@ -819,8 +853,6 @@ function notifyCoinsSpent(appUserId: string, newBalance: number): void {
 // Apps send their own (possibly blank) answer when their timer runs out, so
 // the server timer only closes rounds where an app stopped responding.
 const ROUND_GRACE_SECONDS = 8;
-// The first question appears after the app's start countdown.
-const FIRST_ROUND_EXTRA_SECONDS = 5;
 /** Stored for a player who never answered: never matches, grades as wrong, shows as "—". */
 const NO_ANSWER = "";
 
@@ -909,7 +941,13 @@ const gameStartCharges = {
 
 /** Gives the host back the start cost of a game the server couldn't finish. */
 async function refundGameStart(roomCode: string): Promise<void> {
-  const charge = await gameStartCharges.take(roomCode);
+  await refundCharge(await gameStartCharges.take(roomCode), roomCode);
+}
+
+async function refundCharge(
+  charge: GameStartCharge | undefined,
+  roomCode: string,
+): Promise<void> {
   if (!charge || !supabaseAdmin) return;
   try {
     const refund = await creditCoins(
@@ -940,6 +978,89 @@ type DailyAnalysisStart = {
 // room code -> the daily analysis the game in progress was started for.
 const dailyAnalysisStarts = new Map<string, DailyAnalysisStart>();
 
+type ScenarioStart = {
+  id: string;
+  roomCode: string;
+  day: string;
+  players: { socketId: string; appUserId: string | null; aiConsentVersion?: number }[];
+};
+
+// room code -> the "Ne Yapardın?" game in progress (its claimed day).
+const scenarioStarts = new Map<string, ScenarioStart>();
+
+/** To the game's sockets and to wherever its players are connected now. */
+function emitToPlayers<E extends "scenario-stream" | "scenario-update">(
+  socketIds: string[],
+  appUserIds: string[],
+  event: E,
+  payload: Parameters<ServerToClientEvents[E]>[0],
+): void {
+  const targets = new Set(socketIds);
+  for (const appUserId of appUserIds) {
+    const socketId = userSockets.get(appUserId);
+    if (socketId) targets.add(socketId);
+  }
+  for (const target of targets) (io.to(target).emit as any)(event, payload);
+}
+
+/** Streams Claude's read of a finished scenario game to both players. */
+async function deliverScenario(
+  start: ScenarioStart,
+  scenario: { title: string; situations: string[] },
+  players: ScenarioPlayer[],
+  language: string,
+  charge: GameStartCharge | undefined,
+): Promise<void> {
+  if (!supabaseAdmin) return;
+  const supabase = supabaseAdmin;
+  const socketIds = start.players.map((p) => p.socketId);
+  const appUserIds = start.players
+    .map((p) => p.appUserId)
+    .filter((id): id is string => !!id);
+  const names = players.map((p) => p.name);
+  let latest = "";
+  let seq = 0;
+  let lastEmit = 0;
+  let pending: NodeJS.Timeout | null = null;
+  const flush = () => {
+    pending = null;
+    lastEmit = Date.now();
+    emitToPlayers(socketIds, appUserIds, "scenario-stream", {
+      id: start.id,
+      seq: ++seq,
+      result: parseScenarioText(latest, names, language, { partial: true }),
+    });
+  };
+  try {
+    const result = await streamScenarioRead(scenario, players, language, (text) => {
+      latest = text;
+      if (pending) return;
+      pending = setTimeout(flush, Math.max(0, SCENARIO_STREAM_EMIT_MS - (Date.now() - lastEmit)));
+    });
+    if (pending) clearTimeout(pending);
+    await saveScenarioResult(supabase, start.id, result);
+    emitToPlayers(socketIds, appUserIds, "scenario-update", {
+      id: start.id,
+      status: "ready",
+      result,
+    });
+  } catch (error) {
+    if (pending) clearTimeout(pending);
+    console.error(`❌ Scenario read ${start.id} failed:`, error);
+    // Nothing to keep: the day and the coins go back.
+    await releaseScenarioGame(supabase, start.id);
+    await refundCharge(charge, start.roomCode);
+    emitToPlayers(socketIds, appUserIds, "scenario-update", {
+      id: start.id,
+      status: "failed",
+      ...(error instanceof ScenarioUnreadableError && { reason: "unreadable" as const }),
+    });
+  }
+}
+
+/** How often the read so far goes out while Claude writes it. */
+const SCENARIO_STREAM_EMIT_MS = 120;
+
 /**
  * For a game that won't finish. A daily analysis gives its players their day
  * back and the host their coins; other games are only refunded when asked.
@@ -948,13 +1069,16 @@ async function endUnfinishedGame(roomCode: string, refund: boolean): Promise<voi
   const daily = dailyAnalysisStarts.get(roomCode);
   dailyAnalysisStarts.delete(roomCode);
   if (daily && supabaseAdmin) await releaseDailyAnalysis(supabaseAdmin, daily.id);
-  if (refund || daily) await refundGameStart(roomCode);
+  const scenario = scenarioStarts.get(roomCode);
+  scenarioStarts.delete(roomCode);
+  if (scenario && supabaseAdmin) await releaseScenarioGame(supabaseAdmin, scenario.id);
+  if (refund || daily || scenario) await refundGameStart(roomCode);
   else gameStartCharges.delete(roomCode);
 }
 
 type DailyAnalysisUpdate =
   | { id: string; status: "ready"; report: DailyAnalysisReport }
-  | { id: string; status: "failed" };
+  | { id: string; status: "failed"; reason?: "unreadable" };
 
 /** To the game's sockets and to wherever its players are connected now. */
 function emitDailyAnalysisUpdate(
@@ -982,10 +1106,17 @@ async function deliverDailyAnalysis(daily: DailyAnalysisStart): Promise<void> {
   try {
     const { report } = await writeDailyAnalysis(supabaseAdmin, daily.id);
     emitDailyAnalysisUpdate(socketIds, appUserIds, { id: daily.id, status: "ready", report });
-    // Players still on the results screen see it there; the others get a push.
-    const away = appUserIds.filter(
-      (id) => !findSocketByUserId(id, io, userSockets)?.rooms.has(daily.roomCode),
-    );
+    // Players reading it right now see it there; everyone else gets a push.
+    // Newer apps say whether the report is on screen in the foreground;
+    // older ones only show it on the results screen, so being in the room
+    // is the best guess for them.
+    const away = appUserIds.filter((id) => {
+      const socket = findSocketByUserId(id, io, userSockets);
+      if (!socket) return true;
+      const watching = socket.data.watchingDailyAnalysis;
+      if (watching !== undefined) return watching !== daily.id;
+      return !socket.rooms.has(daily.roomCode);
+    });
     if (away.length) await pushDailyAnalysisReady(supabaseAdmin, away, daily.id);
   } catch (error) {
     console.error(`❌ Daily analysis ${daily.id} failed:`, error);
@@ -1017,8 +1148,8 @@ function withoutOpenAnswers(room: Room): Room {
   };
 }
 
-function newRound(room: Room, question: Question): QuestionRound {
-  return {
+function newRound(room: Room, question: Question, isFirstRound = false): QuestionRound {
+  const round: QuestionRound = {
     question,
     answers: Object.fromEntries(
       room.players.slice(0, 2).map((player) => [player.id, null]),
@@ -1027,6 +1158,8 @@ function newRound(room: Room, question: Question): QuestionRound {
     status: "waiting_answers",
     startedAt: Date.now(),
   };
+  applyRoundTiming(room, round, isFirstRound);
+  return round;
 }
 
 function clearRoundTimer(roomCode: string): void {
@@ -1040,18 +1173,11 @@ function scheduleRoundTimeout(
   round: QuestionRound,
   isFirstRound: boolean,
 ): void {
-  const questionSeconds = getQuestionDuration(room.settings, round.question);
-  // Draw It on one phone: guessing has no clock, this only catches a phone
-  // that was put down mid-game.
-  const untimed = isLocalRoom(room) && round.question.drawIt?.phase === "guess";
-  const seconds =
-    (untimed
-      ? LOCAL_UNTIMED_FALLBACK_SECONDS
-      : isLocalRoom(room)
-        ? localRoundSeconds(questionSeconds)
-        : questionSeconds) +
-    ROUND_GRACE_SECONDS +
-    (isFirstRound ? FIRST_ROUND_EXTRA_SECONDS : 0);
+  // Apps send their blanks at `closesAt`; the grace covers a slow network.
+  const closesAt =
+    round.closesAt ??
+    (round.startedAt ?? Date.now()) + roundSeconds(room, round.question, isFirstRound) * 1000;
+  const seconds = Math.max(0, (closesAt - Date.now()) / 1000) + ROUND_GRACE_SECONDS;
   clearRoundTimer(room.roomCode);
   roundTimers.set(
     room.roomCode,
@@ -1115,6 +1241,10 @@ async function closeUnansweredRound(
     const missing = Object.keys(round.answers).filter(
       (playerId) => round.answers[playerId] === null,
     );
+    // scenario: nothing to read without both answers; the day goes back.
+    if (round.question.scenario && missing.length > 0) {
+      return { scenarioTimeout: await roomManager.resetRoom(roomCode) };
+    }
     if (missing.length > 0) {
       for (const playerId of missing) round.answers[playerId] = NO_ANSWER;
       await roomManager.updateRoom(room);
@@ -1124,6 +1254,16 @@ async function closeUnansweredRound(
     }
     return true;
   });
+  if (open && typeof open === "object") {
+    clearRoundTimer(roomCode);
+    await endUnfinishedGame(roomCode, true);
+    io.to(roomCode).emit("game-cancelled", {
+      message: "The scenario closed before both of you finished writing.",
+      code: "SCENARIO_TIMEOUT",
+      room: open.scenarioTimeout,
+    });
+    return;
+  }
   if (open) await completeRound(roomCode, questionId, startedAt);
 }
 
@@ -1168,7 +1308,7 @@ async function completeRound(
   const question = round.question;
   const [answer1, answer2] = answers;
   const isText = isTextQuestion(question);
-  const answerKey = question.twoTruths || question.drawIt
+  const answerKey = question.twoTruths || question.drawIt || question.scenario
     ? null
     : await getAnswerKey(question, supabaseAdmin);
   let isMatched = false;
@@ -1179,7 +1319,10 @@ async function completeRound(
   let correctMap: QuestionRound["correct"];
   let drawReveal: DrawItReveal | undefined;
 
-  if (isWriteRound(question)) {
+  if (question.scenario) {
+    // Read by the AI after the game; nothing to score.
+    isScored = false;
+  } else if (isWriteRound(question)) {
     // Writing only sets up the guess round that follows.
     isScored = false;
   } else if (question.twoTruths?.phase === "guess") {
@@ -1221,13 +1364,20 @@ async function completeRound(
     isScored = false;
   } else if (question.drawIt?.phase === "guess") {
     const seats = snapshot.players.slice(0, 2);
-    const correct = await loadDrawAnswers(roomCode, question.drawIt.drawId);
+    const secrets = await loadDrawSecrets(roomCode, question.drawIt.drawId);
+    const correct: [number | null, number | null] = [secrets[0].correct, secrets[1].correct];
     const drawings = question.drawIt.drawings ?? [null, null];
+    const guesses: [unknown, unknown] = [
+      round.answers[seats[0]?.id ?? ""] ?? null,
+      round.answers[seats[1]?.id ?? ""] ?? null,
+    ];
     const outcome = scoreGuessRound(
-      [round.answers[seats[0]?.id ?? ""] ?? null, round.answers[seats[1]?.id ?? ""] ?? null],
+      guesses,
       correct,
       [!!drawings[0], !!drawings[1]],
+      [secrets[0].word, secrets[1].word],
     );
+    reportDrawGuesses(snapshot, question, secrets, guesses, outcome.right);
     drawReveal = { correct, points: outcome.points };
     isScored = outcome.scored;
     // "Matched" for draw = you both guessed each other's drawing.
@@ -1315,7 +1465,9 @@ async function completeRound(
 
   const { room, round: completed, isLast } = applied;
   // A guess round reuses its write round's question; draw rounds stand for two words.
-  const seenIds = question.drawIt
+  const seenIds = question.scenario
+    ? []
+    : question.drawIt
     ? question.drawIt.phase === "draw"
       ? question.drawIt.wordIds
       : []
@@ -1353,6 +1505,7 @@ async function completeRound(
         currentQuestionIndex: upcoming.index,
         totalQuestions: room.questions.length,
         duration: getQuestionDuration(room.settings, upcoming.question),
+        ...timingPayload(room, upcoming.question),
       },
     }),
     playerAnswers: room.players.map((player) => ({
@@ -1387,7 +1540,13 @@ async function advanceRound(
   startedAt: number | undefined,
 ): Promise<void> {
   type Outcome =
-    | { kind: "next"; room: Room; round: QuestionRound; skipped: string[] }
+    | {
+        kind: "next";
+        room: Room;
+        round: QuestionRound;
+        skipped: string[];
+        countdownEnd: number | null;
+      }
     | { kind: "cancelled"; room: Room | null }
     | { kind: "finish" };
 
@@ -1440,8 +1599,14 @@ async function advanceRound(
           skipped.push(guesserId);
         }
       }
+      // Whoever is left has someone waiting on them: their countdown starts now.
+      // (Set before the round timer is scheduled below, so no reschedule needed.)
+      const countdownEnd =
+        skipped.length > 0
+          ? (startPartnerCountdown(room, room.currentRound)?.closesAt ?? null)
+          : null;
       await roomManager.updateRoom(room);
-      return { kind: "next", room, round: room.currentRound, skipped };
+      return { kind: "next", room, round: room.currentRound, skipped, countdownEnd };
     },
   );
   if (!outcome) return;
@@ -1460,13 +1625,14 @@ async function advanceRound(
     return;
   }
 
-  const { room, round, skipped } = outcome;
+  const { room, round, skipped, countdownEnd } = outcome;
   io.to(roomCode).emit("next-question", {
     question: round.question,
     currentQuestionIndex: room.currentQuestionIndex,
     totalQuestions: room.questions.length,
     serverTime: round.startedAt ?? Date.now(),
     duration: getQuestionDuration(room.settings, round.question),
+    ...timingPayload(room, round.question),
   });
   for (const playerId of skipped) {
     const partner = room.players.find((p) => p.id !== playerId);
@@ -1474,6 +1640,10 @@ async function advanceRound(
       io.to(partner.id).emit("player-answered", {
         playerId,
         playerName: room.players.find((p) => p.id === playerId)?.name,
+        ...(countdownEnd !== null && {
+          countdownSeconds: secondsUntil(countdownEnd),
+          closesAt: countdownEnd,
+        }),
       });
     }
   }
@@ -1521,9 +1691,19 @@ async function finishGame(roomCode: string): Promise<void> {
       isHost: index === 0,
       aiConsentVersion: daily.players.find((p) => p.socketId === player.id)?.aiConsentVersion,
     }));
+    const hostId = players.find((p) => p.isHost)?.appUserId;
+    const hostLanguage = hostId
+      ? findSocketByUserId(hostId, io, userSockets)?.data.language
+      : undefined;
     const saved =
       !!supabaseAdmin &&
-      (await saveDailyAnalysisGame(supabaseAdmin, daily.id, game, players).then(
+      (await saveDailyAnalysisGame(
+        supabaseAdmin,
+        daily.id,
+        game,
+        players,
+        isLang(hostLanguage) ? hostLanguage : undefined,
+      ).then(
         () => true,
         (error) => {
           console.error(`❌ Couldn't save daily analysis game ${daily.id}:`, error);
@@ -1535,6 +1715,74 @@ async function finishGame(roomCode: string): Promise<void> {
     } else {
       if (supabaseAdmin) await releaseDailyAnalysis(supabaseAdmin, daily.id);
       await refundGameStart(roomCode);
+    }
+  }
+  const scenarioStart = game ? scenarioStarts.get(roomCode) : undefined;
+  let scenario:
+    | {
+        id: string;
+        status: "analyzing" | "failed";
+        title: string;
+        situations: string[];
+        players: { name: string; avatar: string; answers: string[] }[];
+      }
+    | undefined;
+  let scenarioDelivery: (() => Promise<void>) | null = null;
+  if (game && scenarioStart && supabaseAdmin) {
+    scenarioStarts.delete(roomCode);
+    const charge = await gameStartCharges.take(roomCode);
+    // One round per situation of the night, in order.
+    const rounds = room.completedRounds
+      .filter((r) => r.question.scenario)
+      .sort((a, b) => a.question.scenario!.index - b.question.scenario!.index);
+    const info = rounds[0]?.question.scenario;
+    const complete = !!info && rounds.length === info.total;
+    const players: ScenarioPlayer[] = room.players.slice(0, 2).map((p) => {
+      const seat = scenarioStart.players.find((s) => s.socketId === p.id);
+      return {
+        appUserId: seat?.appUserId ?? null,
+        name: p.name,
+        avatar: p.avatar,
+        answers: rounds.map((round) => {
+          const answer = round.answers[p.id];
+          return typeof answer === "string" && answer !== NO_ANSWER && answer !== HIDDEN_TEXT_ANSWER
+            ? answer
+            : "";
+        }),
+        aiConsentVersion: seat?.aiConsentVersion,
+      };
+    });
+    const hostId = players[0]?.appUserId;
+    const hostLanguage = hostId ? findSocketByUserId(hostId, io, userSockets)?.data.language : undefined;
+    const lang = isLang(hostLanguage) ? hostLanguage : "en";
+    const texts = info
+      ? {
+          title: pickText(info.title, lang),
+          situations: rounds.map((r) => pickText(r.question.scenario!.situation, lang)),
+        }
+      : { title: "", situations: [] };
+    const saved =
+      complete &&
+      players.length === 2 &&
+      players.every((p) => p.answers.length === rounds.length && p.answers.every(Boolean)) &&
+      (await saveScenarioAnswers(supabaseAdmin, scenarioStart.id, players, lang).then(
+        () => true,
+        (error) => {
+          console.error(`❌ Couldn't save scenario game ${scenarioStart.id}:`, error);
+          return false;
+        },
+      ));
+    scenario = {
+      id: scenarioStart.id,
+      status: saved ? "analyzing" : "failed",
+      ...texts,
+      players: players.map(({ name, avatar, answers }) => ({ name, avatar, answers })),
+    };
+    if (saved) {
+      scenarioDelivery = () => deliverScenario(scenarioStart, texts, players, lang, charge);
+    } else {
+      await releaseScenarioGame(supabaseAdmin, scenarioStart.id);
+      await refundCharge(charge, roomCode);
     }
   }
   if (game && reset) gameStartCharges.delete(roomCode);
@@ -1559,7 +1807,13 @@ async function finishGame(roomCode: string): Promise<void> {
     summary: game.summary,
     room: reset,
     ...(dailyAnalysis && { dailyAnalysis }),
+    ...(scenario && { scenario }),
   });
+  if (scenarioDelivery) {
+    scenarioDelivery().catch((error) =>
+      console.error(`❌ Scenario ${scenario?.id} delivery failed:`, error),
+    );
+  }
   if (dailyAnalysis && daily) {
     deliverDailyAnalysis(daily).catch((error) =>
       console.error(`❌ Daily analysis ${daily.id} delivery failed:`, error),
@@ -1574,6 +1828,7 @@ async function finishGame(roomCode: string): Promise<void> {
  */
 const STALE_GAME_MS = parseInt(process.env.STALE_GAME_MS || "600000", 10);
 const STALE_SWEEP_INTERVAL_MS = parseInt(process.env.STALE_SWEEP_INTERVAL_MS || "60000", 10);
+const STALE_PAST_CLOSE_MS = 2 * 60_000;
 
 /** Cancels games left `playing` with no live round timer anywhere. */
 async function sweepStaleGames(): Promise<void> {
@@ -1582,7 +1837,15 @@ async function sweepStaleGames(): Promise<void> {
   for (const room of await roomManager.getAllRooms()) {
     if (room.status !== "playing") continue;
     const startedAt = room.currentRound?.startedAt;
-    if (typeof startedAt !== "number" || now - startedAt < STALE_GAME_MS) continue;
+    if (typeof startedAt !== "number") continue;
+    // A round may stay open longer than STALE_GAME_MS on purpose (one phone,
+    // no clock): stale only once it's well past its own close.
+    const closesAt = room.currentRound?.closesAt;
+    const limit = Math.max(
+      STALE_GAME_MS,
+      typeof closesAt === "number" ? closesAt - startedAt + STALE_PAST_CLOSE_MS : 0,
+    );
+    if (now - startedAt < limit) continue;
     const reset = await roomManager.withRoomLock(room.roomCode, async () => {
       const fresh = await roomManager.getRoom(room.roomCode);
       if (fresh?.status !== "playing" || fresh.currentRound?.startedAt !== startedAt) return null;
@@ -2057,6 +2320,7 @@ io.on(
             supportsTwoTruths(clientFeatures),
             supportsScale(clientFeatures),
             supportsDraw(clientFeatures),
+            supportsScenario(clientFeatures),
           );
           socket.join(room.roomCode);
           await recordSeatOwner(socket, room.roomCode);
@@ -2145,6 +2409,7 @@ io.on(
               supportsTwoTruths(clientFeatures),
               supportsScale(clientFeatures),
               supportsDraw(clientFeatures),
+              supportsScenario(clientFeatures),
             ),
           );
 
@@ -2197,6 +2462,19 @@ io.on(
       if (typeof ack === "function") ack();
     });
 
+    // Whether the "report ready" push is needed: only an app showing that
+    // report in the foreground doesn't get one.
+    // The app's language, so a report is written in the one the host has at
+    // the end of the game, even if they switched it while playing.
+    socket.on("set-language", (data) => {
+      if (isLang(data?.language)) socket.data.language = data.language;
+    });
+
+    socket.on("daily-analysis-watching", (data) => {
+      const id = data?.id;
+      socket.data.watchingDailyAnalysis = typeof id === "string" && id ? id : null;
+    });
+
     socket.on("get-room", async ({ roomCode }: GetRoomData) => {
       try {
         let room =
@@ -2233,7 +2511,8 @@ io.on(
     });
 
     // 4. Start Game
-    socket.on("start-game", async ({ roomCode, appUserId, language }) => {
+    socket.on("start-game", async ({ roomCode, appUserId, language, scenarioDay }) => {
+      if (isLang(language)) socket.data.language = language;
       // One start at a time, so a double tap can't charge the host twice.
       const startLockKey = `lock:start:${roomCode}`;
       if (!(await acquireLock(startLockKey, 20))) return;
@@ -2243,6 +2522,9 @@ io.on(
       // Likewise the players' day taken by a daily analysis.
       let pendingDailyClaim: string | null = null;
       let dailyLockKey: string | null = null;
+      // Likewise the scenario day of a "Ne Yapardın?" game.
+      let pendingScenarioClaim: string | null = null;
+      let scenarioLockKey: string | null = null;
       try {
         const room = await roomManager.getRoom(roomCode);
 
@@ -2319,6 +2601,7 @@ io.on(
           const twoTruths = categoryMode === "two_truths";
           const scale = categoryMode === "scale";
           const draw = categoryMode === "draw";
+          const scenarioMode = categoryMode === "scenario";
 
           // Older builds would show these questions as yes/no or multiple choice.
           const supportsMode = (p: Player) =>
@@ -2334,8 +2617,15 @@ io.on(
                       ? p.supportsScale === true
                       : draw
                         ? p.supportsDraw === true
-                        : true;
+                        : scenarioMode
+                          ? p.supportsScenario === true
+                          : true;
           if (!room.players.every(supportsMode)) {
+            // A "Soon" category's app build isn't in the stores yet, so there's
+            // nothing to update to: newer apps say "coming soon" instead. Older
+            // ones only know the code and still say "update".
+            const comingSoon =
+              (await getCategory(room.settings.category, supabaseAdmin))?.comingSoon === true;
             socket.emit("room-error", {
               message:
                 "Everyone in the room needs the latest app version to play this category.",
@@ -2343,13 +2633,18 @@ io.on(
                 ? "PARTNER_UPDATE_REQUIRED"
                 : "UPDATE_REQUIRED",
               // Tells the app to explain that this category needs an update.
-              reason: "category",
+              reason: comingSoon ? "coming_soon" : "category",
             });
             return;
           }
 
           // Every player agreed on their device to their answers going to the AI provider.
-          if (daily && !room.players.every((p) => p.aiConsent === true)) {
+          // scenario: Claude only, so the consent must name Anthropic (v2).
+          if (
+            (daily && !room.players.every((p) => p.aiConsent === true)) ||
+            (scenarioMode &&
+              !room.players.every((p) => p.aiConsent === true && everyoneAllowsClaude([p])))
+          ) {
             socket.emit("room-error", {
               message: "Your partner needs to accept the daily analysis terms first.",
               code: "AI_CONSENT_REQUIRED",
@@ -2359,7 +2654,10 @@ io.on(
 
           // Claude writes this room's report, and it's out of credits: don't
           // take anyone's coins or day for a report that would fall back.
-          if (daily && everyoneAllowsClaude(room.players) && (await isClaudePaused())) {
+          if (
+            ((daily && everyoneAllowsClaude(room.players)) || scenarioMode) &&
+            (await isClaudePaused())
+          ) {
             socket.emit("room-error", {
               message: "Daily analysis is taking a short break. Please try again later.",
               code: "AI_UNAVAILABLE",
@@ -2429,7 +2727,75 @@ io.on(
             }
           }
 
-          const fetched = await fetchRandomQuestions(
+          // "Ne Yapardın?": tonight's scenario of the host's day; it takes the
+          // day of every player, so nobody in the room may have played it.
+          let scenarioQuestions: Question[] | null = null;
+          let scenarioPlayers: ScenarioStart["players"] = [];
+          let scenarioHost: string | null = null;
+          let scenarioDayKey: string | null = null;
+          if (scenarioMode) {
+            scenarioHost = await resolveAppUserId(socket, appUserId);
+            if (!scenarioHost) {
+              socket.emit("room-error", {
+                message: "We couldn't check your coins. Please restart the app and try again.",
+                code: "COINS_UNAVAILABLE",
+              });
+              return;
+            }
+            const lockKey = `lock:scenario-start:${scenarioHost}`;
+            if (!(await acquireLock(lockKey, 20))) {
+              socket.emit("room-error", {
+                message: "Tonight's scenario is already starting in another room.",
+                code: "REQUEST_FAILED",
+              });
+              return;
+            }
+            scenarioLockKey = lockKey;
+            const host = scenarioHost;
+            scenarioDayKey = isValidScenarioDay(scenarioDay) ? scenarioDay : fallbackScenarioDay();
+            scenarioPlayers = await Promise.all(
+              room.players.map(async (p) => ({
+                socketId: p.id,
+                appUserId: p.id === socket.id ? host : p.localOf ? null : await appUserIdOf(p.id),
+                aiConsentVersion: p.aiConsentVersion,
+              })),
+            );
+            for (const p of scenarioPlayers) {
+              if (!p.appUserId) continue;
+              if (await gameOnDay(supabaseAdmin, p.appUserId, scenarioDayKey)) {
+                socket.emit("room-error", {
+                  message:
+                    p.appUserId === host
+                      ? "You already played tonight's scenario."
+                      : "Your partner already played tonight's scenario.",
+                  code: p.appUserId === host ? "SCENARIO_PLAYED" : "SCENARIO_PARTNER_PLAYED",
+                });
+                return;
+              }
+            }
+            const record = await scenarioForDay(supabaseAdmin, scenarioDayKey);
+            if (!record) {
+              socket.emit("room-error", {
+                message: "Tonight's scenario isn't ready yet. Please try again later.",
+                code: "SCENARIO_UNAVAILABLE",
+              });
+              return;
+            }
+            // One untimed written round per situation of the night.
+            scenarioQuestions = toScenarioRounds(record, scenarioDayKey).map((round) => ({
+              id: `scenario:${scenarioDayKey}:${record.id}:${round.index}`,
+              texts: Object.fromEntries(
+                LANGS.map((l) => [`text_${l}`, pickText(round.situation, l)]),
+              ) as Question["texts"],
+              category: room.settings.category,
+              haveAnswers: false,
+              answers: null,
+              questionType: "text",
+              scenario: round,
+            }));
+          }
+
+          const fetched = scenarioMode ? [] : await fetchRandomQuestions(
             dailyTopic ? dailyTopic.id : room.settings.category,
             rankIt
               ? RANK_IT_QUESTION_COUNT
@@ -2463,7 +2829,9 @@ io.on(
           // shuffled options is kept off the room.
           const drawSetup = draw ? buildDrawRounds(fetched) : null;
           if (drawSetup) await saveDrawSecrets(roomCode, drawSetup.secrets);
-          const questions = twoTruths
+          const questions = scenarioQuestions
+            ? scenarioQuestions
+            : twoTruths
             ? buildTwoTruthsRounds(fetched)
             : drawSetup
               ? drawSetup.rounds
@@ -2570,6 +2938,19 @@ io.on(
             });
           }
 
+          const scenarioRound = scenarioQuestions?.[0]?.scenario;
+          if (scenarioRound && scenarioHost && scenarioDayKey) {
+            pendingScenarioClaim = await claimScenarioDay(supabaseAdmin, {
+              day: scenarioDayKey,
+              scenarioId: scenarioRound.id,
+              hostAppUserId: scenarioHost,
+              participantIds: scenarioPlayers
+                .map((p) => p.appUserId)
+                .filter((id): id is string => !!id),
+              language: isLang(language) ? language : "en",
+            });
+          }
+
           // A category whose questions carry answer keys plays as who_knows_better.
           const mode = questions.some((q) => q.isTrivia)
             ? "who_knows_better"
@@ -2595,7 +2976,7 @@ io.on(
             latest.matchScore = 0;
             latest.totalQuestionsAnswered = 0;
             latest.players.forEach((p) => (p.hasAnswered = false));
-            latest.currentRound = newRound(latest, questions[0]);
+            latest.currentRound = newRound(latest, questions[0], true);
             await roomManager.updateRoom(latest);
             return { room: latest, round: latest.currentRound };
           });
@@ -2623,6 +3004,17 @@ io.on(
             dailyAnalysisStarts.delete(roomCode);
           }
           pendingDailyClaim = null;
+          if (pendingScenarioClaim && scenarioDayKey) {
+            scenarioStarts.set(roomCode, {
+              id: pendingScenarioClaim,
+              roomCode,
+              day: scenarioDayKey,
+              players: scenarioPlayers,
+            });
+          } else {
+            scenarioStarts.delete(roomCode);
+          }
+          pendingScenarioClaim = null;
 
           io.to(roomCode).emit("game-started", {
             room: started.room,
@@ -2632,6 +3024,7 @@ io.on(
             totalQuestions: questions.length,
             serverTime: started.round.startedAt ?? Date.now(),
             duration: getQuestionDuration(started.room.settings, started.round.question),
+            ...timingPayload(started.room, started.round.question),
           });
           scheduleRoundTimeout(started.room, started.round, true);
           trackGameStarted(socket, appUserId, started.room, {
@@ -2676,7 +3069,11 @@ io.on(
         if (pendingDailyClaim && supabaseAdmin) {
           await releaseDailyAnalysis(supabaseAdmin, pendingDailyClaim);
         }
+        if (pendingScenarioClaim && supabaseAdmin) {
+          await releaseScenarioGame(supabaseAdmin, pendingScenarioClaim);
+        }
         if (dailyLockKey) await releaseLock(dailyLockKey);
+        if (scenarioLockKey) await releaseLock(scenarioLockKey);
         await releaseLock(startLockKey);
       }
     });
@@ -2749,9 +3146,31 @@ io.on(
               answers: [string, string];
               matched: boolean;
             } | null = null;
-            if (isTextQuestion(room.currentRound.question)) {
+            if (room.currentRound.question.scenario) {
+              // A paragraph for the AI read: 15-100 words, nothing to match.
+              const typed = normalizeTextAnswer(answer, SCENARIO_TEXT_ANSWER_MAX_LENGTH);
+              const check = checkScenarioAnswer(typed);
+              if (check !== "ok") {
+                socket.emit("room-error", {
+                  message:
+                    check === "too_short"
+                      ? "Write a little more: at least 15 words."
+                      : "That's a bit long: 100 words at most.",
+                  code: check === "too_short" ? "SCENARIO_ANSWER_TOO_SHORT" : "SCENARIO_ANSWER_TOO_LONG",
+                });
+                return;
+              }
+              if (await isHarmfulText(typed)) {
+                socket.emit("room-error", {
+                  message: "We couldn't send this answer. Try saying it a little differently.",
+                  code: "SCENARIO_ANSWER_REJECTED",
+                });
+                return;
+              }
+              textAnswer = typed;
+            } else if (isTextQuestion(room.currentRound.question)) {
               const question = room.currentRound.question;
-              textAnswer = normalizeTextAnswer(answer);
+              textAnswer = normalizeTextAnswer(answer, textAnswerMaxLength(room.settings.mode));
               const typed = textAnswer;
               const partnerAnswer = Object.entries(room.currentRound.answers).find(
                 ([playerId, value]) =>
@@ -2822,7 +3241,8 @@ io.on(
               const drawing = seat < 0 ? null : question.drawIt.drawings?.[1 - seat];
               playerAnswer = (drawing && parseDrawGuess(answer)) || NO_ANSWER;
             } else if (isTextQuestion(question)) {
-              playerAnswer = textAnswer ?? normalizeTextAnswer(answer);
+              playerAnswer =
+                textAnswer ?? normalizeTextAnswer(answer, textAnswerMaxLength(room.settings.mode));
             } else if (question.twoTruths?.phase === "write") {
               playerAnswer = written ? encodeStatements(written.statements) : NO_ANSWER;
             } else if (question.twoTruths?.phase === "guess") {
@@ -2860,6 +3280,10 @@ io.on(
               allAnswered: boolean;
               playerName?: string;
               startedAt?: number;
+              /** The partner's clock: when the round now closes, and whether that moved. */
+              countdown: { closesAt: number; moved: boolean } | null;
+              room: Room;
+              round: QuestionRound;
             } | null;
             try {
               saved = await roomManager.withRoomLock(roomCode, async () => {
@@ -2880,11 +3304,15 @@ io.on(
                 round.answers[actorId] = playerAnswer;
                 const player = lockedRoom.players.find((p) => p.id === actorId);
                 if (player) player.hasAnswered = true;
+                const countdown = startPartnerCountdown(lockedRoom, round);
                 await roomManager.updateRoom(lockedRoom);
                 return {
                   allAnswered: Object.values(round.answers).every((a) => a !== null),
                   playerName: player?.name,
                   startedAt: round.startedAt,
+                  countdown,
+                  room: lockedRoom,
+                  round,
                 };
               });
             } catch (error) {
@@ -2897,9 +3325,17 @@ io.on(
             }
             if (!saved) return;
 
+            if (saved.countdown?.moved) {
+              scheduleRoundTimeout(saved.room, saved.round, false);
+            }
             socket.to(roomCode).emit("player-answered", {
               playerId: actorId,
               playerName: saved.playerName,
+              // Newer apps start the clock for whoever is left.
+              ...(saved.countdown && {
+                countdownSeconds: secondsUntil(saved.countdown.closesAt),
+                closesAt: saved.countdown.closesAt,
+              }),
             });
 
             if (saved.allAnswered) {
@@ -3610,6 +4046,37 @@ io.on(
       } catch (error) {
         console.error("Error loading drawings:", error);
         reply({ ok: false, drawings: {} });
+      }
+    });
+
+    // A player changes their own name or avatar from the waiting room (1.1.0+).
+    // Not during a game: the rounds already carry the old ones.
+    socket.on("update-player", async ({ roomCode, name, avatar }, ack) => {
+      const reply = typeof ack === "function" ? ack : () => {};
+      try {
+        if (typeof roomCode !== "string" || !roomCode) return reply({ ok: false, code: "REQUEST_FAILED" });
+        const cleanName = typeof name === "string" ? cleanPlayerName(name) : "";
+        const cleanAv = cleanAvatar(avatar);
+        if (!cleanName) return reply({ ok: false, code: "REQUEST_FAILED" });
+        const result = await roomManager.withRoomLock(roomCode, async () => {
+          const current = await roomManager.getRoom(roomCode);
+          const player = current?.players.find((p) => p.id === socket.id);
+          if (!current || !player) return "ROOM_NOT_FOUND" as const;
+          if (current.status !== "waiting") return "GAME_IN_PROGRESS" as const;
+          player.name = uniquePlayerName(
+            cleanName,
+            current.players.filter((p) => p.id !== player.id).map((p) => p.name),
+          );
+          if (cleanAv) player.avatar = cleanAv;
+          await roomManager.updateRoom(current);
+          return current;
+        });
+        if (typeof result === "string") return reply({ ok: false, code: result });
+        io.to(roomCode).emit("room-updated", { room: result });
+        reply({ ok: true, room: result });
+      } catch (error) {
+        console.error("Error updating player:", error);
+        reply({ ok: false, code: "REQUEST_FAILED" });
       }
     });
 

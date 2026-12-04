@@ -1,0 +1,50 @@
+[
+ {
+  "key": "love_en",
+  "report": {
+   "version": 2,
+   "headline": "You each felt most loved in the other's way",
+   "story": "Emma says words matter most, yet the moment that stuck was Jake making soup while Emma was sick. Jake says practical help matters most, yet the moment that stuck was Emma's birthday speech. So the way each of you loves already works on the other, even when it isn't what you'd ask for. Still, Jake often feels that effort goes unnoticed, and Emma almost never feels that way.",
+   "reads": [
+    {
+     "name": "Emma",
+     "line": "You ask for words, but a quiet bowl of soup is what stuck with you. Jake's love mostly shows up without talking, and it reaches you more than you admit. The daily coffee is part of that too."
+    },
+    {
+     "name": "Jake",
+     "line": "You say practical help matters most, yet a birthday speech is what got to you. Words land harder than you let on. And for someone who often feels unnoticed, you might be missing Emma's texts every night, which are Emma's version of your coffee."
+    }
+   ],
+   "care": [
+    {
+     "name": "Emma",
+     "items": [
+      "When you do something for Emma, add one sentence saying why you did it. The act already lands, and hearing the reason makes it unmistakable.",
+      "Don't let a busy day pass without one kind thing said out loud. For Emma, a few quiet days start to feel like distance, even when nothing is wrong.",
+      "When Emma is upset, stay close and ask what happened instead of quietly fixing things. Talking it out is how Emma stops feeling alone with it."
+     ]
+    },
+    {
+     "name": "Jake",
+     "items": [
+      "Pick one small, routine thing Jake does and thank Jake for it by name, not with a general thanks. Jake needs to know the effort is actually seen.",
+      "When Jake gets stressed, check in once, then leave some room. Jake comes back sooner when nobody pushes for a talk right away.",
+      "Now and then, take a chore off Jake's plate without being asked. Jake feels that as love straight away."
+     ]
+    }
+   ],
+   "summary": "Emma says words matter most, yet the moment that stuck was Jake making soup while Emma was sick. Jake says practical help matters most, yet the moment that stuck was Emma's birthday speech. So the way each of you loves already works on the other, even when it isn't what you'd ask for. Still, Jake often feels that effort goes unnoticed, and Emma almost never feels that way.",
+   "insights": [
+    {
+     "title": "Emma",
+     "text": "You ask for words, but a quiet bowl of soup is what stuck with you. Jake's love mostly shows up without talking, and it reaches you more than you admit. The daily coffee is part of that too."
+    },
+    {
+     "title": "Jake",
+     "text": "You say practical help matters most, yet a birthday speech is what got to you. Words land harder than you let on. And for someone who often feels unnoticed, you might be missing Emma's texts every night, which are Emma's version of your coffee."
+    }
+   ],
+   "blindSpot": "Emma: When you do something for Emma, add one sentence saying why you did it. The act already lands, and hearing the reason makes it unmistakable. Don't let a busy day pass without one kind thing said out loud. For Emma, a few quiet days start to feel like distance, even when nothing is wrong. When Emma is upset, stay close and ask what happened instead of quietly fixing things. Talking it out is how Emma stops feeling alone with it.\n\nJake: Pick one small, routine thing Jake does and thank Jake for it by name, not with a general thanks. Jake needs to know the effort is actually seen. When Jake gets stressed, check in once, then leave some room. Jake comes back sooner when nobody pushes for a talk right away. Now and then, take a chore off Jake's plate without being asked. Jake feels that as love straight away."
+  }
+ }
+]

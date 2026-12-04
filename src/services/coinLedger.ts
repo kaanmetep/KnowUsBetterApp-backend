@@ -245,7 +245,8 @@ export async function claimDailyReward(
 
     const now = Date.now();
     const nowIso = new Date(now).toISOString();
-    const nextClaimAt = new Date(now + intervalMs).toISOString();
+    // Dev unlimited mode: the next claim is open right away, so the app shows no countdown.
+    const nextClaimAt = unlimited ? nowIso : new Date(now + intervalMs).toISOString();
 
     if (!data) {
       // First coins ever: the row is created with the reward in it.

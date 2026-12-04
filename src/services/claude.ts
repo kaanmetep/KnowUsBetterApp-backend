@@ -16,7 +16,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { redis } from "../utils/redis.js";
 
 export const DAILY_ANALYSIS_CLAUDE_MODEL =
-  process.env.DAILY_ANALYSIS_CLAUDE_MODEL || "claude-sonnet-5-5";
+  process.env.DAILY_ANALYSIS_CLAUDE_MODEL || "claude-opus-5-5";
 const PROBE_MODEL = "claude-haiku-5-5";
 
 const TIMEOUT_MS = 90_000;

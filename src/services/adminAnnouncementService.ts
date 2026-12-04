@@ -115,7 +115,38 @@ export function validateAnnouncementInput(body: any): AnnouncementInput {
 }
 
 const COLUMNS =
-  "id, title, message, is_active, priority, start_date, end_date, action_url, created_at, updated_at";
+  "id, title, message, is_active, priority, start_date, end_date, action_url, languages, source, created_at, updated_at";
+
+/** How long an announcement made from a push stays in the bell. */
+export const PUSH_ANNOUNCEMENT_DAYS = 30;
+
+/**
+ * Copies a broadcast push into the in-app bell. Only the languages the push
+ * went to see it, so a TR-only push doesn't show Turkish text to others.
+ */
+export async function createAnnouncementFromPush(
+  texts: Partial<Record<(typeof LANGS)[number], { title: string; body: string }>>,
+  now = new Date(),
+) {
+  const languages = LANGS.filter((lang) => texts[lang]?.title);
+  if (!languages.length) {
+    throw new AppError("Push has no text to copy", 400, "VALIDATION_ERROR");
+  }
+  const title: Translations = {};
+  const message: Translations = {};
+  for (const lang of languages) {
+    title[lang] = texts[lang]!.title;
+    message[lang] = texts[lang]!.body;
+  }
+  const endDate = new Date(now.getTime() + PUSH_ANNOUNCEMENT_DAYS * 86_400_000);
+  const { rows } = await getAdminPool().query(
+    `INSERT INTO announcements (title, message, is_active, priority, start_date, end_date, action_url, languages, source)
+     VALUES ($1, $2, true, 0, NULL, $3, NULL, $4, 'push')
+     RETURNING ${COLUMNS}`,
+    [title, message, endDate.toISOString(), languages],
+  );
+  return rows[0];
+}
 
 export async function listAnnouncements() {
   const { rows } = await getAdminPool().query(
@@ -146,7 +177,9 @@ export async function updateAnnouncement(id: string, input: AnnouncementInput) {
   const { rows } = await getAdminPool().query(
     `UPDATE announcements
         SET title = $2, message = $3, is_active = $4, priority = $5,
-            start_date = $6, end_date = $7, action_url = $8, updated_at = now()
+            start_date = $6, end_date = $7, action_url = $8,
+            languages = CASE WHEN languages IS NULL THEN NULL ELSE $9::text[] END,
+            updated_at = now()
       WHERE id = $1
       RETURNING ${COLUMNS}`,
     [
@@ -158,6 +191,7 @@ export async function updateAnnouncement(id: string, input: AnnouncementInput) {
       input.start_date,
       input.end_date,
       input.action_url,
+      LANGS.filter((lang) => input.title[lang]),
     ],
   );
   if (!rows[0]) {

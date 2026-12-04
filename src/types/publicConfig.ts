@@ -40,6 +40,8 @@ export type PublicRuntimeConfig = {
     };
     textAnswers: {
       maxLength: number;
+      /** Daily Analysis rounds; app builds before 1.1.0 ignore it and cap at maxLength. */
+      dailyAnalysisMaxLength: number;
     };
     results: {
       /** Highest `min` first. */
@@ -74,9 +76,17 @@ export type PublicRuntimeConfig = {
   };
   growth: {
     storeReview: {
+      /** Read by app <= 1.0.17 only. */
       triggerGames: number[];
       minMatchPercent: number;
       promptDelayMs: number;
+      minPlayDays: number;
+      minDaysBetweenAsks: number;
+      maxAutoAsksPerYear: number;
+    };
+    whatsNew: {
+      enabled: boolean;
+      reviewStepEnabled: boolean;
     };
   };
 };

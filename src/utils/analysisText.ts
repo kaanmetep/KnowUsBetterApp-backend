@@ -120,14 +120,18 @@ export function isTypedRound(round: PromptRound): boolean {
 }
 
 /** Typed answers are user input: kept on one line, capped and quoted. */
-export function resolveOpenAnswer(answer: unknown, language: string): string {
+export function resolveOpenAnswer(
+  answer: unknown,
+  language: string,
+  maxLength: number = TEXT_ANSWER_MAX_LENGTH,
+): string {
   if (answer === HIDDEN_TEXT_ANSWER) {
     return HIDDEN_ANSWER_MAP[language] || HIDDEN_ANSWER_MAP.en;
   }
   const text =
     typeof answer === "string"
       ? Array.from(answer.replace(/\s+/g, " ").trim())
-          .slice(0, TEXT_ANSWER_MAX_LENGTH)
+          .slice(0, maxLength)
           .join("")
           .replace(/"/g, "'")
       : "";

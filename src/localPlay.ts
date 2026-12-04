@@ -37,6 +37,7 @@ export function makeLocalPartner(
     supportsTwoTruths: host.supportsTwoTruths,
     supportsScale: host.supportsScale,
     supportsDraw: host.supportsDraw,
+    supportsScenario: host.supportsScenario,
     localOf: host.id,
     ...(manualAdvance && { manualAdvance: true }),
   };

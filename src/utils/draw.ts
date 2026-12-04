@@ -1,5 +1,15 @@
 import type { MultiLanguageAnswer, Question, QuestionRound } from "../types.js";
 import { LANGS } from "../languages.js";
+import {
+  buildLetterBoard,
+  LETTER_LANGS,
+  letterGuessIsRight,
+  parseLetterGuess,
+  encodeLetterGuess,
+  encodeLetterBoard,
+  letterSalt,
+  type DrawLetterBoards,
+} from "./drawLetters.js";
 
 /**
  * draw ("Draw It"): a Pictionary for two. A game is DRAW_TURNS turns, each
@@ -10,12 +20,15 @@ import { LANGS } from "../languages.js";
  * The answer is the drawing (see the format below), which the server stores
  * apart (services/drawings) and replaces with a reference ("d:<id>").
  *
- * Guess round: each player watches the partner's drawing replay and picks the
- * word from four options. The answer is "<option>:<ms>", ms being how long the
- * guesser looked (measured on the phone; stats only). A right guess is worth
- * the same however long it took, a wrong one 0: it's about reading the drawing,
- * not speed. Played together as a team, not against each other. On two phones
- * guessing has a clock; on one phone it doesn't.
+ * Guess round: each player watches the partner's drawing replay and builds
+ * the word from letter tiles (see drawLetters.ts), or, in Japanese, on older
+ * builds and for words that don't fit a board, picks it from four options.
+ * The answer is "<option>:<ms>" or a letter guess "t:<ms>:<tries>:<lang>:<row>",
+ * ms being how long the guesser looked (measured on the phone; stats only).
+ * A right guess is worth the same however long it took, a wrong one 0: it's
+ * about reading the drawing, not speed. Played together as a team, not
+ * against each other. On two phones guessing has a clock; on one phone it
+ * doesn't.
  *
  * Words are multiple-choice questions with exactly DRAW_OPTIONS answers: the
  * first is the word, the rest are look-alikes ("pizza", "cookie", "pie",
@@ -44,8 +57,11 @@ export const DRAW_MAX_LENGTH = 40_000;
 export const DRAW_MAX_STROKES = 600;
 export const DRAW_MAX_POINTS = 6_000;
 
-/** How long a guess round lasts on two phones (one phone has no clock). */
-export const DRAW_GUESS_SECONDS = 30;
+/**
+ * How long a guess round lasts on two phones (one phone has no clock). Room to
+ * build a word from tiles; 30 s was enough when it was four options.
+ */
+export const DRAW_GUESS_SECONDS = 45;
 /** A right guess is a right guess: no bonus for speed. */
 export const DRAW_POINTS_PER_GUESS = 100;
 
@@ -65,6 +81,8 @@ export type DrawItRound =
       drawId: string;
       /** Each drawer's word with its look-alikes, shuffled: options[drawerSeat]. */
       options: [MultiLanguageAnswer[], MultiLanguageAnswer[]];
+      /** Each drawer's letter boards by language: letters[drawerSeat]. Missing on older rooms. */
+      letters?: [DrawLetterBoards, DrawLetterBoards];
       /** Filled in when the round starts: each drawer's drawing ("d:<id>"), null for a blank page. */
       drawings?: [string | null, string | null];
     };
@@ -108,7 +126,34 @@ function shuffled<T>(items: T[], random: () => number): T[] {
   return copy;
 }
 
-export type DrawSecret = { drawId: string; seat: Seat; correct: number; word: MultiLanguageAnswer };
+export type DrawSecret = {
+  drawId: string;
+  seat: Seat;
+  correct: number;
+  word: MultiLanguageAnswer;
+  /** The word question's id: for per-word stats. */
+  wordId?: string;
+};
+
+/** What the server keeps about a drawer's word: where it sits among the options, and the word. */
+export type DrawAnswer = { correct: number | null; word: MultiLanguageAnswer | null };
+
+/** One drawer's letter boards, a board per language that has one. */
+function letterBoards(
+  word: Question,
+  drawId: string,
+  seat: Seat,
+  random: () => number,
+): DrawLetterBoards {
+  const answers = word.answers!;
+  const boards: DrawLetterBoards = {};
+  for (const lang of LETTER_LANGS) {
+    const list = answers[`answers_${lang}`]?.length ? answers[`answers_${lang}`] : answers.answers_en;
+    const board = buildLetterBoard(list[0], list.slice(1), lang, letterSalt(drawId, seat, lang), random);
+    if (board) boards[lang] = encodeLetterBoard(board);
+  }
+  return boards;
+}
 
 /**
  * Pairs the words two by two into turns: a draw round and its guess round
@@ -131,9 +176,14 @@ export function buildDrawRounds(
         seat: seat as Seat,
         correct: order.indexOf(0),
         word: optionAt(word, 0),
+        wordId: word.id,
       });
       return order.map((i) => optionAt(word, i));
     }) as [MultiLanguageAnswer[], MultiLanguageAnswer[]];
+    const letters = pair.map((word, seat) => letterBoards(word, drawId, seat as Seat, random)) as [
+      DrawLetterBoards,
+      DrawLetterBoards,
+    ];
     const base = { ...pair[0], answers: null, haveAnswers: false };
     rounds.push(
       {
@@ -144,7 +194,7 @@ export function buildDrawRounds(
       {
         ...base,
         id: `guess:${turn}:${pair[0].id}`,
-        drawIt: { phase: "guess", turn, drawId, options },
+        drawIt: { phase: "guess", turn, drawId, options, letters },
       },
     );
   }
@@ -197,38 +247,52 @@ export function parseDrawing(value: unknown): string | null {
 }
 
 /**
- * A guess as stored ("2:5400"), or null unless it's an option and a time.
- * The time (ms the guess took) is kept for stats only; it scores nothing.
+ * A guess as stored: an option and a time ("2:5400"), or a letter guess
+ * ("t:5400:1:tr:KEDİ", see drawLetters.ts); null for anything else. The time
+ * (ms the guess took) is kept for stats only; it scores nothing.
  */
 export function parseDrawGuess(value: unknown): string | null {
   if (typeof value !== "string") return null;
+  const letters = parseLetterGuess(value);
+  if (letters) return encodeLetterGuess(letters);
   const match = /^([0-3]):(\d{1,9})$/.exec(value.trim());
   if (!match) return null;
   return `${match[1]}:${Number(match[2])}`;
 }
 
+/** Whether a stored guess names the drawer's word. */
+export function guessIsRight(stored: unknown, answer: DrawAnswer | null | undefined): boolean {
+  const parsed = parseDrawGuess(stored);
+  if (parsed === null || !answer) return false;
+  const letters = parseLetterGuess(parsed);
+  if (letters) return letterGuessIsRight(letters, answer.word);
+  return answer.correct !== null && Number(parsed.split(":")[0]) === answer.correct;
+}
+
+/** The option a guess picked; null for a letter guess or no guess. */
 export const guessOption = (stored: unknown): number | null => {
   const parsed = parseDrawGuess(stored);
-  return parsed === null ? null : Number(parsed.split(":")[0]);
+  return parsed === null || parsed.startsWith("t:") ? null : Number(parsed.split(":")[0]);
 };
 
 /**
- * Scores a guess round. `guesses[seat]` is what that seat picked, `correct`
- * where each drawer's word sits (null when it's unknown), `drew[seat]` whether
- * that seat drew anything: a blank page can't be guessed and isn't scored.
+ * Scores a guess round. `guesses[seat]` is what that seat picked or spelled,
+ * `correct` where each drawer's word sits (null when it's unknown), `drew[seat]`
+ * whether that seat drew anything: a blank page can't be guessed and isn't
+ * scored. `words[drawerSeat]` is the drawer's word, for letter guesses.
  */
 export function scoreGuessRound(
   guesses: [unknown, unknown],
   correct: [number | null, number | null],
   drew: [boolean, boolean],
+  words: [MultiLanguageAnswer | null, MultiLanguageAnswer | null] = [null, null],
 ): { points: [number, number]; right: [boolean, boolean]; scored: boolean } {
   const points: [number, number] = [0, 0];
   const right: [boolean, boolean] = [false, false];
   for (const guesser of [0, 1] as const) {
     const drawer = (1 - guesser) as Seat;
-    const stored = parseDrawGuess(guesses[guesser]);
-    if (!drew[drawer] || stored === null || correct[drawer] === null) continue;
-    if (Number(stored.split(":")[0]) !== correct[drawer]) continue;
+    if (!drew[drawer]) continue;
+    if (!guessIsRight(guesses[guesser], { correct: correct[drawer], word: words[drawer] })) continue;
     right[guesser] = true;
     points[guesser] = DRAW_POINTS_PER_GUESS;
   }
