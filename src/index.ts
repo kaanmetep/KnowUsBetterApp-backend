@@ -125,6 +125,7 @@ import { createScenarioRouter } from "./routes/scenario.js";
 import { createPlayerRouter } from "./routes/player.js";
 import {
   checkScenarioAnswer,
+  SCENARIO_MIN_WORDS,
   claimScenarioDay,
   fallbackScenarioDay,
   gameOnDay,
@@ -3147,16 +3148,18 @@ io.on(
               matched: boolean;
             } | null = null;
             if (room.currentRound.question.scenario) {
-              // A paragraph for the AI read: 15-100 words, nothing to match.
+              // A paragraph for the AI read: SCENARIO_MIN_WORDS-100 words, nothing to match.
               const typed = normalizeTextAnswer(answer, SCENARIO_TEXT_ANSWER_MAX_LENGTH);
               const check = checkScenarioAnswer(typed);
               if (check !== "ok") {
                 socket.emit("room-error", {
                   message:
                     check === "too_short"
-                      ? "Write a little more: at least 15 words."
+                      ? `Write a little more: at least ${SCENARIO_MIN_WORDS} words.`
                       : "That's a bit long: 100 words at most.",
                   code: check === "too_short" ? "SCENARIO_ANSWER_TOO_SHORT" : "SCENARIO_ANSWER_TOO_LONG",
+                  // The app shows its own text with this count.
+                  minWords: SCENARIO_MIN_WORDS,
                 });
                 return;
               }

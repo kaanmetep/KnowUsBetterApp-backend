@@ -65,6 +65,8 @@ export interface ServerToClientEvents {
     balance?: number;
     /** DAILY_ANALYSIS_COOLDOWN / _PARTNER_COOLDOWN: when it opens again (ISO). */
     availableAt?: string;
+    /** SCENARIO_ANSWER_TOO_SHORT: the server's minimum, for the app's text. */
+    minWords?: number;
     /**
      * UPDATE_REQUIRED / PARTNER_UPDATE_REQUIRED caused by the room's category;
      * "coming_soon" when that category's app build isn't out yet.

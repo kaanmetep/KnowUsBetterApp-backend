@@ -2,6 +2,7 @@ import {
   DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH,
   TEXT_ANSWER_MAX_LENGTH,
 } from "../utils/helpers.js";
+import { SCENARIO_MIN_WORDS } from "./scenario.js";
 import { PublicRuntimeConfig } from "../types/publicConfig.js";
 
 /** Served to the app at /api/config/public and read by the server itself. */
@@ -38,6 +39,7 @@ export const PUBLIC_RUNTIME_CONFIG: PublicRuntimeConfig = {
     textAnswers: {
       maxLength: TEXT_ANSWER_MAX_LENGTH,
       dailyAnalysisMaxLength: DAILY_ANALYSIS_TEXT_ANSWER_MAX_LENGTH,
+      scenarioMinWords: SCENARIO_MIN_WORDS,
     },
     results: {
       matchTiers: [

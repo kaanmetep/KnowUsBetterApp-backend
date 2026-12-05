@@ -1,115 +1,7 @@
 [
   {
-    "id": "surprise_guests",
-    "order_index": 1,
-    "title": {
-      "tr": "Habersiz Misafir",
-      "en": "Surprise Guests",
-      "es": "Visita sorpresa",
-      "pt": "Visita surpresa",
-      "de": "Überraschungsbesuch",
-      "it": "Visita a sorpresa",
-      "pl": "Niezapowiedziana wizyta",
-      "fr": "Visite surprise",
-      "ja": "突然の訪問",
-      "nl": "Onverwacht bezoek"
-    },
-    "situations": [
-      {
-        "tr": "Pazar sabahı kapı çalıyor: partnerinin ailesi haber vermeden gelmiş ve “Birkaç gün kalırız” diyor. Bu hafta ikinizin de işi çok yoğun ve evde misafir odası yok. İlk ne yaparsın?",
-        "en": "Sunday morning, the doorbell rings: your partner's family showed up unannounced and say they'll stay a few days. You both have a packed week at work and there's no guest room. What do you do first?",
-        "es": "Domingo por la mañana suena el timbre: la familia de tu pareja llegó sin avisar y dice que se queda unos días. Esta semana tienen muchísimo trabajo y no hay cuarto de invitados. ¿Qué haces primero?",
-        "pt": "Domingo de manhã a campainha toca: a família do seu amor chegou sem avisar e diz que vai ficar uns dias. Essa semana vocês estão com muito trabalho e não tem quarto de hóspedes. O que você faz primeiro?",
-        "de": "Sonntagmorgen klingelt es: Die Familie deines Schatzes steht unangemeldet vor der Tür und will ein paar Tage bleiben. Ihr habt beide eine volle Arbeitswoche und es gibt kein Gästezimmer. Was machst du als Erstes?",
-        "it": "Domenica mattina suona il campanello: la famiglia del tuo amore è arrivata senza avvisare e dice che si ferma qualche giorno. Questa settimana avete un sacco di lavoro e in casa non c'è una stanza per gli ospiti. Qual è la prima cosa che fai?",
-        "pl": "Niedziela rano, dzwonek do drzwi: rodzina twojej drugiej połówki przyjeżdża bez zapowiedzi i mówi, że zostanie kilka dni. W tym tygodniu macie mnóstwo pracy, a w domu nie ma pokoju dla gości. Co robisz najpierw?",
-        "fr": "Dimanche matin, on sonne : la famille de ta moitié débarque sans prévenir et annonce rester quelques jours. Cette semaine, vous avez énormément de travail et il n'y a pas de chambre d'amis. Tu fais quoi en premier ?",
-        "ja": "日曜の朝、インターホンが鳴る。恋人の家族が連絡なしで来て「何日か泊まるね」と言っている。今週はふたりとも仕事がすごく忙しいし、客間もない。まず何をする？",
-        "nl": "Zondagochtend gaat de bel: de familie van je partner staat onaangekondigd voor de deur en wil een paar dagen blijven. Jullie hebben allebei een drukke werkweek en er is geen logeerkamer. Wat doe je als eerste?"
-      },
-      {
-        "tr": "İlk akşam yemeğinde partnerinin annesi, senin yaptığın yemeğe tadına bile bakmadan tuz ekliyor ve “Biz böyle yemeyiz” diyor. Masada ne yaparsın?",
-        "en": "At the first dinner, your partner's mother salts the food you made without even tasting it and says, “This isn't how we eat it.” What do you do at the table?",
-        "es": "En la primera cena, la madre de tu pareja le echa sal a la comida que hiciste sin siquiera probarla y dice: «Nosotros no lo comemos así». ¿Qué haces en la mesa?",
-        "pt": "No primeiro jantar, a mãe do seu par coloca sal na comida que você fez sem nem provar e diz: “A gente não come assim”. O que você faz na mesa?",
-        "de": "Beim ersten Abendessen salzt die Mutter deines Partners dein Essen nach, ohne es überhaupt zu probieren, und sagt: „So essen wir das nicht.“ Was machst du am Tisch?",
-        "it": "Alla prima cena, la madre del tuo partner sala il piatto che hai cucinato senza nemmeno assaggiarlo e dice: «Noi non lo mangiamo così». Cosa fai a tavola?",
-        "pl": "Przy pierwszej kolacji mama twojej drugiej połówki dosala danie przygotowane przez ciebie, nawet go nie próbując, i mówi: „My tak tego nie jemy”. Co robisz przy stole?",
-        "fr": "Au premier dîner, la mère de ton partenaire sale le plat que tu as préparé sans même le goûter et dit : « Chez nous, on ne le mange pas comme ça. » Tu fais quoi à table ?",
-        "ja": "最初の夕食で、パートナーのお母さんがあなたの作った料理を味見もせずに塩をかけて「うちはこう食べないのよ」と言う。食卓でどうする？",
-        "nl": "Bij het eerste diner strooit de moeder van je partner zout over het eten dat jij hebt gemaakt, zonder het zelfs te proeven, en zegt: „Zo eten wij het niet.” Wat doe je aan tafel?"
-      },
-      {
-        "tr": "Ertesi gün aile WhatsApp grubunda partnerinin kardeşi akşam yemeğinden bir video paylaşmış: tam annenin yemeğe tuz eklediği an ve senin yüz ifaden. Herkes gülme emojisi atıyor. Gruba ne yazarsın?",
-        "en": "The next day, your partner's sibling posts a video from dinner in the family group chat: the exact moment their mother salts your food, and your face. Everyone is sending laughing emojis. What do you write in the group?",
-        "es": "Al día siguiente, el hermano o la hermana de tu pareja sube al grupo familiar un video de la cena: justo el momento en que su madre le echa sal a tu comida, y tu cara. Todos mandan emojis de risa. ¿Qué escribes en el grupo?",
-        "pt": "No dia seguinte, o irmão ou a irmã do seu amor posta no grupo da família um vídeo do jantar: bem na hora em que a mãe coloca sal na sua comida, e a sua cara. Todo mundo manda emoji de risada. O que você escreve no grupo?",
-        "de": "Am nächsten Tag postet das Geschwister deines Schatzes ein Video vom Abendessen in den Familienchat: genau den Moment, in dem die Mutter dein Essen nachsalzt, und dein Gesicht dabei. Alle schicken Lach-Emojis. Was schreibst du in die Gruppe?",
-        "it": "Il giorno dopo, il fratello o la sorella del tuo amore pubblica nel gruppo di famiglia un video della cena: proprio il momento in cui la madre sala il tuo piatto, e la tua faccia. Tutti mandano emoji che ridono. Cosa scrivi nel gruppo?",
-        "pl": "Następnego dnia rodzeństwo twojej drugiej połówki wrzuca na rodzinną grupę filmik z kolacji: dokładnie moment, w którym mama dosala twoje jedzenie, i twoją minę. Wszyscy wysyłają śmiejące się emotki. Co piszesz na grupie?",
-        "fr": "Le lendemain, le frère ou la sœur de ta moitié poste dans le groupe de la famille une vidéo du dîner : pile le moment où la mère sale ton plat, et ta tête. Tout le monde envoie des emojis qui rient. Tu écris quoi dans le groupe ?",
-        "ja": "次の日、恋人のきょうだいが家族のグループチャットに夕食の動画を投稿した。ちょうど母親があなたの料理に塩を足す瞬間と、そのときのあなたの顔。みんな笑いの絵文字を送っている。グループに何て書く？",
-        "nl": "De volgende dag zet de broer of zus van je partner een video van het etentje in de familiegroep: precies het moment waarop hun moeder zout over jouw eten strooit, en jouw gezicht. Iedereen stuurt lachende emoji's. Wat schrijf je in de groep?"
-      }
-    ]
-  },
-  {
-    "id": "body_swap",
-    "order_index": 2,
-    "title": {
-      "tr": "Bir Günlük Takas",
-      "en": "Swapped for a Day",
-      "es": "Un día en su piel",
-      "pt": "Um dia na pele do outro",
-      "de": "Einen Tag getauscht",
-      "it": "Scambio per un giorno",
-      "pl": "Zamiana na jeden dzień",
-      "fr": "Échangés pour un jour",
-      "ja": "一日だけ入れ替わり",
-      "nl": "Een dag geruild"
-    },
-    "situations": [
-      {
-        "tr": "Bir sabah uyandığınızda bedenleriniz yer değiştirmiş: bugün partnerinin hayatını yaşayacaksın, işiyle, ailesiyle, arkadaşlarıyla. Bu günü sabahtan akşama nasıl geçirirsin?",
-        "en": "One morning you wake up in each other's bodies: today you'll live your partner's life, with their job, their family and their friends. How do you spend the day, from morning to night?",
-        "es": "Una mañana se despiertan con los cuerpos cambiados: hoy vivirás la vida de tu pareja, con su trabajo, su familia y sus amigos. ¿Cómo pasas el día, de la mañana a la noche?",
-        "pt": "Certa manhã vocês acordam com os corpos trocados: hoje você vai viver a vida do seu amor, com o trabalho, a família e os amigos dele. Como você passa o dia, de manhã até a noite?",
-        "de": "Eines Morgens wacht ihr im Körper des anderen auf: Heute lebst du das Leben deines Schatzes, mit Job, Familie und Freunden. Wie verbringst du den Tag, von morgens bis abends?",
-        "it": "Una mattina vi svegliate con i corpi scambiati: oggi vivrai la vita del tuo amore, con il suo lavoro, la sua famiglia e i suoi amici. Come passi la giornata, dalla mattina alla sera?",
-        "pl": "Pewnego ranka budzicie się w swoich ciałach nawzajem: dziś przeżyjesz życie swojej drugiej połówki, z jej pracą, rodziną i przyjaciółmi. Jak spędzasz ten dzień, od rana do wieczora?",
-        "fr": "Un matin, vous vous réveillez chacun dans le corps de l'autre : aujourd'hui, tu vis la vie de ta moitié, avec son travail, sa famille et ses amis. Comment tu passes la journée, du matin au soir ?",
-        "ja": "ある朝目覚めると、ふたりの体が入れ替わっていた。今日は恋人の仕事、家族、友だちと一緒に、恋人の人生を生きることになる。朝から夜まで、その一日をどう過ごす？",
-        "nl": "Op een ochtend worden jullie wakker in elkaars lichaam: vandaag leef jij het leven van je partner, met hun werk, familie en vrienden. Hoe breng je de dag door, van 's ochtends tot 's avonds?"
-      },
-      {
-        "tr": "Akşam partnerinin en yakın arkadaşları onu, yani seni, dışarı çağırıyor. Bir süre sonra konu ilişkinize geliyor: “Eee, sizin aranız nasıl, anlat bakalım.” Partnerin gibi davranarak ne anlatırsın?",
-        "en": "That evening your partner's closest friends invite them, meaning you, out. After a while the talk turns to your relationship: “So, how are things with you two? Tell us everything.” Playing your partner, what do you tell them?",
-        "es": "Por la noche, los mejores amigos de tu pareja la invitan a salir, o sea, a ti. Al rato la conversación llega a su relación: “¿Y qué tal van ustedes? Cuéntanos todo”. Haciéndote pasar por tu pareja, ¿qué les cuentas?",
-        "pt": "À noite, os melhores amigos do seu amor chamam ele para sair, ou seja, você. Depois de um tempo, o assunto chega na relação de vocês: “E aí, como vocês estão? Conta tudo”. Fingindo ser seu amor, o que você conta?",
-        "de": "Am Abend laden die besten Freunde deines Schatzes ihn aus, also dich. Irgendwann geht es um eure Beziehung: „Und, wie läuft’s bei euch? Erzähl mal.“ Was erzählst du, während du so tust, als wärst du dein Schatz?",
-        "it": "La sera i migliori amici del tuo amore lo invitano a uscire, cioè invitano te. A un certo punto si parla della vostra relazione: “Allora, come va tra voi? Racconta”. Fingendo di essere il tuo amore, cosa racconti?",
-        "pl": "Wieczorem najbliżsi przyjaciele twojej drugiej połówki zapraszają ją, czyli ciebie, na wyjście. Po chwili rozmowa schodzi na wasz związek: „No i jak wam się układa? Opowiadaj”. Udając swoją drugą połówkę, co opowiadasz?",
-        "fr": "Le soir, les meilleurs amis de ta moitié l’invitent à sortir, c’est-à-dire toi. Au bout d’un moment, la conversation arrive sur votre couple : « Alors, ça se passe comment entre vous ? Raconte. » En jouant le rôle de ta moitié, tu racontes quoi ?",
-        "ja": "夜、恋人の親友たちが恋人を、つまりあなたを飲みに誘う。しばらくすると話題はふたりの関係に。「で、ふたりはどうなの？聞かせてよ」。恋人になりきって、何を話す？",
-        "nl": "'s Avonds vragen de beste vrienden van je partner hen, dus jou, mee uit. Na een tijdje gaat het over jullie relatie: “En, hoe gaat het tussen jullie? Vertel.” Wat vertel je, terwijl je doet alsof je je partner bent?"
-      },
-      {
-        "tr": "Ertesi sabah normale döndünüz, ama arkadaşları dün akşam ne anlattığını partnerine çoktan aktarmış. Partnerin elinde telefonla, gülerek geliyor: “Arkadaşlarıma ne anlattın sen?!” Ne dersin?",
-        "en": "The next morning you're back to normal, but the friends have already told your partner what you said last night. Your partner walks in laughing, phone in hand: “What did you tell my friends?!” What do you say?",
-        "es": "A la mañana siguiente todo vuelve a la normalidad, pero los amigos ya le contaron a tu pareja lo que dijiste anoche. Tu pareja llega riéndose, con el móvil en la mano: “¡¿Qué les contaste a mis amigos?!”. ¿Qué dices?",
-        "pt": "Na manhã seguinte tudo volta ao normal, mas os amigos já contaram pro seu amor o que você disse ontem à noite. Seu amor chega rindo, com o celular na mão: “O que você contou pros meus amigos?!”. O que você diz?",
-        "de": "Am nächsten Morgen ist alles wieder normal, aber die Freunde haben deinem Schatz längst erzählt, was du gestern Abend gesagt hast. Dein Schatz kommt lachend mit dem Handy in der Hand: „Was hast du meinen Freunden erzählt?!“ Was sagst du?",
-        "it": "La mattina dopo tutto torna normale, ma gli amici hanno già raccontato al tuo amore cosa hai detto ieri sera. Il tuo amore arriva ridendo, con il telefono in mano: “Ma cosa hai raccontato ai miei amici?!”. Cosa dici?",
-        "pl": "Następnego ranka wszystko wraca do normy, ale przyjaciele zdążyli już przekazać twojej drugiej połówce, co wczoraj mówiłeś. Twoja druga połówka przychodzi ze śmiechem, z telefonem w ręku: „Coś ty naopowiadał moim przyjaciołom?!”. Co mówisz?",
-        "fr": "Le lendemain matin, tout est redevenu normal, mais les amis ont déjà raconté à ta moitié ce que tu as dit hier soir. Ta moitié arrive en riant, téléphone à la main : « Mais qu’est-ce que tu as raconté à mes amis ?! » Tu réponds quoi ?",
-        "ja": "翌朝、ふたりは元に戻った。でも友だちは昨夜あなたが話した内容を、もう恋人に伝えていた。恋人がスマホを手に笑いながらやって来る。「私の友だちに何話したの！？」。何て言う？",
-        "nl": "De volgende ochtend is alles weer normaal, maar de vrienden hebben je partner al verteld wat jij gisteravond zei. Je partner komt lachend binnen, telefoon in de hand: “Wat heb jij mijn vrienden verteld?!” Wat zeg je?"
-      }
-    ]
-  },
-  {
     "id": "own_place",
-    "order_index": 3,
+    "order_index": 1,
     "title": {
       "tr": "Kendi Yeriniz",
       "en": "A Place of Your Own",
@@ -124,40 +16,148 @@
     },
     "situations": [
       {
-        "tr": "İkiniz de işinizi bırakıp birlikte küçük bir yer açmaya karar verdiniz. Ne açıyorsunuz, nerede, adı ne olacak, kim hangi işi yapacak?",
+        "de": "Ihr habt beide beschlossen, eure Jobs zu kündigen und zusammen einen kleinen Laden zu eröffnen. Was macht ihr auf, wo, wie heißt er und wer übernimmt welche Aufgabe?",
         "en": "You've both decided to quit your jobs and open a small place together. What are you opening, where, what's it called, and who does what?",
         "es": "Los dos decidieron dejar sus trabajos y abrir juntos un pequeño negocio. ¿Qué abren, dónde, cómo se llama y quién se encarga de qué?",
-        "pt": "Vocês dois decidiram largar o emprego e abrir juntos um pequeno negócio. O que vocês abrem, onde, qual vai ser o nome e quem faz o quê?",
-        "de": "Ihr habt beide beschlossen, eure Jobs zu kündigen und zusammen einen kleinen Laden zu eröffnen. Was macht ihr auf, wo, wie heißt er und wer übernimmt welche Aufgabe?",
-        "it": "Avete deciso di lasciare entrambi il lavoro e aprire insieme un piccolo locale. Cosa aprite, dove, come si chiama e chi fa cosa?",
-        "pl": "Oboje postanowiliście rzucić pracę i otworzyć razem małe miejsce. Co otwieracie, gdzie, jak będzie się nazywać i kto czym się zajmie?",
         "fr": "Vous avez décidé tous les deux de quitter votre travail pour ouvrir ensemble un petit commerce. Vous ouvrez quoi, où, ça s'appelle comment et qui fait quoi ?",
+        "it": "Avete deciso di lasciare entrambi il lavoro e aprire insieme un piccolo locale. Cosa aprite, dove, come si chiama e chi fa cosa?",
         "ja": "ふたりとも仕事を辞めて、一緒に小さなお店を開くことにした。何のお店を、どこで開く？お店の名前は？誰がどの仕事を担当する？",
-        "nl": "Jullie hebben allebei besloten je baan op te zeggen en samen een kleine zaak te openen. Wat openen jullie, waar, hoe heet het en wie doet wat?"
+        "nl": "Jullie hebben allebei besloten jullie baan op te zeggen en samen een kleine zaak te openen. Wat openen jullie, waar, hoe heet die en wie doet wat?",
+        "pl": "Decyzja zapadła: rzucacie pracę i razem otwieracie mały lokal. Co to będzie, gdzie, jak będzie się nazywał i kto czym się zajmie?",
+        "pt": "Vocês dois decidiram largar o emprego e abrir juntos um pequeno negócio. O que vocês abrem, onde, qual vai ser o nome e quem faz o quê?",
+        "tr": "İkiniz de işinizi bırakıp birlikte küçük bir yer açmaya karar verdiniz. Ne açıyorsunuz, nerede, adı ne olacak, kim hangi işi yapacak?"
       },
       {
-        "tr": "Altı ay geçti, işler beklediğiniz gibi gitmiyor ve birikiminiz bitmek üzere. Partnerin “Biraz daha dayanalım” diyor. Ne yaparsın?",
-        "en": "Six months later, things aren't going as you hoped and your savings are almost gone. Your partner says, “Let's hold on a little longer.” What do you do?",
-        "es": "Pasaron seis meses, las cosas no van como esperaban y los ahorros casi se acabaron. Tu pareja dice: “Aguantemos un poco más”. ¿Qué haces?",
-        "pt": "Seis meses se passaram, as coisas não estão indo como vocês esperavam e as economias estão quase no fim. Seu amor diz: “Vamos aguentar mais um pouco”. O que você faz?",
-        "de": "Sechs Monate später läuft es nicht wie erhofft und eure Ersparnisse sind fast weg. Dein Schatz sagt: „Lass uns noch ein bisschen durchhalten.“ Was machst du?",
-        "it": "Sei mesi dopo le cose non vanno come speravate e i risparmi stanno per finire. Il tuo amore dice: “Teniamo duro ancora un po'”. Cosa fai?",
-        "pl": "Minęło pół roku, nie idzie tak, jak liczyliście, a oszczędności prawie się skończyły. Twoja druga połówka mówi: „Wytrzymajmy jeszcze trochę”. Co robisz?",
-        "fr": "Six mois plus tard, ça ne se passe pas comme prévu et vos économies sont presque épuisées. Ta moitié dit : « Tenons encore un peu. » Tu fais quoi ?",
-        "ja": "半年が経ったけれど、思ったようにはいかず、貯金ももうすぐ底をつく。恋人は「もう少しだけ頑張ろう」と言う。あなたはどうする？",
-        "nl": "Zes maanden later gaat het niet zoals gehoopt en is jullie spaargeld bijna op. Je partner zegt: “Laten we nog even volhouden.” Wat doe je?"
+        "tr": "İlk yıl zor geçiyor. Bir gece hesapları kapatırken partnerin, senden habersiz kendi birikiminden mekana para koyduğunu söylüyor: “Seni strese sokmak istemedim.” Ne hissedersin, ona ne dersin?",
+        "en": "The first year is hard. One night, while you're closing out the accounts, your partner admits they've been putting their own savings into the place without telling you: “I didn't want to stress you out.” How do you feel, and what do you say?",
+        "es": "El primer año es difícil. Una noche, mientras cierran las cuentas, tu pareja te confiesa que metió sus propios ahorros en el negocio sin decírtelo: «No quería estresarte». ¿Cómo te sientes y qué le dices?",
+        "pt": "O primeiro ano é difícil. Uma noite, fechando as contas, seu amor confessa que colocou as próprias economias no negócio sem te contar: “Não queria te estressar.” Como você se sente e o que você diz?",
+        "de": "Das erste Jahr ist hart. Eines Abends, als ihr gerade die Abrechnung macht, gesteht dir dein Schatz, heimlich eigene Ersparnisse in den Laden gesteckt zu haben: „Ich wollte dir keinen Stress machen.“ Wie fühlst du dich, und was sagst du?",
+        "it": "Il primo anno è duro. Una sera, mentre fate i conti, il tuo amore ti confessa di aver messo i suoi risparmi nel locale senza dirtelo: «Non volevo stressarti». Come ti senti e cosa rispondi?",
+        "pl": "Pierwszy rok jest ciężki. Pewnego wieczoru, przy podliczaniu utargu, twoja druga połówka przyznaje, że bez twojej wiedzy dokładała do interesu własne oszczędności, bo nie chciała cię stresować. Co czujesz i co odpowiadasz?",
+        "fr": "La première année est difficile. Un soir, en faisant les comptes, ta moitié t’avoue avoir mis ses propres économies dans l’affaire sans t’en parler : « Je ne voulais pas te stresser. » Qu’est-ce que tu ressens, et qu’est-ce que tu lui dis ?",
+        "ja": "最初の一年は厳しい。ある夜、一緒に帳簿をつけていると、恋人が打ち明ける。実はあなたに黙って、自分の貯金をお店につぎ込んでいたという。「心配かけたくなかったんだ」。あなたはどう感じる？何て言う？",
+        "nl": "Het eerste jaar is zwaar. Op een avond, terwijl jullie de kas opmaken, vertelt je partner dat die stiekem eigen spaargeld in de zaak heeft gestoken: “Ik wilde je niet met stress opzadelen.” Hoe voel je je, en wat zeg je?"
       },
       {
-        "tr": "Dayandınız ve işler sonunda açıldı. Bir akşam kapıdan partnerinin eski sevgilisi giriyor, hem de yeni sevgilisiyle, ve servis sırası sende. Ne yaparsın?",
-        "en": "You held on and things finally took off. One evening your partner's ex walks in, with their new partner, and it's your turn to serve them. What do you do?",
-        "es": "Aguantaron y por fin el negocio despegó. Una noche entra la expareja de tu pareja, con su nueva pareja, y te toca atenderlos a ti. ¿Qué haces?",
-        "pt": "Vocês aguentaram e as coisas finalmente deram certo. Uma noite entra o ex do seu amor, com a pessoa nova, e é a sua vez de atender. O que você faz?",
-        "de": "Ihr habt durchgehalten und endlich läuft es. Eines Abends kommt der Ex deines Schatzes herein, mit neuer Begleitung, und du bist mit Bedienen dran. Was machst du?",
-        "it": "Avete tenuto duro e finalmente il locale è decollato. Una sera entra l’ex del tuo amore, con la sua nuova fiamma, e tocca a te servirli. Cosa fai?",
-        "pl": "Wytrzymaliście i w końcu interes ruszył. Pewnego wieczoru wchodzi były albo była twojej drugiej połówki, z nową miłością, a obsługa wypada akurat na ciebie. Co robisz?",
-        "fr": "Vous avez tenu bon et ça a enfin décollé. Un soir, l’ex de ta moitié entre, avec sa nouvelle conquête, et c’est à toi de les servir. Tu fais quoi ?",
-        "ja": "踏ん張ったかいあって、お店はついに軌道に乗った。ある晩、恋人の元恋人が新しい恋人と一緒に来店。しかも接客はあなたの番。どうする？",
-        "nl": "Jullie hielden vol en het loopt eindelijk. Op een avond komt de ex van je partner binnen, met een nieuwe liefde, en jij moet ze bedienen. Wat doe je?"
+        "tr": "Beş yıl sonra mekan çok iyi gidiyor ve önünüzde iki yol var. Ya ikinci bir yer açıp emek vermeye devam edecek ve daha da büyüyeceksiniz. Ya da mekanı çok iyi bir paraya satacaksınız; ortalama bir hayat yaşayacaksınız ama bir daha hiç çalışmanız gerekmeyecek. Hangisini seçersin, neden?",
+        "en": "Five years later, the place is doing great and you have two paths ahead of you. Either you open a second location, keep putting in the work and grow even bigger. Or you sell the place for a lot of money: you'll live an ordinary life, but you'll never have to work again. Which do you choose, and why?",
+        "es": "Cinco años después, el negocio va de maravilla y tienen dos caminos por delante. O abren un segundo local, siguen dándolo todo y crecen todavía más. O venden el negocio por muchísimo dinero: llevarán una vida normal, pero nunca más tendrán que trabajar. ¿Cuál eliges y por qué?",
+        "pt": "Cinco anos depois, o negócio vai muito bem e vocês têm dois caminhos pela frente. Ou abrem uma segunda unidade, continuam se esforçando e crescem ainda mais. Ou vendem o negócio por muito dinheiro: vão levar uma vida comum, mas nunca mais vão precisar trabalhar. Qual você escolhe e por quê?",
+        "de": "Fünf Jahre später läuft der Laden richtig gut, und ihr habt zwei Wege vor euch. Entweder ihr eröffnet einen zweiten Laden, steckt weiter viel Arbeit rein und werdet noch größer. Oder ihr verkauft den Laden für richtig viel Geld: Ihr führt dann ein ganz normales Leben, müsst aber nie wieder arbeiten. Wofür entscheidest du dich, und warum?",
+        "it": "Cinque anni dopo il locale va alla grande e avete davanti due strade. O aprite un secondo locale, continuate a darci dentro e crescete ancora di più. Oppure vendete il locale per un sacco di soldi: farete una vita normale, ma non dovrete mai più lavorare. Quale scegli e perché?",
+        "pl": "Pięć lat później interes świetnie się kręci i macie przed sobą dwie drogi. Albo otwieracie drugi lokal, dalej ciężko pracujecie i rozwijacie się jeszcze bardziej. Albo sprzedajecie interes za naprawdę duże pieniądze: będziecie żyć zwyczajnie, ale już nigdy nie trzeba będzie pracować. Co wybierasz i dlaczego?",
+        "fr": "Cinq ans plus tard, l’affaire marche très bien et deux chemins s’offrent à vous. Soit vous ouvrez un deuxième établissement, vous continuez à vous donner à fond et vous grandissez encore. Soit vous vendez l’affaire pour une très grosse somme : vous aurez une vie ordinaire, mais vous n’aurez plus jamais besoin de travailler. Tu choisis quoi, et pourquoi ?",
+        "ja": "5年後、お店は大繁盛。ふたりの前には2つの道がある。2号店を出して、これからも頑張り続け、もっと大きくしていくか。それとも、お店をかなりの高値で売るか。暮らしはごく普通になるけれど、もう二度と働かなくていい。あなたはどっちを選ぶ？それはなぜ？",
+        "nl": "Vijf jaar later loopt de zaak geweldig en liggen er twee wegen voor jullie open. Of jullie openen een tweede vestiging, blijven er hard voor werken en groeien nog verder. Of jullie verkopen de zaak voor heel veel geld: jullie leiden dan een heel gewoon leven, maar hoeven nooit meer te werken. Wat kies jij, en waarom?"
+      }
+    ]
+  },
+  {
+    "id": "another_city",
+    "order_index": 2,
+    "title": {
+      "tr": "Başka Şehir",
+      "en": "A Different City",
+      "es": "Otra ciudad",
+      "pt": "Outra cidade",
+      "de": "Eine andere Stadt",
+      "it": "Un'altra città",
+      "pl": "Inne miasto",
+      "fr": "Une autre ville",
+      "ja": "知らない街で",
+      "nl": "Een andere stad"
+    },
+    "situations": [
+      {
+        "tr": "Partnerine hayalindeki iş teklif ediliyor, ama başka bir ülkede. İki hafta içinde cevap vermesi gerekiyor. Sen burada işini, arkadaşlarını, düzenini seviyorsun. Akşam bunu sana anlattığında ilk ne dersin?",
+        "en": "Your partner gets offered their dream job, but in another country. They have to give an answer within two weeks. You love your job, your friends and your life here. When they tell you about it that evening, what's the first thing you say?",
+        "es": "A tu pareja le ofrecen el trabajo de sus sueños, pero en otro país. Tiene que responder en dos semanas. A ti te encantan tu trabajo, tus amigos y tu vida aquí. Cuando te lo cuenta esa noche, ¿qué es lo primero que le dices?",
+        "pt": "Seu amor recebe uma proposta para o emprego dos sonhos, mas em outro país. Precisa responder em duas semanas. Você ama seu trabalho, seus amigos e sua vida aqui. Quando seu amor te conta isso à noite, qual é a primeira coisa que você diz?",
+        "de": "Dein Schatz bekommt den Traumjob angeboten, aber in einem anderen Land. Die Antwort muss innerhalb von zwei Wochen kommen. Du liebst deinen Job, deine Freunde und dein Leben hier. Was sagst du als Erstes, wenn dein Schatz dir abends davon erzählt?",
+        "it": "Al tuo amore offrono il lavoro dei sogni, ma in un altro paese. Deve rispondere entro due settimane. Tu ami il tuo lavoro, i tuoi amici e la tua vita qui. Quando te lo racconta quella sera, qual è la prima cosa che dici?",
+        "pl": "Twoja druga połówka dostaje ofertę pracy marzeń, ale w innym kraju. Odpowiedź trzeba dać w ciągu dwóch tygodni. Ty kochasz swoją pracę, przyjaciół i życie tutaj. Co mówisz najpierw, kiedy wieczorem ci o tym opowiada?",
+        "fr": "On propose à ta moitié le job de ses rêves, mais dans un autre pays. Il faut donner une réponse sous deux semaines. Toi, tu aimes ton travail, tes amis et ta vie ici. Quand ta moitié t’en parle le soir, tu dis quoi en premier ?",
+        "ja": "恋人に憧れの仕事のオファーが来た。でも、勤務地は外国。2週間以内に返事をしなければならない。あなたは今の仕事も、友達も、ここでの暮らしも気に入っている。その夜、恋人から話を聞いて、最初に何て言う？",
+        "nl": "Je partner krijgt een droombaan aangeboden, maar in een ander land. Binnen twee weken moet er een antwoord komen. Jij houdt van je werk, je vrienden en je leven hier. Wat zeg je als eerste als je partner het je die avond vertelt?"
+      },
+      {
+        "tr": "Gitmeye karar verdiniz. Altı ay sonra partnerin yeni işinde çok mutlu. Sen ise henüz iş bulamadın ve günlerin çoğu evde, yalnız geçiyor. Partnerin bunu pek fark etmemiş gibi. Ona bunu nasıl söylersin?",
+        "en": "You decided to go. Six months later, your partner is really happy at the new job. You still haven't found work, and you spend most of your days at home, alone. Your partner doesn't seem to have noticed. How do you tell them?",
+        "es": "Decidieron irse. Seis meses después, tu pareja está feliz en su nuevo trabajo. Tú todavía no tienes trabajo y pasas la mayoría de los días en casa, a solas. Tu pareja parece no haberse dado cuenta. ¿Cómo se lo dices?",
+        "pt": "Vocês decidiram ir. Seis meses depois, seu amor está muito feliz no novo emprego. Você ainda não encontrou trabalho e passa a maior parte dos dias em casa, sem ninguém. Seu amor parece nem ter percebido. Como você toca no assunto?",
+        "de": "Ihr habt euch fürs Gehen entschieden. Sechs Monate später ist dein Schatz im neuen Job richtig glücklich. Du hast noch keine Arbeit gefunden und verbringst die meisten Tage allein zu Hause. Dein Schatz scheint das kaum zu merken. Wie sprichst du es an?",
+        "it": "Avete deciso di partire. Sei mesi dopo il tuo amore è felicissimo nel nuovo lavoro. Tu invece non hai ancora trovato lavoro e passi quasi tutte le giornate a casa, senza nessuno. Sembra che il tuo amore non se ne sia accorto. Come glielo dici?",
+        "pl": "Decyzja zapadła: wyjeżdżacie. Pół roku później twoja druga połówka jest bardzo szczęśliwa w nowej pracy. Ty wciąż nie masz pracy i większość dni spędzasz w domu, w samotności. Twoja druga połówka chyba tego nie zauważa. Jak jej o tym powiesz?",
+        "fr": "Vous avez décidé de partir. Six mois plus tard, ta moitié est très heureuse dans son nouveau job. Toi, tu n’as toujours pas trouvé de travail et tu passes la plupart de tes journées à la maison, sans personne. Ta moitié ne semble pas l’avoir remarqué. Comment tu lui en parles ?",
+        "ja": "ふたりで行くことに決めた。半年後、恋人は新しい職場で毎日楽しそう。一方あなたはまだ仕事が見つからず、ほとんどの日を家でひとりで過ごしている。恋人はそれにあまり気づいていないみたい。どうやって伝える？",
+        "nl": "Jullie hebben besloten te gaan. Zes maanden later is je partner superblij met de nieuwe baan. Jij hebt nog steeds geen werk gevonden en zit de meeste dagen alleen thuis. Je partner lijkt het nauwelijks te merken. Hoe breng je het ter sprake?"
+      },
+      {
+        "tr": "Bir yıl doldu. Partnerinin şirketi ona kalıcı sözleşme teklif ediyor; imzalarsa en az beş yıl daha oradasınız. Partnerin imzalayıp kalmak istiyor, ama sen orada mutlu olmadığını hissediyorsun. Ne yaparsın, partnerine ne söylersin?",
+        "en": "A year has passed. Your partner's company offers them a permanent contract: if they sign, you're staying at least five more years. Your partner wants to sign and stay, but you feel you're not happy there. What do you do, and what do you say to your partner?",
+        "es": "Ya pasó un año. La empresa de tu pareja le ofrece un contrato fijo: si lo firma, se quedan allí al menos cinco años más. Tu pareja quiere firmar y quedarse, pero tú sientes que allí no eres feliz. ¿Qué haces y qué le dices?",
+        "pt": "Já se passou um ano. A empresa onde seu amor trabalha oferece um contrato efetivo: se assinar, vocês ficam lá pelo menos mais cinco anos. Seu amor quer assinar e ficar, mas você sente que não é feliz lá. O que você faz e o que diz pro seu amor?",
+        "de": "Ein Jahr ist vorbei. Die Firma bietet deinem Schatz einen unbefristeten Vertrag an: Mit der Unterschrift bleibt ihr mindestens fünf weitere Jahre dort. Dein Schatz will unterschreiben und bleiben, aber du spürst, dass du dort nicht glücklich bist. Was machst du, und was sagst du deinem Schatz?",
+        "it": "È passato un anno. L'azienda offre al tuo amore un contratto a tempo indeterminato: se firma, restate lì almeno altri cinque anni. Il tuo amore vuole firmare e restare, ma tu senti di non essere felice lì. Cosa fai e cosa dici al tuo amore?",
+        "pl": "Minął rok. Firma proponuje twojej drugiej połówce stałą umowę: jeśli ją podpisze, zostaniecie tam jeszcze co najmniej pięć lat. Twoja druga połówka chce podpisać i zostać, ale ty czujesz, że nie jest ci tam dobrze. Co robisz i co jej mówisz?",
+        "fr": "Ça fait un an. L’entreprise de ta moitié lui propose un contrat à durée indéterminée : en signant, vous restez là-bas au moins cinq ans de plus. Ta moitié veut signer et rester, mais toi, tu sens que tu n’es pas bien là-bas. Tu fais quoi, et tu dis quoi à ta moitié ?",
+        "ja": "1年が経った。恋人は会社から「正社員にならないか」と言われた。引き受ければ、少なくともあと5年はそこで暮らすことになる。恋人は引き受けて残りたいと思っている。でもあなたは、そこでの自分は幸せじゃないと感じている。どうする？恋人に何て言う？",
+        "nl": "Er is een jaar voorbij. Het bedrijf van je partner biedt een vast contract aan: als je partner tekent, blijven jullie er nog minstens vijf jaar. Je partner wil tekenen en blijven, maar jij voelt dat je daar niet gelukkig bent. Wat doe je, en wat zeg je tegen je partner?"
+      }
+    ]
+  },
+  {
+    "id": "old_friend",
+    "order_index": 3,
+    "title": {
+      "tr": "Eski Dost",
+      "en": "An Old Friend",
+      "es": "Una vieja amistad",
+      "pt": "Uma velha amizade",
+      "de": "Alte Freundschaft",
+      "it": "Una vecchia amicizia",
+      "pl": "Stara przyjaźń",
+      "fr": "Une vieille amitié",
+      "ja": "幼なじみ",
+      "nl": "Een oude vriendschap"
+    },
+    "situations": [
+      {
+        "tr": "Partnerinin çocukluk arkadaşı şehre taşındı ve partnerin neredeyse her hafta sonunu onunla geçirmeye başladı. Bu sana ne hissettirir, bir şey söyler misin?",
+        "en": "Your partner's childhood friend moved to your city, and now your partner spends almost every weekend with them. How does that make you feel? Do you say anything?",
+        "es": "Un amigo o una amiga de la infancia de tu pareja se mudó a la ciudad donde viven, y ahora tu pareja pasa casi todos los fines de semana con esa persona. ¿Cómo te hace sentir eso? ¿Le dices algo?",
+        "pt": "Um amigo ou uma amiga de infância do seu amor se mudou para a cidade de vocês, e agora seu amor passa quase todo fim de semana com essa pessoa. Como você se sente com isso? Você fala alguma coisa?",
+        "de": "Ein Kindheitsfreund oder eine Kindheitsfreundin deines Schatzes ist in eure Stadt gezogen, und seitdem verbringt dein Schatz fast jedes Wochenende mit ihm oder ihr. Was macht das mit dir? Sagst du etwas dazu?",
+        "it": "Un amico o un'amica d'infanzia del tuo amore adesso vive nella vostra città, e il tuo amore passa con questa persona quasi ogni weekend. Come ti fa sentire? Dici qualcosa?",
+        "pl": "Przyjaciel lub przyjaciółka z dzieciństwa twojej drugiej połówki mieszka teraz w waszym mieście, a twoja druga połówka spędza z tą osobą prawie każdy weekend. Jak się z tym czujesz? Mówisz coś?",
+        "fr": "Un ami ou une amie d’enfance de ta moitié vient d’emménager dans votre ville, et depuis, ta moitié passe presque tous ses week-ends avec cette personne. Qu’est-ce que ça te fait ? Tu en parles ?",
+        "ja": "恋人の幼なじみがこの街に引っ越してきて、恋人はほぼ毎週末その幼なじみと過ごすようになった。あなたはどう感じる？何か言う？",
+        "nl": "Een jeugdvriend of jeugdvriendin van je partner is naar jullie stad verhuisd, en sindsdien brengt je partner bijna elk weekend met die persoon door. Wat doet dat met je? Zeg je er iets van?"
+      },
+      {
+        "tr": "Bir akşam üçünüz yemekteyken arkadaşı gülerek “Sen hayatına girmeden önce bu çok daha eğlenceliydi” diyor. Partnerin de gülerek arkadaşına “Haklısın” diyor. O an ve eve dönünce ne yaparsın?",
+        "en": "One evening, at dinner with the three of you, your partner's childhood friend laughs and says, “Things were way more fun before you came along.” Your partner laughs too and tells them, “You're right.” What do you do in that moment, and once you're home?",
+        "es": "Una noche, cenando los tres, el amigo o la amiga de la infancia de tu pareja suelta entre risas: «Antes de que llegaras tú, todo era mucho más divertido». Tu pareja también se ríe y le dice: «Tienes razón». ¿Qué haces en ese momento y al llegar a casa?",
+        "pt": "Uma noite, jantando os três juntos, o amigo ou amiga de infância do seu amor diz rindo: “Antes de você aparecer, era tudo muito mais divertido.” Seu amor ri junto e diz: “Pois é, tem razão.” O que você faz na hora, e depois em casa?",
+        "de": "Bei einem Abendessen zu dritt sagt der Kindheitsfreund oder die Kindheitsfreundin lachend: „Bevor du aufgetaucht bist, war alles viel lustiger.“ Dein Schatz lacht mit und sagt: „Da hast du recht.“ Was machst du in dem Moment, und später zu Hause?",
+        "it": "Una sera, a cena tutti e tre insieme, l'amico o l'amica d'infanzia del tuo amore dice ridendo: «Prima che arrivassi tu era tutto molto più divertente». Anche il tuo amore ride e risponde: «Hai ragione». Cosa fai in quel momento, e una volta a casa?",
+        "pl": "Pewnego wieczoru jecie kolację we trójkę i przyjaciel lub przyjaciółka z dzieciństwa twojej drugiej połówki mówi ze śmiechem: „Przed tobą było dużo fajniej”. Twoja druga połówka też się śmieje i odpowiada: „Racja”. Co robisz w tej chwili, a co po powrocie do domu?",
+        "fr": "Un soir, pendant un dîner à trois, l’ami ou l’amie d’enfance de ta moitié lâche en riant : « Avant que tu arrives, c’était bien plus marrant. » Ta moitié rit aussi et répond : « T’as raison. » Tu fais quoi sur le moment, et une fois de retour à la maison ?",
+        "ja": "ある晩、3人で夕食をとっていると、幼なじみが笑いながら「あなたが来る前のほうがずっと楽しかったな」と言う。恋人も笑って「たしかにね」と返す。その場で、そして家に帰ってから、あなたはどうする？",
+        "nl": "Op een avond eten jullie met z’n drieën, en de jeugdvriend of jeugdvriendin van je partner zegt lachend: “Voordat jij er was, was het allemaal veel leuker.” Je partner lacht mee en zegt: “Gelijk heb je.” Wat doe je op dat moment, en als jullie weer thuis zijn?"
+      },
+      {
+        "tr": "Birkaç ay sonra arkadaşı partnerinden büyük bir borç istiyor ve iki ayda geri vereceğini söylüyor. Partnerin, birlikte biriktirdiğiniz paradan vermek istiyor ve senin fikrini soruyor. Ne dersin?",
+        "en": "A few months later, your partner's childhood friend asks them for a big loan and promises to pay it back in two months. Your partner wants to lend it from the money you've saved together and asks what you think. What do you say?",
+        "es": "Unos meses después, el amigo o la amiga de la infancia de tu pareja le pide un préstamo grande y promete devolverlo en dos meses. Tu pareja quiere prestárselo de los ahorros que juntaron entre los dos y te pide tu opinión. ¿Qué le dices?",
+        "pt": "Alguns meses depois, o amigo ou amiga de infância do seu amor lhe pede um empréstimo alto e promete devolver em dois meses. Seu amor quer emprestar das economias de vocês dois e pergunta o que você acha. O que você diz?",
+        "de": "Ein paar Monate später bittet der Kindheitsfreund oder die Kindheitsfreundin deinen Schatz um eine größere Summe Geld und verspricht, sie in zwei Monaten zurückzuzahlen. Dein Schatz möchte das Geld von euren gemeinsamen Ersparnissen nehmen und fragt dich nach deiner Meinung. Was sagst du?",
+        "it": "Qualche mese dopo, l'amico o l'amica d'infanzia del tuo amore gli chiede un prestito bello grosso e promette di restituirlo in due mesi. Il tuo amore vuole prendere i soldi dai risparmi che avete messo da parte insieme e ti chiede cosa ne pensi. Cosa dici?",
+        "pl": "Kilka miesięcy później przyjaciel lub przyjaciółka z dzieciństwa twojej drugiej połówki prosi ją o dużą pożyczkę i obiecuje oddać w ciągu dwóch miesięcy. Twoja druga połówka chce pożyczyć z waszych wspólnych oszczędności i pyta cię o zdanie. Co mówisz?",
+        "fr": "Quelques mois plus tard, l’ami ou l’amie d’enfance de ta moitié lui demande un gros prêt et promet de rembourser en deux mois. Ta moitié veut prendre l’argent sur les économies que vous avez mises de côté ensemble et te demande ton avis. Tu dis quoi ?",
+        "ja": "数か月後、その幼なじみが恋人に大金を貸してほしいと頼んできた。2か月で返すと言っている。恋人はふたりで貯めたお金から貸したいと思っていて、あなたの意見を聞いてくる。何て言う？",
+        "nl": "Een paar maanden later wil de jeugdvriend of jeugdvriendin van je partner een flinke som geld lenen en belooft het binnen twee maanden terug te betalen. Je partner wil het geld uit jullie gezamenlijke spaarpot halen en vraagt wat jij ervan vindt. Wat zeg je?"
       }
     ]
   }
