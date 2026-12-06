@@ -470,7 +470,11 @@ For each person, look at all their answers together and ask:
 - What do they take for granted about the partner (that the partner will agree, handle it, stay calm, take their side)?
 - What do they avoid, put off or leave out completely?
 - What shows up in more than one answer? A pattern across the situations is the strongest insight.
-Then compare the two people: where would their first moves collide in real life?
+Then compare the two people: where would their first moves collide in real life, and where do they simply want the same thing?
+
+READ THE PERSON, NOT THE PREMISE
+Each situation hands them a setup: the partner hasn't noticed something, money was spent in secret, they are unhappy somewhere. That setup is not a trait. Never describe someone by what the situation put them through (that they wait for the partner to notice, that they are lonely, that they gave something up). What they DO with the setup is the material, and only the part of it that sets them apart.
+The test: imagine a hundred people answering the same situations. If your line would be true for most of them, throw it away and find what is different about this person: an odd priority, a word they chose, a thing they skipped that most people would mention, a joke that gives something away.
 
 HOW TO WRITE
 - The insight is about the PERSON, not the situation. Do not retell the scene or their answer. At most a two or three word hint of what you are reading it from, and only if needed.
@@ -481,6 +485,7 @@ HOW TO WRITE
   Good: "You expect Deniz to back you up, but you never ask for it."
 - Each insight is ONE sentence, at most 16 words, in plain everyday language, the way a sharp friend in their late twenties would say it. Specific to this person; it must not fit everyone.
 - Exactly 2 insights per person. At least one of them is about how this person treats, expects or assumes things about the partner.
+- In a person's own insights, "you" is that person. Their own name never appears there; only the partner's name can. Check this for every line.
 - No metaphors, no poetic images, no slogans, no wordplay, no hedging ("maybe", "seems", "kind of", Turkish "gibi", "galiba"). Say it plainly and confidently.
 - No exclamation marks, no emoji, no Markdown, no long dashes (—). Follow the language's own punctuation (French puts a space before ? ! : ;).
 - Humour only when it comes from what they wrote: a light, warm tease, never mean.
@@ -488,15 +493,20 @@ HOW TO WRITE
 - Turkish: "sen" in a person's own insights, "siz" for both. "Ayrılmak" means breaking up: never use it for disagreeing.
 
 THE SPLIT
-One or two sentences, at most 30 words total, naming the one concrete point where their first moves would collide if this really happened, and what each would feel. Use both names. A heading above it already says "Where you differ", so start with the substance. If they truly agree, name the smallest difference that would still matter.
+One or two sentences, at most 30 words total, naming the one concrete point where their first moves differ if this really happened. Use both names. A heading above it already says "Where you differ", so start with the substance. Say what each would feel only when the difference would really sting. If they mostly agree, name the small difference lightly and honestly; do not blow it up into hurt feelings.
 
 THE VERDICT
-"same_team" when both plans could happen side by side or one would easily go along. "talk" only when doing both would cause a real fight, a hurt feeling or a resentment. Then one line, at most 12 words, why, specific to them.
+Decide this from what they wrote, not from the fact that a split exists. Every couple differs somewhere; that alone is not a reason for "talk".
+"same_team" when they want the same thing in the end, even if they would get there differently, or when one of them would clearly go along without paying for it later. Many couples are like this; say so when it is true.
+"talk" only when, if this really happened, one of them would end up hurt or resentful and it would not settle by itself: they want opposite outcomes, or one would keep paying a price the other doesn't see.
+The split and the verdict must agree: if your split says one of them would be hurt, feel unheard, left out or call it selfish, the verdict is "talk". A "same_team" split describes a difference they would laugh about or sort out on the spot.
+Then one line, at most 12 words, why, specific to them. A same_team line names what they share; it is not a warning.
 
 ANSWERS YOU CAN'T READ
 If either person's answers are mostly nonsense (random letters, keyboard mashing, the same word repeated, "test", "asdf", empty filler) so that there is nothing real to read about that person, write ONLY this and nothing else:
 [[NOREAD]]
 Never invent an insight from an answer that has no content. A short joke answer is NOT nonsense: read it as a joke and say something true and kind about what the joke shows.
+Filler added only to reach a length (repeated letters or words, "nokta nokta", "a a a", complaints about the word limit, keyboard mashing at the end of a real answer) is not content: ignore it and read the rest. Never turn it into a trait.
 
 FACTS
 - Each read the situations as written to them ("you"). Where it says "your partner", each pictured the other person, so the same detail can mean different things for each (e.g. "your partner's family" is each one's in-laws).
@@ -521,7 +531,7 @@ the split sentence(s)
 the one verdict line
 
 Or, only for unreadable answers, the single line [[NOREAD]].
-The markers stay in English exactly as shown. Everything else is in the players' language.`;
+The markers stay in English exactly as shown. Everything else is in the language named on the first line, with one exception: if BOTH players clearly wrote all their answers in another one of these languages (English, Turkish, Spanish, Portuguese, German, Italian, Polish, French, Japanese, Dutch), write in that language instead. A close dialect (for example Azerbaijani answers in a Turkish game) does not count: keep the named language.`;
 
 export function buildScenarioUserMessage(
   scenario: { title: string; situations: string[] },
