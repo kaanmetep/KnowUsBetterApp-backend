@@ -10,6 +10,13 @@ import {
   nextDay,
   parseScenarioText,
   scenarioIndexForDay,
+  pickScenarioForNewDay,
+  scenarioForDay,
+  getScenarioStatus,
+  resetScenarioCacheForTests,
+  resetScenarioScheduleForTests,
+  type ScenarioRecord,
+  type ScheduledDay,
   wordCount,
   buildScenarioUserMessage,
   toScenarioRounds,
@@ -47,6 +54,179 @@ test("day → scenario cycles deterministically", () => {
   assert.equal(scenarioIndexForDay("2026-11-30", 5), 4);
   assert.equal(scenarioIndexForDay("2026-12-01", 0), -1);
   assert.equal(nextDay("2026-12-31"), "2027-01-01");
+});
+
+const fakeScenario = (id: string, orderIndex: number): ScenarioRecord => ({
+  id,
+  orderIndex,
+  title: { en: id },
+  situations: [{ en: "a" }, { en: "b" }, { en: "c" }],
+});
+
+/** Pins days one by one from `from`, like the server does as players ask. */
+function simulate(list: ScenarioRecord[], schedule: ScheduledDay[], from: string, days: number): string[] {
+  const picked: string[] = [];
+  let day = from;
+  for (let i = 0; i < days; i++) {
+    const pinned = schedule.find((r) => r.day === day);
+    const id = pinned ? pinned.scenarioId : pickScenarioForNewDay(list, schedule, day)!.id;
+    if (!pinned) schedule.push({ day, scenarioId: id });
+    picked.push(id);
+    day = nextDay(day);
+  }
+  return picked;
+}
+
+const PROD_ORDER = ["overnight_fame", "couples_show", "viral_fight", "own_place", "another_city", "old_friend"];
+const PROD_BACKFILL: ScheduledDay[] = [
+  { day: "2026-12-04", scenarioId: "own_place" },
+  { day: "2026-12-05", scenarioId: "another_city" },
+  { day: "2026-12-06", scenarioId: "old_friend" },
+  { day: "2026-12-07", scenarioId: "overnight_fame" },
+  { day: "2026-12-08", scenarioId: "couples_show" },
+  { day: "2026-12-09", scenarioId: "viral_fight" },
+];
+
+test("pinned schedule continues the old rotation exactly", () => {
+  const list = PROD_ORDER.map((id, i) => fakeScenario(id, i + 1));
+  const picked = simulate(list, [...PROD_BACKFILL], "2026-12-04", 40);
+  let day = "2026-12-04";
+  for (const id of picked) {
+    assert.equal(id, list[scenarioIndexForDay(day, list.length)].id, day);
+    day = nextDay(day);
+  }
+});
+
+test("a new scenario takes the next free day and moves nothing pinned", () => {
+  const list = PROD_ORDER.map((id, i) => fakeScenario(id, i + 1));
+  const schedule = [...PROD_BACKFILL];
+  simulate(list, schedule, "2026-12-04", 8); // pinned through 12-11
+  const before = schedule.map((r) => ({ ...r }));
+  list.push(fakeScenario("brand_new", 7));
+  const picked = simulate(list, schedule, "2026-12-04", 15);
+  // Every day already pinned keeps its scenario.
+  for (const row of before) assert.equal(schedule.find((r) => r.day === row.day)!.scenarioId, row.scenarioId);
+  // The new one is the very next free day, then every scenario comes once before any repeats.
+  assert.equal(picked[8], "brand_new");
+  assert.equal(new Set(picked.slice(8, 15)).size, 7);
+});
+
+test("several new scenarios go out in order_index order", () => {
+  const list = [fakeScenario("a", 1), fakeScenario("b", 2)];
+  const schedule: ScheduledDay[] = [];
+  simulate(list, schedule, "2027-01-01", 2);
+  list.push(fakeScenario("d", 4), fakeScenario("c", 3));
+  list.sort((x, y) => x.orderIndex - y.orderIndex);
+  assert.deepEqual(simulate(list, schedule, "2027-01-01", 6), ["a", "b", "c", "d", "a", "b"]);
+});
+
+test("a day pinned ahead (tomorrow's teaser) is never picked twice", () => {
+  const list = [fakeScenario("a", 1), fakeScenario("b", 2), fakeScenario("c", 3)];
+  // Tomorrow was pinned to "a" before today was asked for.
+  const schedule: ScheduledDay[] = [{ day: "2027-01-02", scenarioId: "a" }];
+  assert.equal(pickScenarioForNewDay(list, schedule, "2027-01-01")!.id, "b");
+  assert.equal(pickScenarioForNewDay([], schedule, "2027-01-01"), null);
+});
+
+/** Just enough of the Supabase client for scenarios + scenario_schedule (+ an empty scenario_games). */
+function fakeSupabase(scenarios: any[], schedule: { day: string; scenario_id: string }[] | null) {
+  const calls = { scheduleReads: 0 };
+  const from = (table: string) => {
+    const q: any = { filters: [] as [string, any][], _order: null, _limit: null };
+    const rows = () => {
+      if (table === "scenarios") return scenarios.filter((r) => q.filters.every(([k, v]: any) => r[k] === v));
+      if (table === "scenario_games") return [];
+      if (!schedule) throw { message: 'relation "scenario_schedule" does not exist' };
+      calls.scheduleReads++;
+      let out = schedule.filter((r) => q.filters.every(([k, v]: any) => (r as any)[k] === v));
+      if (q._order) out = [...out].sort((a, b) => (a.day < b.day ? 1 : -1));
+      return out;
+    };
+    const done = (single: boolean) => {
+      try {
+        const r = rows();
+        return Promise.resolve({ data: single ? r[0] ?? null : r, error: null });
+      } catch (error) {
+        return Promise.resolve({ data: null, error });
+      }
+    };
+    Object.assign(q, {
+      select: () => q,
+      eq: (k: string, v: any) => (q.filters.push([k, v]), q),
+      contains: () => q,
+      order: (k: string) => ((q._order = k), q),
+      limit: () => done(false),
+      maybeSingle: () => done(true),
+      then: (res: any, rej: any) => done(false).then(res, rej),
+      upsert: (row: any) => {
+        if (!schedule!.some((r) => r.day === row.day)) schedule!.push({ ...row });
+        return Promise.resolve({ error: null });
+      },
+      update: (patch: any) => {
+        const u: any = { f: [] as [string, any][] };
+        u.eq = (k: string, v: any) => {
+          u.f.push([k, v]);
+          if (u.f.length === 2) {
+            for (const r of schedule!) if (u.f.every(([kk, vv]: any) => (r as any)[kk] === vv)) Object.assign(r, patch);
+            return Promise.resolve({ error: null });
+          }
+          return u;
+        };
+        return u;
+      },
+    });
+    return q;
+  };
+  return { client: { from } as any, calls };
+}
+
+const dbScenario = (id: string, order_index: number, active = true) => ({
+  id,
+  order_index,
+  active,
+  title: { en: id, tr: id },
+  situations: [{ en: "a" }, { en: "b" }, { en: "c" }],
+});
+
+test("scenarioForDay pins days in the table and keeps them", async () => {
+  resetScenarioCacheForTests();
+  resetScenarioScheduleForTests();
+  const scenarios = [dbScenario("a", 1), dbScenario("b", 2), dbScenario("c", 3)];
+  const schedule = [{ day: "2027-01-01", scenario_id: "b" }];
+  const { client } = fakeSupabase(scenarios, schedule);
+  assert.equal((await scenarioForDay(client, "2027-01-01"))!.id, "b"); // already pinned
+  const status = await getScenarioStatus(client, "user", "2027-01-02", "en");
+  assert.equal(status.today!.id, "a"); // never shown, lowest order_index
+  assert.equal(status.tomorrow!.title, "c"); // pinned too, never the same as today
+  assert.deepEqual(schedule.map((r) => r.day).sort(), ["2027-01-01", "2027-01-02", "2027-01-03"]);
+  // A new scenario later moves nothing already pinned.
+  scenarios.push(dbScenario("new", 4));
+  resetScenarioCacheForTests();
+  resetScenarioScheduleForTests();
+  assert.equal((await scenarioForDay(client, "2027-01-02"))!.id, "a");
+  assert.equal((await scenarioForDay(client, "2027-01-03"))!.id, "c");
+  assert.equal((await scenarioForDay(client, "2027-01-04"))!.id, "new");
+});
+
+test("a day pinned to a scenario turned off gets a new one", async () => {
+  resetScenarioCacheForTests();
+  resetScenarioScheduleForTests();
+  const scenarios = [dbScenario("a", 1, false), dbScenario("b", 2), dbScenario("c", 3)];
+  const schedule = [
+    { day: "2027-01-01", scenario_id: "b" },
+    { day: "2027-01-02", scenario_id: "a" },
+  ];
+  const { client } = fakeSupabase(scenarios, schedule);
+  assert.equal((await scenarioForDay(client, "2027-01-02"))!.id, "c");
+  assert.equal(schedule[1].scenario_id, "c");
+});
+
+test("without the schedule table the old rotation still works", async () => {
+  resetScenarioCacheForTests();
+  resetScenarioScheduleForTests();
+  const scenarios = [dbScenario("a", 1), dbScenario("b", 2)];
+  const { client } = fakeSupabase(scenarios, null);
+  assert.equal((await scenarioForDay(client, "2026-12-02"))!.id, "b");
 });
 
 test("answers must be 10-100 words by default", () => {
