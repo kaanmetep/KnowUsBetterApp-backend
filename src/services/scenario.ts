@@ -15,9 +15,15 @@ import { DAILY_ANALYSIS_CLAUDE_MODEL, getClaudeClient, reportClaudeFailure } fro
  * room, an unfinished game or a failed read gives it back.
  *
  * Scenario day = the date of the host's last local 21:00, sent by the app
- * ("YYYY-MM-DD"). Day → scenario: the active scenarios in order_index order,
- * cycling one per day from SCENARIO_EPOCH. Adding scenarios later reshuffles
- * future days only; a day already played stays claimed by its date.
+ * ("YYYY-MM-DD"). Day → scenario: the scenario_schedule table pins each
+ * day to one scenario the first time anyone asks for it (today and
+ * tomorrow are asked together, so tomorrow's teaser is pinned too). A new
+ * day gets the active scenario shown longest ago; one never shown goes
+ * first (lowest order_index first). So adding scenarios never moves a day
+ * that is already pinned: a new one just takes the next free day. Turning a
+ * scenario off (active = false) frees its pinned days for another pick.
+ * Without the table (or in the memory store) the old rotation applies:
+ * active scenarios in order_index order, cycling from SCENARIO_EPOCH.
  */
 
 export const SCENARIO_CATEGORY_ID = "scenario";
@@ -176,13 +182,123 @@ export async function listScenarios(supabase: SupabaseClient): Promise<ScenarioR
   return list;
 }
 
+export interface ScheduledDay {
+  day: string;
+  scenarioId: string;
+}
+
+/**
+ * The scenario a day with nothing pinned gets: of the active ones (in
+ * order_index order), the one whose latest pinned day is the oldest; one
+ * never pinned beats them all, the lowest order_index first. Pure.
+ */
+export function pickScenarioForNewDay(
+  list: ScenarioRecord[],
+  schedule: ScheduledDay[],
+  day: string,
+): ScenarioRecord | null {
+  const latest = new Map<string, string>();
+  for (const row of schedule) {
+    if (row.day === day) continue;
+    const seen = latest.get(row.scenarioId);
+    if (!seen || row.day > seen) latest.set(row.scenarioId, row.day);
+  }
+  let best: ScenarioRecord | null = null;
+  let bestDay = "";
+  for (const scenario of list) {
+    const shown = latest.get(scenario.id) ?? "";
+    if (!best || shown < bestDay) {
+      best = scenario;
+      bestDay = shown;
+    }
+  }
+  return best;
+}
+
+const SCHEDULE_TABLE = "scenario_schedule";
+/** How many past days the pick looks back on: far more than there are scenarios. */
+const SCHEDULE_LOOKBACK = 1000;
+const pinnedDays = new Map<string, { id: string; at: number }>();
+/** New days are pinned one at a time, so today and tomorrow never pick the same scenario. */
+let pinning: Promise<unknown> = Promise.resolve();
+
+export function resetScenarioScheduleForTests(): void {
+  pinnedDays.clear();
+}
+
+async function pinnedScenarioId(supabase: SupabaseClient, day: string): Promise<string | null> {
+  const { data, error } = await supabase
+    .from(SCHEDULE_TABLE)
+    .select("scenario_id")
+    .eq("day", day)
+    .maybeSingle();
+  if (error) throw error;
+  return (data?.scenario_id as string | undefined) ?? null;
+}
+
+async function pinDay(
+  supabase: SupabaseClient,
+  list: ScenarioRecord[],
+  day: string,
+): Promise<ScenarioRecord> {
+  const byId = new Map(list.map((s) => [s.id, s]));
+  const pinned = await pinnedScenarioId(supabase, day);
+  if (pinned && byId.has(pinned)) return byId.get(pinned)!;
+
+  const { data, error } = await supabase
+    .from(SCHEDULE_TABLE)
+    .select("day, scenario_id")
+    .order("day", { ascending: false })
+    .limit(SCHEDULE_LOOKBACK);
+  if (error) throw error;
+  const schedule = (data ?? []).map((row: any) => ({
+    day: String(row.day).slice(0, 10),
+    scenarioId: row.scenario_id as string,
+  }));
+  const pick = pickScenarioForNewDay(list, schedule, day)!;
+  if (pinned) {
+    // Pinned to a scenario that was turned off or removed: give the day a new one.
+    const { error: updateError } = await supabase
+      .from(SCHEDULE_TABLE)
+      .update({ scenario_id: pick.id })
+      .eq("day", day)
+      .eq("scenario_id", pinned);
+    if (updateError) throw updateError;
+  } else {
+    const { error: insertError } = await supabase
+      .from(SCHEDULE_TABLE)
+      .upsert({ day, scenario_id: pick.id }, { onConflict: "day", ignoreDuplicates: true });
+    if (insertError) throw insertError;
+  }
+  // Another server may have pinned the day first: its pick wins.
+  const winner = await pinnedScenarioId(supabase, day);
+  return (winner && byId.get(winner)) || pick;
+}
+
 export async function scenarioForDay(
   supabase: SupabaseClient,
   day: string,
 ): Promise<ScenarioRecord | null> {
   const list = await listScenarios(supabase);
-  const index = scenarioIndexForDay(day, list.length);
-  return index < 0 ? null : list[index];
+  if (list.length === 0) return null;
+  const rotation = () => list[scenarioIndexForDay(day, list.length)];
+  if (memoryStore()) return rotation();
+
+  const cached = pinnedDays.get(day);
+  const hit = cached && Date.now() - cached.at < CACHE_MS ? list.find((s) => s.id === cached.id) : undefined;
+  if (hit) return hit;
+  try {
+    const run = pinning.then(() => pinDay(supabase, list, day));
+    pinning = run.catch(() => undefined);
+    const scenario = await run;
+    pinnedDays.set(day, { id: scenario.id, at: Date.now() });
+    return scenario;
+  } catch (err: any) {
+    // No schedule table yet (backend deployed before the migration) or the
+    // database is down: the old rotation keeps the mode playable.
+    console.error(`⚠️ Scenario schedule unavailable, using rotation: ${err?.message ?? err}`);
+    return rotation();
+  }
 }
 
 export const pickText = (texts: Record<string, string>, language: string) =>
