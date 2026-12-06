@@ -1,7 +1,169 @@
 [
   {
-    "id": "own_place",
+    "id": "overnight_fame",
     "order_index": 1,
+    "title": {
+      "tr": "Bir Gecede Ünlü",
+      "en": "Famous Overnight",
+      "es": "Fama de la noche a la mañana",
+      "pt": "Famosos da noite pro dia",
+      "de": "Über Nacht berühmt",
+      "it": "Famosi dall'oggi al domani",
+      "pl": "Sława z dnia na dzień",
+      "fr": "Célèbres du jour au lendemain",
+      "ja": "一夜でバズったら",
+      "nl": "Opeens beroemd"
+    },
+    "situations": [
+      {
+        "tr": "Partnerinin evde çektiğin saçma bir videosu bir gecede 20 milyon izlenmiş. Sabahtan beri telefonlar susmuyor, markalar yazıyor. İlk ne yaparsınız, bu fırsatı nasıl değerlendirirsiniz?",
+        "en": "A silly video you shot of your partner at home got 20 million views overnight. Your phones haven't stopped buzzing since morning, and brands keep messaging you. What do you two do first, and how do you make the most of it?",
+        "es": "Un video tonto que le grabaste a tu pareja en casa llegó a 20 millones de reproducciones en una sola noche. Desde la mañana los teléfonos no paran y las marcas no dejan de escribirles. ¿Qué es lo primero que hacen? ¿Cómo aprovechan la oportunidad?",
+        "pt": "Um vídeo bobo que você gravou do seu amor em casa bateu 20 milhões de visualizações da noite pro dia. Desde cedo o celular não para de tocar, e várias marcas estão mandando mensagem. O que vocês fazem primeiro? Como aproveitam essa chance?",
+        "de": "Ein albernes Video, das du zu Hause von deinem Schatz gedreht hast, hat über Nacht 20 Millionen Aufrufe geknackt. Seit heute Morgen stehen eure Handys nicht mehr still, und ständig schreiben euch Marken an. Was macht ihr als Erstes, und wie nutzt ihr die Chance?",
+        "it": "Un video scemo che hai girato in casa al tuo amore ha fatto 20 milioni di visualizzazioni in una notte. Da stamattina i telefoni non smettono di squillare e i brand vi scrivono di continuo. Qual è la prima cosa che fate? Come sfruttate l'occasione?",
+        "pl": "Głupiutki filmik z twoją drugą połówką, nagrany przez ciebie w domu, w ciągu jednej nocy zdobył 20 milionów wyświetleń. Od rana telefony się urywają, a marki piszą do was jedna za drugą. Co robicie najpierw i jak wykorzystujecie tę szansę?",
+        "fr": "Une vidéo toute bête de ta moitié, que tu as filmée à la maison, a fait 20 millions de vues en une nuit. Depuis ce matin, vos téléphones n’arrêtent pas de sonner et les marques vous écrivent en masse. Vous faites quoi en premier, et comment vous profitez de l’occasion ?",
+        "ja": "家で撮った恋人のくだらない動画が、一晩で2000万回再生された。朝からスマホの通知が止まらず、企業からもどんどん連絡が来る。ふたりはまず何をする？このチャンスをどう活かす？",
+        "nl": "Een flauw filmpje dat je thuis van je partner hebt gemaakt, is in één nacht 20 miljoen keer bekeken. Sinds vanochtend staan jullie telefoons roodgloeiend en sturen merken jullie het ene bericht na het andere. Wat doen jullie als eerste, en hoe halen jullie er het meeste uit?"
+      },
+      {
+        "tr": "Birkaç ay sonra hesap büyüdü ve partnerin artık her şeyi çekiyor: kavgalarınızı, sabahki halini, hatta annenle telefonda konuşmanı. “İnsanlar en çok bunları seviyor” diyor. Ona ne dersin, senin sınırın nerede?",
+        "en": "A few months later, the account has blown up, and now your partner films everything: your fights, you first thing in the morning, even your phone calls with your mom. “That's what people love most,” they say. What do you tell them? Where do you draw the line?",
+        "es": "Unos meses después, la cuenta creció muchísimo y ahora tu pareja graba todo: cuando se pelean, cómo amaneces y hasta tus llamadas con tu mamá. «Es lo que más le gusta a la gente», te dice. ¿Qué le respondes? ¿Dónde pones el límite?",
+        "pt": "Alguns meses depois, a conta cresceu muito e agora seu amor filma tudo: as brigas de vocês, sua cara de quem acabou de acordar, até suas ligações com sua mãe. “É disso que o povo mais gosta”, diz seu amor. O que você responde? Onde fica o seu limite?",
+        "de": "Ein paar Monate später ist der Account riesig, und dein Schatz filmt jetzt alles: eure Streitereien, dich morgens direkt nach dem Aufstehen, sogar deine Telefonate mit deiner Mutter. „Genau das lieben die Leute am meisten“, sagt dein Schatz. Was sagst du dazu? Wo ist deine Grenze?",
+        "it": "Qualche mese dopo il profilo è esploso e ormai il tuo amore filma tutto: i vostri litigi, te la mattina appena ti svegli, perfino le tue telefonate con tua madre. «È la roba che piace di più alla gente», ti dice. Cosa rispondi? Dove metti il limite?",
+        "pl": "Kilka miesięcy później konto mocno urosło, a twoja druga połówka nagrywa już wszystko: wasze kłótnie, ciebie zaraz po przebudzeniu, a nawet twoje rozmowy telefoniczne z mamą. „Ludzie najbardziej to kochają” – mówi. Co jej odpowiadasz? Gdzie jest twoja granica?",
+        "fr": "Quelques mois plus tard, le compte a explosé et ta moitié filme tout : vos disputes, ta tête au réveil, et même tes coups de fil avec ta mère. « C’est ça que les gens préfèrent », te dit ta moitié. Tu lui réponds quoi ? Elle est où, ta limite ?",
+        "ja": "数か月後、アカウントはどんどん伸びて、恋人は何でも撮るようになった。ふたりのケンカも、寝起きのあなたも、お母さんとの電話まで。「みんな、こういうのが一番好きなんだよ」と恋人は言う。あなたは何て言う？どこまでならOK？",
+        "nl": "Een paar maanden later is het account flink gegroeid en filmt je partner alles: jullie ruzies, jou als je net wakker bent, zelfs je telefoontjes met je moeder. “Dit vinden mensen het leukst,” zegt je partner. Wat zeg je terug? Waar ligt jouw grens?"
+      },
+      {
+        "tr": "Büyük bir platform ikinize realite şovu teklif ediyor: üç ay boyunca evinizde kameralar olacak, karşılığında 100.000 dolar alacaksınız. Partnerin çok istiyor. Kabul eder misin, neden?",
+        "en": "A big streaming platform offers you two a reality show: cameras in your home for three months, and $100,000 in return. Your partner really wants to do it. Do you say yes? Why or why not?",
+        "es": "Una plataforma importante les ofrece un reality show: tres meses con cámaras en su casa, a cambio de 100.000 dólares. Tu pareja se muere por hacerlo. ¿Aceptas? ¿Por qué?",
+        "pt": "Uma grande plataforma oferece um reality show pra vocês: câmeras dentro de casa por três meses, em troca de 500 mil reais. Seu amor quer muito topar. Você aceita? Por quê?",
+        "de": "Eine große Streaming-Plattform bietet euch eine Reality-Show an: drei Monate lang Kameras in eurer Wohnung, dafür bekommt ihr 100.000 Euro. Dein Schatz will das unbedingt. Sagst du zu? Warum?",
+        "it": "Una grande piattaforma vi propone un reality: tre mesi con le telecamere in casa, in cambio di 100.000 euro. Il tuo amore non vede l'ora di accettare. E tu ci stai? Perché?",
+        "pl": "Duża platforma streamingowa proponuje wam reality show: przez trzy miesiące kamery w waszym domu, a w zamian 400 tysięcy złotych. Twoja druga połówka bardzo tego chce. Zgadzasz się? Dlaczego?",
+        "fr": "Une grosse plateforme vous propose une téléréalité : des caméras chez vous pendant trois mois, en échange de 100 000 euros. Ta moitié en meurt d’envie. Tu acceptes ? Pourquoi ?",
+        "ja": "大手配信サービスから、ふたりにリアリティ番組の出演オファーが来た。3か月間、家にカメラが入る代わりに、ギャラは1500万円。恋人はすごく乗り気。あなたは引き受ける？その理由は？",
+        "nl": "Een groot streamingplatform biedt jullie een realityshow aan: drie maanden lang camera’s in huis, in ruil voor 100.000 euro. Je partner wil het heel graag. Zeg jij ja? Waarom wel of niet?"
+      }
+    ]
+  },
+  {
+    "id": "couples_show",
+    "order_index": 2,
+    "title": {
+      "tr": "Çiftler Yarışması",
+      "en": "The Couples Game Show",
+      "es": "El concurso de parejas",
+      "pt": "O jogo dos casais",
+      "de": "Die Pärchen-Show",
+      "it": "Il quiz delle coppie",
+      "pl": "Teleturniej dla par",
+      "fr": "Le jeu des couples",
+      "ja": "カップルクイズ番組",
+      "nl": "De koppelquiz"
+    },
+    "situations": [
+      {
+        "tr": "Birbirinizi ne kadar tanıdığınızı ölçen bir TV yarışmasına katıldınız. Biriniz ses geçirmez bir kabine giriyor, sunucu diğerine onunla ilgili sorular soruyor. Kabinden çıkan da aynı soruları cevaplıyor. Cevaplarınız ne kadar uyuşursa o kadar ilerliyorsunuz. Büyük ödül 1 milyon dolar. Sahneye çıkmadan önce kulisteki son stratejiniz ne, hanginiz daha çok heyecanlanır?",
+        "en": "You're on a TV game show that tests how well you know each other. One of you goes into a soundproof booth while the host asks the other one questions about them. Then the one in the booth comes out and answers the same questions. The more your answers match, the further you get. The grand prize is $1 million. Backstage, right before you go on, what's your game plan? And which of you is more nervous?",
+        "es": "Participan en un concurso de televisión que pone a prueba qué tan bien se conocen. Uno de ustedes entra a una cabina insonorizada mientras el presentador le hace al otro preguntas sobre esa persona. Después, quien estaba en la cabina sale y responde las mismas preguntas. Cuantas más respuestas coincidan, más lejos llegan. El gran premio es de un millón de dólares. Detrás de escena, justo antes de salir, ¿cuál es su estrategia? ¿A quién de los dos le ganan más los nervios?",
+        "pt": "Vocês entraram num programa de TV que testa o quanto um conhece o outro. Um de vocês fica numa cabine à prova de som enquanto o apresentador faz perguntas ao outro sobre essa pessoa. Depois, quem estava na cabine sai e responde às mesmas perguntas. Quanto mais as respostas baterem, mais longe vocês chegam. O prêmio final é de 1 milhão de reais. Nos bastidores, antes de entrar no palco, qual é a estratégia de vocês? Quem tá com mais frio na barriga?",
+        "de": "Ihr macht bei einer TV-Show mit, die testet, wie gut ihr euch kennt. Abwechselnd sitzt einer von euch in einer schalldichten Kabine, während der Moderator dem anderen Fragen über die Person in der Kabine stellt. Danach kommt sie heraus und beantwortet dieselben Fragen. Je mehr eure Antworten übereinstimmen, desto weiter kommt ihr. Der Hauptgewinn: eine Million Euro. Hinter der Bühne, kurz vor eurem Auftritt: Was ist euer Plan? Und wer von euch ist nervöser?",
+        "it": "Partecipate a un quiz in TV che misura quanto vi conoscete. A turno, uno di voi si chiude in una cabina insonorizzata e il conduttore fa all'altro domande sulla persona che sta dentro. Poi chi era in cabina esce e risponde alle stesse domande. Più le vostre risposte coincidono, più andate avanti. In palio c'è un milione di euro. Dietro le quinte, prima di entrare in scena, qual è la vostra strategia? E chi dei due ha più ansia?",
+        "pl": "Bierzecie udział w teleturnieju, który sprawdza, jak dobrze się znacie. Jedno z was wchodzi do dźwiękoszczelnej kabiny, a prowadzący zadaje drugiemu pytania na temat tej osoby. Potem osoba z kabiny wychodzi i odpowiada na te same pytania. Im więcej odpowiedzi się zgadza, tym dalej przechodzicie. Główna nagroda to milion złotych. Jaką macie strategię za kulisami, tuż przed wyjściem na scenę? Kto z was bardziej się stresuje?",
+        "fr": "Vous participez à un jeu télé qui teste à quel point vous vous connaissez. À tour de rôle, l’un de vous s’enferme dans une cabine insonorisée pendant que l’animateur pose à l’autre des questions sur la personne en cabine. Ensuite, celle-ci sort et répond aux mêmes questions. Plus vos réponses concordent, plus vous avancez. Le gros lot : un million d’euros. En coulisses, juste avant d’entrer sur le plateau, c’est quoi votre stratégie ? Et qui de vous deux a le plus le trac ?",
+        "ja": "ふたりがどれだけお互いを知っているかを試す、テレビのクイズ番組に出ることになった。ひとりが防音ブースに入っている間に、司会者がもうひとりにその人についての質問をする。そのあとブースから出てきた人も、同じ質問に答える。答えが合えば合うほど先に進める。優勝賞金は1億円。本番直前の楽屋で、ふたりの作戦は？どっちのほうが緊張してる？",
+        "nl": "Jullie doen mee aan een tv-quiz die test hoe goed jullie elkaar kennen. Om de beurt zit een van jullie in een geluiddichte cabine, terwijl de presentator de ander vragen stelt over de persoon in de cabine. Daarna komt die naar buiten en beantwoordt dezelfde vragen. Hoe meer jullie antwoorden overeenkomen, hoe verder jullie komen. De hoofdprijs: een miljoen euro. Wat is jullie plan backstage, vlak voordat jullie op moeten? En wie van jullie is het zenuwachtigst?"
+      },
+      {
+        "tr": "Yarı finalde sen kabindeyken sunucu partnerine soruyor: “Sevgilinizin en sinir bozucu huyu ne?” Kabinden çıkınca ekranda partnerinin, senin daha önce hiç duymadığın cevabını görüyorsun. Stüdyo gülüyor, milyonlar izliyor. O an ne yaparsın?",
+        "en": "In the semifinal, while you're in the booth, the host asks your partner: “What's your other half's most annoying habit?” When you come out, you see their answer on the screen, and it's something you've never heard before. The audience is laughing, and millions are watching. What do you do in that moment?",
+        "es": "En la semifinal, mientras estás en la cabina, el presentador le pregunta a tu pareja: «¿Cuál es la manía más molesta de tu pareja?». Al salir, ves en la pantalla su respuesta: algo que nunca le habías oído decir. El público se ríe y millones de personas están mirando. ¿Qué haces en ese momento?",
+        "pt": "Na semifinal, enquanto você está na cabine, o apresentador pergunta pro seu amor: “Qual é a mania mais irritante do seu amor?” Quando você sai, vê a resposta no telão, e é algo que você nunca tinha ouvido. A plateia ri, milhões de pessoas estão assistindo. O que você faz na hora?",
+        "de": "Im Halbfinale, während du in der Kabine sitzt, fragt der Moderator deinen Schatz: „Welche Angewohnheit Ihrer besseren Hälfte nervt Sie am meisten?“ Als du rauskommst, siehst du die Antwort auf dem Bildschirm, und davon hast du noch nie etwas gehört. Das Publikum lacht, Millionen schauen zu. Was machst du in dem Moment?",
+        "it": "In semifinale, mentre sei in cabina, il conduttore chiede al tuo amore: «Qual è la mania più irritante della tua dolce metà?» Quando esci, vedi la risposta sul maxischermo: una cosa che non avevi mai sentito. Il pubblico ride, milioni di persone stanno guardando. Cosa fai in quel momento?",
+        "pl": "W półfinale, kiedy siedzisz w kabinie, prowadzący pyta twoją drugą połówkę: „Co najbardziej denerwuje cię w twojej drugiej połówce?”. Kiedy wychodzisz, widzisz odpowiedź na ekranie: coś, o czym nigdy ci nie mówiła. Publiczność się śmieje, oglądają miliony. Co wtedy robisz?",
+        "fr": "En demi-finale, pendant que tu es en cabine, l’animateur demande à ta moitié : « Qu’est-ce qui vous agace le plus chez votre moitié ? » En sortant, tu découvres sa réponse sur l’écran : un truc dont tu n’avais jamais entendu parler. Le public rit, des millions de gens regardent. Tu fais quoi, sur le moment ?",
+        "ja": "準決勝。あなたがブースに入っている間に、司会者が恋人に聞く。「お相手のいちばんイラッとするクセは？」ブースから出ると、画面には恋人の答えが。それは、あなたが一度も聞いたことのない話だった。スタジオは大笑い、何百万人もが見ている。その瞬間、あなたはどうする？",
+        "nl": "In de halve finale, terwijl jij in de cabine zit, vraagt de presentator aan je partner: “Wat irriteert jou het meest aan je partner?” Als je naar buiten komt, zie je het antwoord op het scherm: iets wat je nog nooit hebt gehoord. Het publiek lacht, miljoenen mensen kijken mee. Wat doe je op dat moment?"
+      },
+      {
+        "tr": "Final sorusu geliyor: “Sevgilinizin bugüne kadar kimseye anlatmadığı sırrı ne?” Doğru cevabı biliyorsun, çünkü partnerin bunu bir gece yalnızca sana anlatmıştı. Söylersen 1 milyon dolar sizin, ama sır milyonların önünde açılacak. Partnerin kabinde ve haberi yok. Ne yaparsın?",
+        "en": "Here comes the final question: “What's a secret your other half has never told anyone?” You know the answer, because one night your partner told it to you, and only you. Say it, and the $1 million is yours, but the secret comes out in front of millions. Your partner is in the booth and has no idea. What do you do?",
+        "es": "Llega la pregunta final: «¿Qué secreto tiene tu pareja que nunca le ha contado a nadie?». Sabes la respuesta, porque una noche tu pareja te lo contó solo a ti. Si lo dices, el millón de dólares es de ustedes, pero el secreto saldrá a la luz frente a millones de personas. Tu pareja está en la cabina y no sabe nada. ¿Qué haces?",
+        "pt": "Chega a pergunta final: “Qual é o segredo que o seu amor nunca contou pra ninguém?” Você sabe a resposta, porque uma noite seu amor contou isso só pra você. Se você falar, o 1 milhão de reais é de vocês, mas o segredo vai ser revelado na frente de milhões de pessoas. Seu amor está na cabine e não faz ideia. O que você faz?",
+        "de": "Dann kommt die Finalfrage: „Welches Geheimnis hat Ihre bessere Hälfte noch nie jemandem verraten?“ Du kennst die Antwort, denn dein Schatz hat es dir eines Nachts erzählt, nur dir. Wenn du es sagst, gehört die Million euch, aber das Geheimnis kommt vor Millionen Menschen ans Licht. Dein Schatz sitzt in der Kabine und ahnt nichts. Was machst du?",
+        "it": "Arriva la domanda finale: «Qual è il segreto che la tua dolce metà non ha mai raccontato a nessuno?» Conosci la risposta, perché una sera il tuo amore te l'ha confidato, solo a te. Se lo dici, il milione di euro è vostro, ma il segreto verrà fuori davanti a milioni di persone. Il tuo amore è in cabina e non ne sa niente. Cosa fai?",
+        "pl": "Pada pytanie finałowe: „Jakiego sekretu twojej drugiej połówki nie zna nikt?”. Znasz odpowiedź, bo pewnej nocy zdradziła go tylko tobie. Jeśli ją podasz, milion złotych jest wasz, ale ten sekret usłyszą miliony ludzi. Twoja druga połówka siedzi w kabinie i o niczym nie wie. Co robisz?",
+        "fr": "Arrive la question finale : « Quel secret votre moitié n’a-t-elle jamais confié à personne ? » Tu connais la réponse : un soir, ta moitié te l’a raconté, à toi et à personne d’autre. Si tu la donnes, le million d’euros est à vous, mais ce secret sera révélé devant des millions de gens. Ta moitié est en cabine et ne se doute de rien. Tu fais quoi ?",
+        "ja": "最終問題。「お相手が今まで誰にも話したことのない秘密は？」あなたは答えを知っている。ある夜、恋人があなたにだけ打ち明けてくれたから。答えれば賞金1億円はふたりのもの。でも、その秘密は何百万人の前で明かされてしまう。恋人はブースの中で、何も知らない。あなたはどうする？",
+        "nl": "Dan komt de finalevraag: “Welk geheim heeft je partner nog nooit aan iemand verteld?” Jij weet het antwoord, want je partner heeft het op een avond alleen aan jou verteld. Als je het zegt, is het miljoen van jullie, maar dan komt het geheim naar buiten voor miljoenen kijkers. Je partner zit in de cabine en heeft geen idee. Wat doe je?"
+      }
+    ]
+  },
+  {
+    "id": "viral_fight",
+    "order_index": 3,
+    "title": {
+      "tr": "Viral Kavga",
+      "en": "The Viral Fight",
+      "es": "La pelea viral",
+      "pt": "A briga viral",
+      "de": "Streit geht viral",
+      "it": "Il litigio virale",
+      "pl": "Viralowa kłótnia",
+      "fr": "Dispute virale",
+      "ja": "ケンカ動画がバズった",
+      "nl": "De virale ruzie"
+    },
+    "situations": [
+      {
+        "tr": "Restoranda saçma bir konu yüzünden tartışıyorsunuz. Yan masadan biri bunu gizlice çekmiş ve video bir gecede 15 milyon izlenmiş. Yorumların yarısı senden, yarısı partnerinden yana. Sence o akşam ne hakkında tartışıyordunuz? Videoyu görünce ilk ne yaparsınız?",
+        "en": "You two get into an argument at a restaurant over something silly. Someone at the next table secretly filmed it, and overnight the video hit 15 million views. Half the comments are on your side, half on your partner's. What do you think you were arguing about that night? And what's the first thing you do when you see the video?",
+        "es": "Discuten en un restaurante por una tontería. Alguien de la mesa de al lado grabó todo a escondidas y el video llegó a 15 millones de reproducciones en una sola noche. La mitad de los comentarios te da la razón a ti y la otra mitad, a tu pareja. ¿Sobre qué crees que estaban discutiendo esa noche? ¿Qué es lo primero que hacen al ver el video?",
+        "pt": "Vocês discutem num restaurante por uma bobagem. Alguém da mesa ao lado filmou escondido, e o vídeo bateu 15 milhões de visualizações da noite pro dia. Metade dos comentários está do seu lado, a outra metade do lado do seu amor. Sobre o que você acha que vocês estavam discutindo naquela noite? Qual é a primeira coisa que vocês fazem quando veem o vídeo?",
+        "de": "Ihr streitet euch im Restaurant über irgendeine Kleinigkeit. Jemand am Nachbartisch hat das heimlich gefilmt, und über Nacht hat das Video 15 Millionen Aufrufe geknackt. Die Hälfte der Kommentare ist auf deiner Seite, die andere Hälfte auf der deines Schatzes. Worüber habt ihr euch an dem Abend wohl gestritten? Und was macht ihr als Erstes, wenn ihr das Video seht?",
+        "it": "Al ristorante litigate per una sciocchezza. Qualcuno al tavolo accanto ha filmato la scena di nascosto e in una notte il video ha fatto 15 milioni di visualizzazioni. Metà dei commenti sta dalla tua parte, metà da quella del tuo amore. Secondo te, per cosa stavate litigando quella sera? Qual è la prima cosa che fate quando vedete il video?",
+        "pl": "Kłócicie się w restauracji o jakąś głupotę. Ktoś przy sąsiednim stoliku potajemnie to nagrał i w ciągu jednej nocy filmik zdobył 15 milionów wyświetleń. Połowa komentujących jest po twojej stronie, połowa po stronie twojej drugiej połówki. Jak myślisz, o co chodziło w tej kłótni? Co robicie najpierw, kiedy zobaczycie ten filmik?",
+        "fr": "Au restaurant, vous vous disputez pour une broutille. Quelqu’un à la table d’à côté filme la scène en douce, et en une nuit, la vidéo atteint 15 millions de vues. Les commentaires sont partagés : une partie te donne raison, l’autre est du côté de ta moitié. D’après toi, vous vous disputiez à propos de quoi ce soir-là ? Et vous faites quoi en premier en découvrant la vidéo ?",
+        "ja": "レストランで、ふたりはくだらないことで言い合いになった。隣の席の人がこっそり撮影していて、その動画が一晩で1500万回再生された。コメント欄は、あなたの味方と恋人の味方でまっぷたつ。その夜、ふたりは何のことでケンカしていたと思う？動画を見て、まず何をする？",
+        "nl": "Jullie krijgen in een restaurant ruzie over iets onbenulligs. Iemand aan het tafeltje naast jullie heeft het stiekem gefilmd, en in één nacht is de video 15 miljoen keer bekeken. De helft van de reacties staat aan jouw kant, de andere helft aan de kant van je partner. Waar hadden jullie die avond volgens jou ruzie over? En wat doen jullie als eerste als jullie de video zien?"
+      },
+      {
+        "tr": "Ertesi gün partnerin yorumlara cevap yazmaya başlıyor. Haklı çıkmak için senin hakkında küçük ama özel şeyler anlatıyor: “Zaten hep böyle yapar, geçen hafta da…” Yorumcular artık onun tarafında. Ona ne dersin?",
+        "en": "The next day, your partner starts replying to the comments. To come out on top, they share small but private things about you: “They always do this. Just last week…” Now the comments are on their side. What do you say to your partner?",
+        "es": "Al día siguiente, tu pareja empieza a responder los comentarios. Para ganar la discusión, cuenta detallitos personales sobre ti: «Siempre es lo mismo, la semana pasada también…». Ahora los comentarios están de su lado. ¿Qué le dices?",
+        "pt": "No dia seguinte, seu amor começa a responder os comentários. Pra sair por cima, conta umas coisinhas pessoais sobre você: “É sempre assim, semana passada mesmo…” Agora o pessoal está do lado do seu amor. O que você fala pro seu amor?",
+        "de": "Am nächsten Tag fängt dein Schatz an, auf die Kommentare zu antworten, und erzählt, um recht zu bekommen, kleine, aber private Dinge über dich: „Das ist immer so, erst letzte Woche…“ Jetzt stehen die Kommentare auf der Seite deines Schatzes. Was sagst du deinem Schatz?",
+        "it": "Il giorno dopo il tuo amore inizia a rispondere ai commenti. Per avere la meglio, racconta piccole cose private su di te: «Fa sempre così, anche la settimana scorsa…» Ora i commenti stanno tutti dalla sua parte. Cosa dici al tuo amore?",
+        "pl": "Następnego dnia twoja druga połówka zaczyna odpowiadać na komentarze. Żeby przekonać ludzi do swojej racji, opowiada drobne, ale prywatne rzeczy o tobie: „Zawsze tak jest, w zeszłym tygodniu też…”. Teraz komentujący są po jej stronie. Co jej na to powiesz?",
+        "fr": "Le lendemain, ta moitié se met à répondre aux commentaires. Pour avoir le dernier mot, elle raconte des petits détails persos sur toi : « C’est toujours comme ça, la semaine dernière encore… » Maintenant, les commentaires sont de son côté. Tu lui dis quoi ?",
+        "ja": "翌日、恋人がコメントに返信し始めた。自分が正しいと思わせるために、あなたのちょっとしたプライベートな話まで書いている。「いつもこうなんだよね。先週だって…」今ではコメント欄は恋人の味方ばかり。恋人に何て言う？",
+        "nl": "De volgende dag begint je partner de reacties te beantwoorden en vertelt, om gelijk te krijgen, kleine maar persoonlijke dingen over jou: “Het is altijd hetzelfde liedje, vorige week nog…” Nu staan de reacties aan de kant van je partner. Wat zeg je tegen je partner?"
+      },
+      {
+        "tr": "Ünlü bir talk show ikinize 50.000 dolar teklif ediyor. Canlı yayında yan yana oturup kendi tarafınızı anlatacaksınız ve sonunda seyirciler kimin haklı olduğunu oylayacak. Partnerin gitmek ve kazanmak istiyor. Ne yaparsın?",
+        "en": "A famous talk show offers you two $50,000. You'll sit side by side on live TV, each tell your side of the story, and at the end the audience votes on who's right. Your partner wants to go and win. What do you do?",
+        "es": "Un programa de televisión famoso les ofrece 50.000 dólares. Saldrán en vivo, lado a lado, cada quien contará su versión y al final el público votará quién tiene la razón. Tu pareja quiere ir y ganar. ¿Qué haces?",
+        "pt": "Um talk show famoso oferece 250 mil reais pra vocês. Vocês vão sentar lado a lado, ao vivo, e contar suas versões da história, e no final a plateia vota em quem tem razão. Seu amor quer ir e ganhar. O que você faz?",
+        "de": "Eine bekannte Talkshow bietet euch 50.000 Euro. Ihr sitzt live nebeneinander, ihr erzählt beide eure Sicht der Dinge, und am Ende stimmt das Publikum ab, wer recht hat. Dein Schatz will unbedingt hin und gewinnen. Was machst du?",
+        "it": "Un talk show famoso vi offre 50.000 euro. In diretta, fianco a fianco, ognuno racconterà la sua versione e alla fine il pubblico voterà chi ha ragione. Il tuo amore vuole andarci e vincere. Tu cosa fai?",
+        "pl": "Znany talk-show proponuje wam 200 tysięcy złotych. Usiądziecie obok siebie na żywo i każde z was opowie swoją wersję, a na koniec publiczność zagłosuje, kto ma rację. Twoja druga połówka chce tam pójść i wygrać. Co robisz?",
+        "fr": "Un talk-show célèbre vous propose 50 000 euros. En direct, côte à côte, vous défendrez votre version à tour de rôle, et à la fin, le public votera pour dire qui a raison. Ta moitié veut y aller et gagner. Tu fais quoi ?",
+        "ja": "人気のトーク番組から、ふたりに750万円で出演オファーが来た。生放送で並んで座って、それぞれの言い分を話し、最後に観客がどっちが正しいか投票する。恋人は出演して勝ちたいと言っている。あなたはどうする？",
+        "nl": "Een bekende talkshow biedt jullie 50.000 euro aan. Jullie zitten live naast elkaar, vertellen allebei jullie kant van het verhaal en aan het eind stemt het publiek wie er gelijk heeft. Je partner wil erheen om te winnen. Wat doe je?"
+      }
+    ]
+  },
+  {
+    "id": "own_place",
+    "order_index": 4,
     "title": {
       "tr": "Kendi Yeriniz",
       "en": "A Place of Your Own",
@@ -55,7 +217,7 @@
   },
   {
     "id": "another_city",
-    "order_index": 2,
+    "order_index": 5,
     "title": {
       "tr": "Başka Şehir",
       "en": "A Different City",
@@ -109,7 +271,7 @@
   },
   {
     "id": "old_friend",
-    "order_index": 3,
+    "order_index": 6,
     "title": {
       "tr": "Eski Dost",
       "en": "An Old Friend",

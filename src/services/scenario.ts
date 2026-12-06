@@ -15,9 +15,15 @@ import { DAILY_ANALYSIS_CLAUDE_MODEL, getClaudeClient, reportClaudeFailure } fro
  * room, an unfinished game or a failed read gives it back.
  *
  * Scenario day = the date of the host's last local 21:00, sent by the app
- * ("YYYY-MM-DD"). Day → scenario: the active scenarios in order_index order,
- * cycling one per day from SCENARIO_EPOCH. Adding scenarios later reshuffles
- * future days only; a day already played stays claimed by its date.
+ * ("YYYY-MM-DD"). Day → scenario: the scenario_schedule table pins each
+ * day to one scenario the first time anyone asks for it (today and
+ * tomorrow are asked together, so tomorrow's teaser is pinned too). A new
+ * day gets the active scenario shown longest ago; one never shown goes
+ * first (lowest order_index first). So adding scenarios never moves a day
+ * that is already pinned: a new one just takes the next free day. Turning a
+ * scenario off (active = false) frees its pinned days for another pick.
+ * Without the table (or in the memory store) the old rotation applies:
+ * active scenarios in order_index order, cycling from SCENARIO_EPOCH.
  */
 
 export const SCENARIO_CATEGORY_ID = "scenario";
@@ -176,13 +182,123 @@ export async function listScenarios(supabase: SupabaseClient): Promise<ScenarioR
   return list;
 }
 
+export interface ScheduledDay {
+  day: string;
+  scenarioId: string;
+}
+
+/**
+ * The scenario a day with nothing pinned gets: of the active ones (in
+ * order_index order), the one whose latest pinned day is the oldest; one
+ * never pinned beats them all, the lowest order_index first. Pure.
+ */
+export function pickScenarioForNewDay(
+  list: ScenarioRecord[],
+  schedule: ScheduledDay[],
+  day: string,
+): ScenarioRecord | null {
+  const latest = new Map<string, string>();
+  for (const row of schedule) {
+    if (row.day === day) continue;
+    const seen = latest.get(row.scenarioId);
+    if (!seen || row.day > seen) latest.set(row.scenarioId, row.day);
+  }
+  let best: ScenarioRecord | null = null;
+  let bestDay = "";
+  for (const scenario of list) {
+    const shown = latest.get(scenario.id) ?? "";
+    if (!best || shown < bestDay) {
+      best = scenario;
+      bestDay = shown;
+    }
+  }
+  return best;
+}
+
+const SCHEDULE_TABLE = "scenario_schedule";
+/** How many past days the pick looks back on: far more than there are scenarios. */
+const SCHEDULE_LOOKBACK = 1000;
+const pinnedDays = new Map<string, { id: string; at: number }>();
+/** New days are pinned one at a time, so today and tomorrow never pick the same scenario. */
+let pinning: Promise<unknown> = Promise.resolve();
+
+export function resetScenarioScheduleForTests(): void {
+  pinnedDays.clear();
+}
+
+async function pinnedScenarioId(supabase: SupabaseClient, day: string): Promise<string | null> {
+  const { data, error } = await supabase
+    .from(SCHEDULE_TABLE)
+    .select("scenario_id")
+    .eq("day", day)
+    .maybeSingle();
+  if (error) throw error;
+  return (data?.scenario_id as string | undefined) ?? null;
+}
+
+async function pinDay(
+  supabase: SupabaseClient,
+  list: ScenarioRecord[],
+  day: string,
+): Promise<ScenarioRecord> {
+  const byId = new Map(list.map((s) => [s.id, s]));
+  const pinned = await pinnedScenarioId(supabase, day);
+  if (pinned && byId.has(pinned)) return byId.get(pinned)!;
+
+  const { data, error } = await supabase
+    .from(SCHEDULE_TABLE)
+    .select("day, scenario_id")
+    .order("day", { ascending: false })
+    .limit(SCHEDULE_LOOKBACK);
+  if (error) throw error;
+  const schedule = (data ?? []).map((row: any) => ({
+    day: String(row.day).slice(0, 10),
+    scenarioId: row.scenario_id as string,
+  }));
+  const pick = pickScenarioForNewDay(list, schedule, day)!;
+  if (pinned) {
+    // Pinned to a scenario that was turned off or removed: give the day a new one.
+    const { error: updateError } = await supabase
+      .from(SCHEDULE_TABLE)
+      .update({ scenario_id: pick.id })
+      .eq("day", day)
+      .eq("scenario_id", pinned);
+    if (updateError) throw updateError;
+  } else {
+    const { error: insertError } = await supabase
+      .from(SCHEDULE_TABLE)
+      .upsert({ day, scenario_id: pick.id }, { onConflict: "day", ignoreDuplicates: true });
+    if (insertError) throw insertError;
+  }
+  // Another server may have pinned the day first: its pick wins.
+  const winner = await pinnedScenarioId(supabase, day);
+  return (winner && byId.get(winner)) || pick;
+}
+
 export async function scenarioForDay(
   supabase: SupabaseClient,
   day: string,
 ): Promise<ScenarioRecord | null> {
   const list = await listScenarios(supabase);
-  const index = scenarioIndexForDay(day, list.length);
-  return index < 0 ? null : list[index];
+  if (list.length === 0) return null;
+  const rotation = () => list[scenarioIndexForDay(day, list.length)];
+  if (memoryStore()) return rotation();
+
+  const cached = pinnedDays.get(day);
+  const hit = cached && Date.now() - cached.at < CACHE_MS ? list.find((s) => s.id === cached.id) : undefined;
+  if (hit) return hit;
+  try {
+    const run = pinning.then(() => pinDay(supabase, list, day));
+    pinning = run.catch(() => undefined);
+    const scenario = await run;
+    pinnedDays.set(day, { id: scenario.id, at: Date.now() });
+    return scenario;
+  } catch (err: any) {
+    // No schedule table yet (backend deployed before the migration) or the
+    // database is down: the old rotation keeps the mode playable.
+    console.error(`⚠️ Scenario schedule unavailable, using rotation: ${err?.message ?? err}`);
+    return rotation();
+  }
 }
 
 export const pickText = (texts: Record<string, string>, language: string) =>
@@ -470,7 +586,11 @@ For each person, look at all their answers together and ask:
 - What do they take for granted about the partner (that the partner will agree, handle it, stay calm, take their side)?
 - What do they avoid, put off or leave out completely?
 - What shows up in more than one answer? A pattern across the situations is the strongest insight.
-Then compare the two people: where would their first moves collide in real life?
+Then compare the two people: where would their first moves collide in real life, and where do they simply want the same thing?
+
+READ THE PERSON, NOT THE PREMISE
+Each situation hands them a setup: the partner hasn't noticed something, money was spent in secret, they are unhappy somewhere. That setup is not a trait. Never describe someone by what the situation put them through (that they wait for the partner to notice, that they are lonely, that they gave something up). What they DO with the setup is the material, and only the part of it that sets them apart.
+The test: imagine a hundred people answering the same situations. If your line would be true for most of them, throw it away and find what is different about this person: an odd priority, a word they chose, a thing they skipped that most people would mention, a joke that gives something away.
 
 HOW TO WRITE
 - The insight is about the PERSON, not the situation. Do not retell the scene or their answer. At most a two or three word hint of what you are reading it from, and only if needed.
@@ -481,6 +601,7 @@ HOW TO WRITE
   Good: "You expect Deniz to back you up, but you never ask for it."
 - Each insight is ONE sentence, at most 16 words, in plain everyday language, the way a sharp friend in their late twenties would say it. Specific to this person; it must not fit everyone.
 - Exactly 2 insights per person. At least one of them is about how this person treats, expects or assumes things about the partner.
+- In a person's own insights, "you" is that person. Their own name never appears there; only the partner's name can. Check this for every line.
 - No metaphors, no poetic images, no slogans, no wordplay, no hedging ("maybe", "seems", "kind of", Turkish "gibi", "galiba"). Say it plainly and confidently.
 - No exclamation marks, no emoji, no Markdown, no long dashes (—). Follow the language's own punctuation (French puts a space before ? ! : ;).
 - Humour only when it comes from what they wrote: a light, warm tease, never mean.
@@ -488,15 +609,20 @@ HOW TO WRITE
 - Turkish: "sen" in a person's own insights, "siz" for both. "Ayrılmak" means breaking up: never use it for disagreeing.
 
 THE SPLIT
-One or two sentences, at most 30 words total, naming the one concrete point where their first moves would collide if this really happened, and what each would feel. Use both names. A heading above it already says "Where you differ", so start with the substance. If they truly agree, name the smallest difference that would still matter.
+One or two sentences, at most 30 words total, naming the one concrete point where their first moves differ if this really happened. Use both names. A heading above it already says "Where you differ", so start with the substance. Say what each would feel only when the difference would really sting. If they mostly agree, name the small difference lightly and honestly; do not blow it up into hurt feelings.
 
 THE VERDICT
-"same_team" when both plans could happen side by side or one would easily go along. "talk" only when doing both would cause a real fight, a hurt feeling or a resentment. Then one line, at most 12 words, why, specific to them.
+Decide this from what they wrote, not from the fact that a split exists. Every couple differs somewhere; that alone is not a reason for "talk".
+"same_team" when they want the same thing in the end, even if they would get there differently, or when one of them would clearly go along without paying for it later. Many couples are like this; say so when it is true.
+"talk" only when, if this really happened, one of them would end up hurt or resentful and it would not settle by itself: they want opposite outcomes, or one would keep paying a price the other doesn't see.
+The split and the verdict must agree: if your split says one of them would be hurt, feel unheard, left out or call it selfish, the verdict is "talk". A "same_team" split describes a difference they would laugh about or sort out on the spot.
+Then one line, at most 12 words, why, specific to them. A same_team line names what they share; it is not a warning.
 
 ANSWERS YOU CAN'T READ
 If either person's answers are mostly nonsense (random letters, keyboard mashing, the same word repeated, "test", "asdf", empty filler) so that there is nothing real to read about that person, write ONLY this and nothing else:
 [[NOREAD]]
 Never invent an insight from an answer that has no content. A short joke answer is NOT nonsense: read it as a joke and say something true and kind about what the joke shows.
+Filler added only to reach a length (repeated letters or words, "nokta nokta", "a a a", complaints about the word limit, keyboard mashing at the end of a real answer) is not content: ignore it and read the rest. Never turn it into a trait.
 
 FACTS
 - Each read the situations as written to them ("you"). Where it says "your partner", each pictured the other person, so the same detail can mean different things for each (e.g. "your partner's family" is each one's in-laws).
@@ -521,7 +647,7 @@ the split sentence(s)
 the one verdict line
 
 Or, only for unreadable answers, the single line [[NOREAD]].
-The markers stay in English exactly as shown. Everything else is in the players' language.`;
+The markers stay in English exactly as shown. Everything else is in the language named on the first line, with one exception: if BOTH players clearly wrote all their answers in another one of these languages (English, Turkish, Spanish, Portuguese, German, Italian, Polish, French, Japanese, Dutch), write in that language instead. A close dialect (for example Azerbaijani answers in a Turkish game) does not count: keep the named language.`;
 
 export function buildScenarioUserMessage(
   scenario: { title: string; situations: string[] },
