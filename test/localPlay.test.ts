@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   actingPlayerId,
   advancesManually,
+  applyPlayerFeatures,
   deviceOf,
   isLocalRoom,
   localPartnerId,
@@ -84,4 +85,53 @@ test("only a partner seated by an app with the next button waits for it", () => 
     advancesManually({ players: [host, { ...remote, manualAdvance: true }] }),
     false,
   );
+});
+
+const oldApp = {
+  supportsTextQuestions: true,
+  supportsServerCoins: true,
+  supportsWhoIsMoreLikely: true,
+  supportsReactions: true,
+  supportsRankIt: true,
+  supportsDailyAnalysis: true,
+  supportsTwoTruths: true,
+  supportsScale: true,
+  supportsDraw: false,
+  supportsScenario: false,
+};
+const newApp = { ...oldApp, supportsDraw: true, supportsScenario: true };
+
+test("a seat taken back gets the features of the app that's here now", () => {
+  const me: Player = { ...host, id: "newSocket", ...oldApp };
+  const other: Player = { ...remote, ...oldApp };
+  const room = { players: [me, other] };
+  applyPlayerFeatures(room, "newSocket", newApp);
+  assert.equal(me.supportsScenario, true);
+  assert.equal(me.supportsDraw, true);
+  assert.equal(me.supportsReactions, true);
+  // The other player's app hasn't changed.
+  assert.equal(other.supportsScenario, false);
+  assert.equal(other.supportsDraw, false);
+  // Nothing else on the seat moves.
+  assert.equal(me.name, "Kaan");
+  assert.equal(me.isHost, true);
+});
+
+test("the partner on the same phone follows the phone's new app, without reactions", () => {
+  const me: Player = { ...host, id: "newSocket", ...oldApp };
+  const partner = makeLocalPartner(me, "Ece", "girl-1", true);
+  const room = { players: [me, partner] };
+  applyPlayerFeatures(room, "newSocket", newApp);
+  assert.equal(partner.supportsScenario, true);
+  assert.equal(partner.supportsDraw, true);
+  assert.equal(partner.supportsReactions, false);
+  assert.equal(partner.localOf, "newSocket");
+  assert.equal(partner.manualAdvance, true);
+});
+
+test("an older app taking the seat back loses what it can't play", () => {
+  const me: Player = { ...host, id: "newSocket", ...newApp };
+  const room = { players: [me] };
+  applyPlayerFeatures(room, "newSocket", oldApp);
+  assert.equal(me.supportsScenario, false);
 });

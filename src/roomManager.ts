@@ -2,6 +2,7 @@ import { Room, Player, JoinRoomResult, Category, GameMode } from "./types.js";
 import { redis, withLock } from "./utils/redis.js";
 import { generateRoomCode, moveSeat } from "./roomCodes.js";
 import { uniquePlayerName } from "./utils/helpers.js";
+import { applyPlayerFeatures, PlayerFeatures } from "./localPlay.js";
 
 // Redis key patterns
 const ROOM_KEY_PREFIX = "room:";
@@ -422,18 +423,21 @@ export class RoomManager {
    * Moves a seat from a socket that's gone to the same user's new socket, in
    * the waiting room or mid-game. Call inside withRoomLock. Returns the
    * updated room and the player ids that changed, or null when there's no
-   * such seat to take.
+   * such seat to take. `features` (sent by a join) replaces what the seat's
+   * old app could play: the player may have updated the app in between.
    */
   async reclaimSeat(
     roomCode: string,
     appUserId: string,
     oldSocketId: string,
     newSocketId: string,
+    features?: PlayerFeatures,
   ): Promise<{ room: Room; renames: Record<string, string> } | null> {
     const room = await this.getRoom(roomCode);
     if (!room) return null;
     const renames = moveSeat(room, oldSocketId, newSocketId);
     if (!renames) return null;
+    if (features) applyPlayerFeatures(room, newSocketId, features);
     await redis
       .multi()
       .del(this.getPlayerRoomKey(oldSocketId))

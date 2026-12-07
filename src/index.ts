@@ -19,6 +19,7 @@ import {
   advancesManually,
   MANUAL_ADVANCE_FALLBACK_SECONDS,
   makeLocalPartner,
+  PlayerFeatures,
 } from "./localPlay.js";
 import {
   applyRoundTiming,
@@ -600,6 +601,20 @@ const supportsDraw = (clientFeatures: unknown): boolean =>
 const supportsScenario = (clientFeatures: unknown): boolean =>
   Array.isArray(clientFeatures) &&
   clientFeatures.includes(CLIENT_FEATURE_SCENARIO);
+
+/** Everything a joining app said it can play, as a seat stores it. */
+const playerFeatures = (clientFeatures: unknown): PlayerFeatures => ({
+  supportsTextQuestions: supportsTextQuestions(clientFeatures),
+  supportsServerCoins: supportsServerCoins(clientFeatures),
+  supportsWhoIsMoreLikely: supportsWhoIsMoreLikely(clientFeatures),
+  supportsReactions: supportsReactions(clientFeatures),
+  supportsRankIt: supportsRankIt(clientFeatures),
+  supportsDailyAnalysis: supportsDailyAnalysis(clientFeatures),
+  supportsTwoTruths: supportsTwoTruths(clientFeatures),
+  supportsScale: supportsScale(clientFeatures),
+  supportsDraw: supportsDraw(clientFeatures),
+  supportsScenario: supportsScenario(clientFeatures),
+});
 
 captureConsoleErrors();
 
@@ -2118,9 +2133,14 @@ async function isReplacedSocket(socket: AppSocket, oldSocketId: string): Promise
 /**
  * A player whose socket was replaced (a network drop, or back after the
  * recovery window) takes their seat back, in the waiting room or mid-game.
- * Returns the room when they did.
+ * Returns the room when they did. A join passes the features its app sent:
+ * the player may have updated the app since they sat down.
  */
-async function reclaimSeat(socket: AppSocket, roomCode: string): Promise<Room | null> {
+async function reclaimSeat(
+  socket: AppSocket,
+  roomCode: string,
+  features?: PlayerFeatures,
+): Promise<Room | null> {
   await pendingRegistrations.get(socket.id);
   const appUserId = socket.data.appUserId;
   if (!appUserId) return null;
@@ -2133,7 +2153,7 @@ async function reclaimSeat(socket: AppSocket, roomCode: string): Promise<Room | 
   const previous = await roomManager.getPlayerRoom(socket.id);
   if (previous && previous !== roomCode) await leavePreviousRoom(socket, roomCode);
   const moved = await roomManager.withRoomLock(roomCode, () =>
-    roomManager.reclaimSeat(roomCode, appUserId, oldSocketId, socket.id),
+    roomManager.reclaimSeat(roomCode, appUserId, oldSocketId, socket.id, features),
   );
   if (!moved) return null;
   const { room, renames } = moved;
@@ -2370,7 +2390,7 @@ io.on(
           // also cost the player the room they're in.
           if (await roomManager.getRoom(roomCode)) {
             // Back on a new socket: their old seat, not a second one.
-            const reclaimed = await reclaimSeat(socket, roomCode);
+            const reclaimed = await reclaimSeat(socket, roomCode, playerFeatures(clientFeatures));
             if (reclaimed) {
               const player = reclaimed.players.find((p) => p.id === socket.id);
               socket.emit("room-joined", {

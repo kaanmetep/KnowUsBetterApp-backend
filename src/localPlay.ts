@@ -43,6 +43,39 @@ export function makeLocalPartner(
   };
 }
 
+/** What a player's app can play, from the features it sent when it joined. */
+export type PlayerFeatures = Pick<
+  Player,
+  | "supportsTextQuestions"
+  | "supportsServerCoins"
+  | "supportsWhoIsMoreLikely"
+  | "supportsReactions"
+  | "supportsRankIt"
+  | "supportsDailyAnalysis"
+  | "supportsTwoTruths"
+  | "supportsScale"
+  | "supportsDraw"
+  | "supportsScenario"
+>;
+
+/**
+ * A player who takes their seat back may be on a newer app than the one
+ * that sat down (they updated to play this category). The seat, and the
+ * partner on their phone, take the features of the app that's here now.
+ */
+export function applyPlayerFeatures(
+  room: Pick<Room, "players">,
+  socketId: string,
+  features: PlayerFeatures,
+): void {
+  for (const player of room.players) {
+    if (player.id === socketId) Object.assign(player, features);
+    else if (player.localOf === socketId) {
+      Object.assign(player, features, { supportsReactions: false });
+    }
+  }
+}
+
 /** The host's app moves past each result with a button (see Player.manualAdvance). */
 export const advancesManually = (room: Pick<Room, "players">): boolean =>
   room.players.some((player) => !!player.localOf && player.manualAdvance === true);
