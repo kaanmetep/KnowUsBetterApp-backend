@@ -12,9 +12,10 @@ export const APP_USER_TOKEN_HEADER = "x-app-user-token";
 
 const TABLE = "app_user_credentials";
 const MAX_ID_LENGTH = 200;
-// A claim whose token was never used can be issued again for a while, so a
-// lost claim response doesn't lock the player out of their own wallet.
-const RECLAIM_WINDOW_MS = 10 * 60 * 1000;
+// A claim whose token was never used is issued again on the next claim, so a
+// lost claim response (network drop, app killed) never locks the player out.
+// The app uses its token within seconds of getting it, and nothing is tied to
+// a token until it has been used once.
 const CLAIMED_CACHE_MS = 60_000;
 // Short, so other instances notice a fresh claim quickly.
 const UNCLAIMED_CACHE_MS = 5_000;
@@ -164,15 +165,12 @@ export async function claimAppUser(
 
   const { data: existing, error: readError } = await supabaseAdmin
     .from(TABLE)
-    .select("token_hash, created_at, confirmed_at")
+    .select("token_hash, confirmed_at")
     .eq("app_user_id", appUserId)
     .maybeSingle();
   if (readError || !existing) return { ok: false, reason: "error" };
 
-  const reissuable =
-    !existing.confirmed_at &&
-    Date.now() - new Date(existing.created_at).getTime() < RECLAIM_WINDOW_MS;
-  if (!reissuable) return { ok: false, reason: "claimed" };
+  if (existing.confirmed_at) return { ok: false, reason: "claimed" };
 
   const { data: replaced, error: updateError } = await supabaseAdmin
     .from(TABLE)
@@ -186,6 +184,7 @@ export async function claimAppUser(
     return { ok: false, reason: "error" };
   }
   if (!replaced?.length) return { ok: false, reason: "claimed" };
+  console.log(`🔁 Re-issued unused token for ${appUserId}`);
   remember(appUserId, { tokenHash, confirmed: false });
   return { ok: true, token };
 }
