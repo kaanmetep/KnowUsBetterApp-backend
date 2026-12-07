@@ -122,6 +122,28 @@ if (!url) {
     assert.equal(await rm.getPlayerRoom("sockB4new"), code);
   });
 
+  test("a seat taken back by a join stores the features of the updated app", async () => {
+    const room = await rm.createRoom("sockA6", "Host", "boy_avatar_1", "scenario" as never, true, true, true, "scenario" as never, true, true, true, true, true, true, true);
+    // Joined on an old build that can't play "What Would You Do?".
+    const joined = await rm.joinRoom(room.roomCode, "sockB6", "Guest", "girl_avatar_2" as never, true, true, true, true, true, true, true, true, true, false);
+    assert.equal(joined.success, true);
+    await rm.setSeatOwner(room.roomCode, "user-b6", "sockB6");
+    const updated = {
+      supportsTextQuestions: true, supportsServerCoins: true, supportsWhoIsMoreLikely: true,
+      supportsReactions: true, supportsRankIt: true, supportsDailyAnalysis: true,
+      supportsTwoTruths: true, supportsScale: true, supportsDraw: true, supportsScenario: true,
+    };
+    const moved = await rm.reclaimSeat(room.roomCode, "user-b6", "sockB6", "sockB6new", updated);
+    assert.ok(moved);
+    const saved = await rm.getRoom(room.roomCode);
+    assert.equal(saved!.players.find((p) => p.id === "sockB6new")?.supportsScenario, true);
+    // Without features (get-room), the seat keeps what it had.
+    await rm.setSeatOwner(room.roomCode, "user-b6", "sockB6new");
+    await rm.reclaimSeat(room.roomCode, "user-b6", "sockB6new", "sockB6third");
+    const again = await rm.getRoom(room.roomCode);
+    assert.equal(again!.players.find((p) => p.id === "sockB6third")?.supportsScenario, true);
+  });
+
   test("leaving and deleting still clean up", async () => {
     const code = await roomOfTwo("sockA5", "sockB5");
     assert.equal(await rm.removePlayer("sockB5"), code);
