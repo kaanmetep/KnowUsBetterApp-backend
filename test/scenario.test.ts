@@ -153,6 +153,7 @@ function fakeSupabase(scenarios: any[], schedule: { day: string; scenario_id: st
     Object.assign(q, {
       select: () => q,
       eq: (k: string, v: any) => (q.filters.push([k, v]), q),
+      neq: () => q,
       contains: () => q,
       order: (k: string) => ((q._order = k), q),
       limit: () => done(false),
@@ -330,4 +331,89 @@ test("a night is three situations, read together", () => {
   assert.match(msg, /Situation 1: First[\s\S]*Ali \(P1\) would: """a1"""[\s\S]*Deniz \(P2\) would: """d1"""/);
   assert.match(msg, /Situation 3: Third[\s\S]*"""a3"""[\s\S]*"""d3"""/);
   assert.match(msg, /Situation 2: Second[\s\S]*"""a2"""[\s\S]*"""d2"""/);
+});
+
+test("an unreadable game keeps its answers but gives the day back (memory store)", async () => {
+  const prev = process.env.SCENARIO_STORE;
+  process.env.SCENARIO_STORE = "memory";
+  try {
+    const { claimScenarioDay, saveScenarioAnswers, markScenarioUnreadable, gameOnDay, getScenarioGameFor, getScenarioStatus, memoryScenarioGamesForTests } =
+      await import("../src/services/scenario.js");
+    const db = {} as any;
+    const day = "2031-01-01";
+    const id = await claimScenarioDay(db, { day, scenarioId: "x", hostAppUserId: "u1", participantIds: ["u1", "u2"], language: "tr" });
+    assert.ok(await gameOnDay(db, "u1", day), "playing game holds the day");
+    const players = [
+      { appUserId: "u1", name: "A", avatar: "a", answers: ["asdf asdf"] },
+      { appUserId: "u2", name: "B", avatar: "b", answers: ["qwe qwe"] },
+    ] as any;
+    await saveScenarioAnswers(db, id, players);
+    await markScenarioUnreadable(db, id);
+    const row = memoryScenarioGamesForTests().get(id)!;
+    assert.equal(row.status, "unreadable");
+    assert.deepEqual(row.players[0].answers, ["asdf asdf"], "answers kept");
+    assert.equal(await gameOnDay(db, "u1", day), null, "day given back");
+    assert.equal(await gameOnDay(db, "u2", day), null);
+    assert.equal(await getScenarioGameFor(db, "u1", id, "tr"), null, "never shown as a result");
+    assert.equal((await getScenarioStatus(db, "u1", day, "tr")).played, false);
+    // They can play again the same day, and that game holds the day.
+    const id2 = await claimScenarioDay(db, { day, scenarioId: "x", hostAppUserId: "u1", participantIds: ["u1", "u2"], language: "tr" });
+    assert.equal((await gameOnDay(db, "u2", day))?.id, id2);
+    // A ready game is never downgraded.
+    await saveScenarioAnswers(db, id2, players);
+    memoryScenarioGamesForTests().get(id2)!.status = "ready";
+    await markScenarioUnreadable(db, id2);
+    assert.equal(memoryScenarioGamesForTests().get(id2)!.status, "ready");
+  } finally {
+    if (prev === undefined) delete process.env.SCENARIO_STORE;
+    else process.env.SCENARIO_STORE = prev;
+  }
+});
+
+test("unreadable in the database: status update, or delete if the migration is missing", async () => {
+  const { markScenarioUnreadable } = await import("../src/services/scenario.js");
+  const make = (updateError: any) => {
+    const log: string[] = [];
+    const chain = (op: string, result: any) => {
+      const c: any = { eq: () => c, in: (_k: string, v: string[]) => (log.push(`${op} in ${v.join(",")}`), Promise.resolve(result)) };
+      return c;
+    };
+    const client: any = {
+      from: (t: string) => ({
+        update: (patch: any) => (log.push(`update ${t} ${patch.status}`), chain("update", { error: updateError })),
+        delete: () => (log.push(`delete ${t}`), chain("delete", { error: null })),
+      }),
+    };
+    return { client, log };
+  };
+  const ok = make(null);
+  await markScenarioUnreadable(ok.client, "g1");
+  assert.deepEqual(ok.log, ["update scenario_games unreadable", "update in playing,analyzing"]);
+
+  const missing = make({ code: "23514", message: "violates check constraint" });
+  const origError = console.error;
+  console.error = () => {};
+  try {
+    await markScenarioUnreadable(missing.client, "g1");
+  } finally {
+    console.error = origError;
+  }
+  assert.deepEqual(missing.log, [
+    "update scenario_games unreadable",
+    "update in playing,analyzing",
+    "delete scenario_games",
+    "delete in playing,analyzing",
+  ]);
+});
+
+test("the hidden read angle goes to Claude only when the scenario has one", () => {
+  const players = [
+    { name: "Ada", answers: ["a", "b", "c"] },
+    { name: "Bo", answers: ["d", "e", "f"] },
+  ];
+  const base = { title: "T", situations: ["s1", "s2", "s3"] };
+  assert.ok(!buildScenarioUserMessage(base, players, "en").includes("Tonight's angle"));
+  assert.ok(!buildScenarioUserMessage({ ...base, readHint: "  " }, players, "en").includes("Tonight's angle"));
+  const msg = buildScenarioUserMessage({ ...base, readHint: "How much each trusts the partner." }, players, "en");
+  assert.ok(msg.trimEnd().endsWith("Tonight's angle: How much each trusts the partner."));
 });

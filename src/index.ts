@@ -133,10 +133,12 @@ import {
   parseScenarioText,
   pickText,
   releaseScenarioGame,
+  markScenarioUnreadable,
   saveScenarioAnswers,
   saveScenarioResult,
   scenarioForDay,
   streamScenarioRead,
+  scenarioReadHint,
   ScenarioUnreadableError,
   toScenarioRounds,
   type ScenarioPlayer,
@@ -1007,7 +1009,7 @@ function emitToPlayers<E extends "scenario-stream" | "scenario-update">(
 /** Streams Claude's read of a finished scenario game to both players. */
 async function deliverScenario(
   start: ScenarioStart,
-  scenario: { title: string; situations: string[] },
+  scenario: { title: string; situations: string[]; readHint?: string | null },
   players: ScenarioPlayer[],
   language: string,
   charge: GameStartCharge | undefined,
@@ -1048,8 +1050,10 @@ async function deliverScenario(
   } catch (error) {
     if (pending) clearTimeout(pending);
     console.error(`❌ Scenario read ${start.id} failed:`, error);
-    // Nothing to keep: the day and the coins go back.
-    await releaseScenarioGame(supabase, start.id);
+    // The day and the coins go back. Nonsense answers keep their row (status
+    // "unreadable", holds no day) so the call can be checked later.
+    if (error instanceof ScenarioUnreadableError) await markScenarioUnreadable(supabase, start.id);
+    else await releaseScenarioGame(supabase, start.id);
     await refundCharge(charge, start.roomCode);
     emitToPlayers(socketIds, appUserIds, "scenario-update", {
       id: start.id,
@@ -1780,7 +1784,8 @@ async function finishGame(roomCode: string): Promise<void> {
       players: players.map(({ name, avatar, answers }) => ({ name, avatar, answers })),
     };
     if (saved) {
-      scenarioDelivery = () => deliverScenario(scenarioStart, texts, players, lang, charge);
+      const readHint = info ? await scenarioReadHint(supabaseAdmin, info.id) : null;
+      scenarioDelivery = () => deliverScenario(scenarioStart, { ...texts, readHint }, players, lang, charge);
     } else {
       await releaseScenarioGame(supabaseAdmin, scenarioStart.id);
       await refundCharge(charge, roomCode);

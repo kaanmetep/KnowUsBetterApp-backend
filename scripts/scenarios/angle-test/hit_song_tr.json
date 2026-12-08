@@ -1,0 +1,50 @@
+{
+ "scenario": "hit_song",
+ "readHint": "How each of them handles the partner's romantic past: secure and curious, quietly jealous, or wanting it erased. Whether they want to know more or less about that old relationship, and whether money is worth putting it on screen, shows it.",
+ "sets": [
+  {
+   "name": "hit_clear",
+   "note": "Ayşe secure & curious, Burak jealous",
+   "players": [
+    {
+     "name": "Ayşe",
+     "answers": [
+      "İlk duyduğumda gülerim açıkçası, demek bu kadar unutulmaz biriymiş. Tabii ki merak ederim, her şeyi sorarım, nerede tanıştılar, neden bitti, o sokak neresi.",
+      "Ben de anlatsın diye sorular sorarım, eğlenirim. Eve dönünce 'Bana neden bu kadar güzel anlatmadın' diye takılırım, o kadar.",
+      "Kabul ederim. Geçmiş geçmişte kaldı, 100 bin dolar da şaka değil. Hatta klipte ben de bir sahnede olmak isterim."
+     ]
+    },
+    {
+     "name": "Burak",
+     "answers": [
+      "Şarkıyı ilk duyduğum an değiştiririm. Hiçbir şey sormam çünkü bilmek istemiyorum, bilirsem kafamda kurarım.",
+      "Masada bir şey demem ama yüzüm düşer. Eve gelince 'O şarkı bir daha bizim evde çalmasın' derim, net.",
+      "Asla. Hiçbir para onu o rolde, o kişinin şarkısında görmemi değmez. Partnerim gitmek isterse çok kırılırım."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "hit_none",
+   "note": "answers stay on the fun/money surface, no stance on the past",
+   "players": [
+    {
+     "name": "Ozan",
+     "answers": [
+      "Şarkı aslında güzelmiş ya, ritmi iyi. Ne hissederim bilmiyorum, herhalde biraz şaşırırım. Sorular falan sormam, akşam ne yiyeceğimizi konuşuruz.",
+      "Ben o sırada tatlı söylüyordum, tatlıya odaklanırım. Eve dönünce 'Tatlı çok iyiydi' derim herhalde, başka bir şey gelmez aklıma.",
+      "100 bin dolar mı? Kabul ederim, bir de yeni araba alırız. Klip çekimini de görmek isterim, nasıl çekiliyor merak ediyorum."
+     ]
+    },
+    {
+     "name": "Ela",
+     "answers": [
+      "Radyoda duyunca açarım sesini, şarkı bayağı tutar bence. Çok düşünmem, işim gücüm var. Belki bir ara sorarım ama şart değil.",
+      "Arkadaşlarla eğlenirim, şarkıya eşlik ederim. Eve dönünce yorgun olurum, direkt uyurum.",
+      "Para çok iyi, kabul ederim. Klipte ufak bir rol de ben isterim, ünlü olmak güzel olurdu."
+     ]
+    }
+   ]
+  }
+ ]
+}
