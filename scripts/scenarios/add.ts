@@ -8,6 +8,8 @@
  *
  * new.json: [{ "id": "snake_case_id", "title": { tr, en, ... },
  *              "situations": [{ tr, en, ... }, {...}, {...}] }]
+ * read_hint is optional (English, internal, never shown): the hidden angle the
+ * end-of-game read looks for. Needs migrations/20261207_scenario_read_hint.sql.
  * order_index is optional: new ones get the next free numbers, in file order,
  * and only decide which of several new scenarios goes out first. Days already
  * pinned in scenario_schedule never move; a new scenario takes the next free
@@ -69,6 +71,16 @@ try {
        ON CONFLICT (id) DO UPDATE SET title = EXCLUDED.title, situations = EXCLUDED.situations`,
       [row.id, orderIndex, JSON.stringify(row.title), JSON.stringify(row.situations)],
     );
+    if (row.read_hint !== undefined) {
+      const hasHint = (
+        await client.query(
+          `SELECT 1 FROM information_schema.columns WHERE table_name = 'scenarios' AND column_name = 'read_hint'`,
+        )
+      ).rowCount;
+      if (!hasHint) throw new Error("read_hint column is missing: run migrations/20261207_scenario_read_hint.sql first.");
+      await client.query(`UPDATE scenarios SET read_hint = $2 WHERE id = $1`, [row.id, row.read_hint || null]);
+      console.log(`       read_hint: ${row.read_hint || "(none)"}`);
+    }
   }
 
   // Preview the next three weeks with the server's own pick.

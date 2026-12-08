@@ -6,6 +6,7 @@ import { LANGS, type Lang, type QuestionAnswers, type QuestionTexts } from "../l
 import { RANK_IT_MAX_ITEMS, RANK_IT_MIN_ITEMS } from "../utils/rankIt.js";
 import { SCALE_POLES } from "../utils/scale.js";
 import { DRAW_OPTIONS } from "../utils/draw.js";
+import { boardWord, guessLetters, LETTER_LANGS, MAX_WORD_LETTERS, MIN_WORD_LETTERS } from "../utils/drawLetters.js";
 
 const MAX_TEXT_LENGTH = 500;
 const MIN_ANSWERS = 2;
@@ -183,7 +184,39 @@ export function validateQuestionInput(body: any): QuestionInput {
 // Postgres arrays, so jsonb values are serialized up front.
 const toJsonb = (value: unknown) => (value == null ? null : JSON.stringify(value));
 
-async function assertValidCategory(input: QuestionInput): Promise<void> {
+/**
+ * Draw words are spelled from letter tiles in every language but Japanese
+ * (utils/drawLetters). A word that can't make a board (a digit, "!", too
+ * short or too long) would silently fall back to the four options in that
+ * language, so it's refused here instead. A look-alike made of the same
+ * letters would be accepted as a right spelling, so that's refused too.
+ */
+export function assertDrawLetterWord(input: Pick<QuestionInput, "answers">): void {
+  for (const lang of LETTER_LANGS) {
+    const list = input.answers?.[`answers_${lang}`] ?? [];
+    const word = list[0];
+    if (!word) continue;
+    if (!boardWord(word, lang)) {
+      throw new AppError(
+        `Draw words: the ${lang} word "${word}" can't be spelled with letter tiles. Use ${MIN_WORD_LETTERS}-${MAX_WORD_LETTERS} letters, with only spaces, hyphens or apostrophes besides them`,
+        400,
+        "VALIDATION_ERROR",
+      );
+    }
+    const letters = guessLetters(word, lang);
+    const twin = list.slice(1).find((decoy) => guessLetters(decoy, lang) === letters);
+    if (twin) {
+      throw new AppError(
+        `Draw words: the ${lang} look-alike "${twin}" spells the same letters as the word "${word}"`,
+        400,
+        "VALIDATION_ERROR",
+      );
+    }
+  }
+}
+
+/** The category checks createQuestion runs (read-only), for dry runs. */
+export async function assertValidCategory(input: QuestionInput): Promise<void> {
   const { rows } = await getAdminPool().query("SELECT group_id FROM categories WHERE id = $1", [
     input.category_id,
   ]);
@@ -277,6 +310,7 @@ async function assertValidCategory(input: QuestionInput): Promise<void> {
         "VALIDATION_ERROR",
       );
     }
+    assertDrawLetterWord(input);
     // The four have to tell apart in every language, or the guesser can't.
     for (const lang of LANGS) {
       const list = input.answers?.[`answers_${lang}`] ?? [];

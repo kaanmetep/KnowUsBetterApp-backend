@@ -1,0 +1,146 @@
+[
+ {
+  "key": "love_tr",
+  "report": {
+   "version": 2,
+   "headline": "Ece'yi bir çorba, Mert'i bir konuşma etkilemiş",
+   "story": "Ece en çok güzel söz duymak istediğini söylüyor, ama kendini en sevilmiş hissettiği an Mert'in sormadan yaptığı çorba. Mert ise hayatını kolaylaştıran şeylere önem veriyor, ama aklına ilk gelen Ece'nin doğum gününde yazdığı konuşma. Yani ikiniz de karşınızdakinin sevgisini, kendi beklediğiniz şekilde gelmese bile çok net hissediyorsunuz. Tek fark şu: Ece yaptıklarının fark edildiğini düşünüyor, Mert ise çoğu zaman fark edilmediğini.",
+   "reads": [
+    {
+     "name": "Ece",
+     "line": "Sözlere çok değer veriyorsun, ama seni en çok etkileyen şey hiç konuşulmadan yapılan bir iyilik oldu. Mert sevgisini genelde böyle gösteriyor. Güzel söz duymadığın günlerde de sevgi çoğu zaman orada, sadece sözle değil yapılan işlerle geliyor."
+    },
+    {
+     "name": "Mert",
+     "line": "Kendini en çok yaptıklarınla anlatıyorsun, ama seni en çok etkileyen şey yazılmış birkaç cümle oldu. Emeğinin fark edilmesini bu kadar istemen de bunu gösteriyor. Yaptığın şeyin karşılığında bir söz duymak sana sandığından daha iyi geliyor."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ece",
+     "items": [
+      "Onun için bir şey yaptığında yanına kısa bir cümle ekle, mesela çay getirirken \"seni düşündüm\" de. Böylece Ece sevgini hem görür hem duyar.",
+      "Stresli bir akşam kenara çekilmeden önce \"biraz kafamı toplayıp geleceğim\" de. Böylece sessizliğin Ece'ye uzaklık gibi gelmez.",
+      "Gün içinde yanından geçerken omzuna dokun ya da kısa bir sarıl, bir şey söylemene gerek yok. Böylece aranızdaki yakınlık gün boyu kesilmez."
+     ]
+    },
+    {
+     "name": "Mert",
+     "items": [
+      "Bu hafta Mert'in senin için yaptığı küçük bir şeyi adıyla söyle, mesela \"bunu yapman çok hoşuma gidiyor\". Böylece emeği ikiniz arasında görünür hale gelir.",
+      "Mert gergin geldiğinde hemen konuşmaya başlama, önce \"sonra konuşalım mı?\" diye sor. Böylece konuşma kaçılacak bir şey olmaz, ikinizin de hazır olduğu bir an olur.",
+      "Özel bir gün beklemeden, ona neden değer verdiğini birkaç cümleyle yaz. Böylece Mert bu sözleri sadece büyük günlerde değil, sıradan bir salı da duyar."
+     ]
+    }
+   ],
+   "summary": "Ece en çok güzel söz duymak istediğini söylüyor, ama kendini en sevilmiş hissettiği an Mert'in sormadan yaptığı çorba. Mert ise hayatını kolaylaştıran şeylere önem veriyor, ama aklına ilk gelen Ece'nin doğum gününde yazdığı konuşma. Yani ikiniz de karşınızdakinin sevgisini, kendi beklediğiniz şekilde gelmese bile çok net hissediyorsunuz. Tek fark şu: Ece yaptıklarının fark edildiğini düşünüyor, Mert ise çoğu zaman fark edilmediğini.",
+   "insights": [
+    {
+     "title": "Ece",
+     "text": "Sözlere çok değer veriyorsun, ama seni en çok etkileyen şey hiç konuşulmadan yapılan bir iyilik oldu. Mert sevgisini genelde böyle gösteriyor. Güzel söz duymadığın günlerde de sevgi çoğu zaman orada, sadece sözle değil yapılan işlerle geliyor."
+    },
+    {
+     "title": "Mert",
+     "text": "Kendini en çok yaptıklarınla anlatıyorsun, ama seni en çok etkileyen şey yazılmış birkaç cümle oldu. Emeğinin fark edilmesini bu kadar istemen de bunu gösteriyor. Yaptığın şeyin karşılığında bir söz duymak sana sandığından daha iyi geliyor."
+    }
+   ],
+   "blindSpot": "Ece: Onun için bir şey yaptığında yanına kısa bir cümle ekle, mesela çay getirirken \"seni düşündüm\" de. Böylece Ece sevgini hem görür hem duyar. Stresli bir akşam kenara çekilmeden önce \"biraz kafamı toplayıp geleceğim\" de. Böylece sessizliğin Ece'ye uzaklık gibi gelmez. Gün içinde yanından geçerken omzuna dokun ya da kısa bir sarıl, bir şey söylemene gerek yok. Böylece aranızdaki yakınlık gün boyu kesilmez.\n\nMert: Bu hafta Mert'in senin için yaptığı küçük bir şeyi adıyla söyle, mesela \"bunu yapman çok hoşuma gidiyor\". Böylece emeği ikiniz arasında görünür hale gelir. Mert gergin geldiğinde hemen konuşmaya başlama, önce \"sonra konuşalım mı?\" diye sor. Böylece konuşma kaçılacak bir şey olmaz, ikinizin de hazır olduğu bir an olur. Özel bir gün beklemeden, ona neden değer verdiğini birkaç cümleyle yaz. Böylece Mert bu sözleri sadece büyük günlerde değil, sıradan bir salı da duyar."
+  }
+ },
+ {
+  "key": "conflict_tr",
+  "report": {
+   "version": 2,
+   "headline": "Zeynep konuştukça Can susuyor, Can sustukça Zeynep'in sesi yükseliyor",
+   "story": "Bir sorun çıkınca Zeynep her şeyi hemen söylemek istiyor, Can ise susup geri çekiliyor. Sorun şu ki Zeynep'i en çok kızdıran şey tam da bu susma, Can'ı en çok geren şey de yükselen ses. Yani ikiniz de kendi ilk tepkinizle diğerini daha çok zorluyorsunuz. Ne için tartıştığınızı da farklı görüyorsunuz: Zeynep bulaşık ve telefon diyor, Can sadece ses tonu diyor. Can için mesele konunun kendisi değil, nasıl konuşulduğu.",
+   "reads": [
+    {
+     "name": "Zeynep",
+     "line": "Senin için barışmak konuyu kapatmak değil, anlaşıldığını hissetmek. O his gelmeyince konu bir iki gün aklında kalıyor ve sonraki tartışmada eski konular da tekrar açılıyor. İlk adımı hep senin atmanın bu kadar yorması da bundan."
+    },
+    {
+     "name": "Can",
+     "line": "Barıştığınız an her şeyin bitmesi senin için kolay, çünkü oraya kadar olan zor kısmı genelde Zeynep yapıyor. Konuşan da ilk adımı atan da o. Sana sakinleşmek gibi gelen sessizlik, Zeynep'e tek başına bırakılmak gibi geliyor."
+    }
+   ],
+   "care": [
+    {
+     "name": "Zeynep",
+     "items": [
+      "Uzaklaşmak istediğinde çekip gitme, 'yarım saat sonra konuşalım' de ve gerçekten geri gel. Böylece ara vermek Zeynep'i dışarıda bırakmaz, ikinizin birlikte verdiği bir mola olur.",
+      "Bu hafta bir kez, ortalık sakinken ilk adımı sen at ve 'dünkü konuyu konuşalım mı' diye sor. Barışmak tek kişinin işi olmaktan çıkar.",
+      "Barıştıktan sonra Zeynep'in anlattığını kendi cümlelerinle bir kez söyle. Konu o akşam gerçekten kapanır, ertesi güne kalmaz."
+     ]
+    },
+    {
+     "name": "Can",
+     "items": [
+      "Bir şeye kızdığında önce tek cümleyle söyle, gerisini sesler inince konuş. Böylece konuşma ilk dakikada kopmaz.",
+      "Haftada bir, ortalık sakinken 'bu hafta seni rahatsız eden küçük bir şey var mı' diye sor. Biriken şeyler kavganın ortasında patlamadan konuşulmuş olur.",
+      "Can geri çekilince peşinden gitme, 'hazır olunca gel, buradayım' de. Sessizlik o zaman bir kaçış olmaz, geri dönmeden önceki kısa bir ara olur."
+     ]
+    }
+   ],
+   "summary": "Bir sorun çıkınca Zeynep her şeyi hemen söylemek istiyor, Can ise susup geri çekiliyor. Sorun şu ki Zeynep'i en çok kızdıran şey tam da bu susma, Can'ı en çok geren şey de yükselen ses. Yani ikiniz de kendi ilk tepkinizle diğerini daha çok zorluyorsunuz. Ne için tartıştığınızı da farklı görüyorsunuz: Zeynep bulaşık ve telefon diyor, Can sadece ses tonu diyor. Can için mesele konunun kendisi değil, nasıl konuşulduğu.",
+   "insights": [
+    {
+     "title": "Zeynep",
+     "text": "Senin için barışmak konuyu kapatmak değil, anlaşıldığını hissetmek. O his gelmeyince konu bir iki gün aklında kalıyor ve sonraki tartışmada eski konular da tekrar açılıyor. İlk adımı hep senin atmanın bu kadar yorması da bundan."
+    },
+    {
+     "title": "Can",
+     "text": "Barıştığınız an her şeyin bitmesi senin için kolay, çünkü oraya kadar olan zor kısmı genelde Zeynep yapıyor. Konuşan da ilk adımı atan da o. Sana sakinleşmek gibi gelen sessizlik, Zeynep'e tek başına bırakılmak gibi geliyor."
+    }
+   ],
+   "blindSpot": "Zeynep: Uzaklaşmak istediğinde çekip gitme, 'yarım saat sonra konuşalım' de ve gerçekten geri gel. Böylece ara vermek Zeynep'i dışarıda bırakmaz, ikinizin birlikte verdiği bir mola olur. Bu hafta bir kez, ortalık sakinken ilk adımı sen at ve 'dünkü konuyu konuşalım mı' diye sor. Barışmak tek kişinin işi olmaktan çıkar. Barıştıktan sonra Zeynep'in anlattığını kendi cümlelerinle bir kez söyle. Konu o akşam gerçekten kapanır, ertesi güne kalmaz.\n\nCan: Bir şeye kızdığında önce tek cümleyle söyle, gerisini sesler inince konuş. Böylece konuşma ilk dakikada kopmaz. Haftada bir, ortalık sakinken 'bu hafta seni rahatsız eden küçük bir şey var mı' diye sor. Biriken şeyler kavganın ortasında patlamadan konuşulmuş olur. Can geri çekilince peşinden gitme, 'hazır olunca gel, buradayım' de. Sessizlik o zaman bir kaçış olmaz, geri dönmeden önceki kısa bir ara olur."
+  }
+ },
+ {
+  "key": "everyday_tr",
+  "report": {
+   "version": 2,
+   "headline": "Burak kapıda karşılanmayı seviyor, Selin önce sessizlik istiyor",
+   "story": "Burak'ın en sevdiği an Selin'in onu kapıda karşılaması, Selin ise eve gelince önce biraz sessizlik istiyor. Üstelik Selin'in yalnız kalmaya ihtiyacı çok ve bunu her zaman söylemiyor. Ev işlerinde de durum aynı: Selin daha fazlasını yaptığını düşünüyor, Burak her şeyi adil buluyor. Selin bazı şeyleri sessizce idare ediyor, Burak da ses çıkmadığı için her şeyin yolunda olduğunu sanıyor.",
+   "reads": [
+    {
+     "name": "Selin",
+     "line": "Pazar kahvaltısında dans eden kişiyle eve gelince sessizlik isteyen kişi aynı. Kendine yeterince alan kalınca en neşeli hâline geliyorsun. Ama o alanı açıkça istemek yerine çoğu zaman susup idare etmeyi seçiyorsun."
+    },
+    {
+     "name": "Burak",
+     "line": "Senin için iyi bir gün, birlikte geçen gün; kapıda karşılanmayı ve dolu hafta sonlarını bu yüzden seviyorsun. Kendi telefon alışkanlığını dürüstçe görüyorsun, bu kolay değil. Ama yakınlık sana o kadar iyi geliyor ki, birinin biraz yalnız kalmak isteyebileceği aklına pek gelmiyor."
+    }
+   ],
+   "care": [
+    {
+     "name": "Selin",
+     "items": [
+      "Bu hafta bir akşam sormadan evi yarım saatliğine Selin'e bırak: yürüyüşe çık ya da başka odada takıl. Selin istemek zorunda kalmadan nefes alır, sonrasında birlikte geçen akşam daha rahat olur.",
+      "Selin'in hep yaptığı bir işi, mesela akşam mutfağı toplamayı, bu hafta sormadan tamamen üstlen. Böylece işlerin adil olup olmadığına ikiniz aynı yerden bakmaya başlarsınız.",
+      "Bu hafta sonu cumartesi ya da pazardan birini plansız bırakmayı ilk sen öner. O gün kimse bir şeyden vazgeçmiş gibi hissetmez, ikiniz için de keyifli geçer."
+     ]
+    },
+    {
+     "name": "Burak",
+     "items": [
+      "Sessizliğe ihtiyacın olduğunda susmak yerine tek cümle söyle: \"Biraz kafamı toplayayım, sonra seninleyim.\" Burak sessizliği üstüne alınmaz, sonra geçirdiğiniz zaman da gerçekten birlikte olur.",
+      "Bu hafta yatmadan önce iki telefonu da yatak odasının dışında şarja tak ve bunu ortak kural yap. Burak bu alışkanlıkla tek başına uğraşmaz, günün son yarım saati ikinizin olur.",
+      "Hafta sonu için tek bir plan yap, mesela cumartesi dışarıda kahvaltı, gerisini boş bırak. Hafta sonunun ikinize ait bir parçası olur, evde kalan zaman da kimseye kayıp gibi gelmez."
+     ]
+    }
+   ],
+   "summary": "Burak'ın en sevdiği an Selin'in onu kapıda karşılaması, Selin ise eve gelince önce biraz sessizlik istiyor. Üstelik Selin'in yalnız kalmaya ihtiyacı çok ve bunu her zaman söylemiyor. Ev işlerinde de durum aynı: Selin daha fazlasını yaptığını düşünüyor, Burak her şeyi adil buluyor. Selin bazı şeyleri sessizce idare ediyor, Burak da ses çıkmadığı için her şeyin yolunda olduğunu sanıyor.",
+   "insights": [
+    {
+     "title": "Selin",
+     "text": "Pazar kahvaltısında dans eden kişiyle eve gelince sessizlik isteyen kişi aynı. Kendine yeterince alan kalınca en neşeli hâline geliyorsun. Ama o alanı açıkça istemek yerine çoğu zaman susup idare etmeyi seçiyorsun."
+    },
+    {
+     "title": "Burak",
+     "text": "Senin için iyi bir gün, birlikte geçen gün; kapıda karşılanmayı ve dolu hafta sonlarını bu yüzden seviyorsun. Kendi telefon alışkanlığını dürüstçe görüyorsun, bu kolay değil. Ama yakınlık sana o kadar iyi geliyor ki, birinin biraz yalnız kalmak isteyebileceği aklına pek gelmiyor."
+    }
+   ],
+   "blindSpot": "Selin: Bu hafta bir akşam sormadan evi yarım saatliğine Selin'e bırak: yürüyüşe çık ya da başka odada takıl. Selin istemek zorunda kalmadan nefes alır, sonrasında birlikte geçen akşam daha rahat olur. Selin'in hep yaptığı bir işi, mesela akşam mutfağı toplamayı, bu hafta sormadan tamamen üstlen. Böylece işlerin adil olup olmadığına ikiniz aynı yerden bakmaya başlarsınız. Bu hafta sonu cumartesi ya da pazardan birini plansız bırakmayı ilk sen öner. O gün kimse bir şeyden vazgeçmiş gibi hissetmez, ikiniz için de keyifli geçer.\n\nBurak: Sessizliğe ihtiyacın olduğunda susmak yerine tek cümle söyle: \"Biraz kafamı toplayayım, sonra seninleyim.\" Burak sessizliği üstüne alınmaz, sonra geçirdiğiniz zaman da gerçekten birlikte olur. Bu hafta yatmadan önce iki telefonu da yatak odasının dışında şarja tak ve bunu ortak kural yap. Burak bu alışkanlıkla tek başına uğraşmaz, günün son yarım saati ikinizin olur. Hafta sonu için tek bir plan yap, mesela cumartesi dışarıda kahvaltı, gerisini boş bırak. Hafta sonunun ikinize ait bir parçası olur, evde kalan zaman da kimseye kayıp gibi gelmez."
+  }
+ }
+]

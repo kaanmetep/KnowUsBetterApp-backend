@@ -1,0 +1,56 @@
+[
+  {
+    "id": "hit_song",
+    "title": {
+      "tr": "Hit Şarkı",
+      "en": "The Hit Song",
+      "es": "El hit",
+      "pt": "O hit",
+      "de": "Der Hit",
+      "it": "Il tormentone",
+      "pl": "Przebój",
+      "fr": "Le tube",
+      "ja": "昔の恋がヒット曲に",
+      "nl": "De hit"
+    },
+    "situations": [
+      {
+        "tr": "Partnerinin çok uzun yıllar önce beraber olduğu bir eski sevgilisi şarkıcı oldu ve yeni şarkısı her yerde çalıyor. Sözler açıkça partnerin hakkında: adı geçen bir sokak, verilen bir hediye, bir lakap… Bunu ilk duyduğunda ne hissedersin? Partnerinin o ilişkisini merak edip onun hakkında sorular sorar mısın?",
+        "en": "Someone your partner dated many, many years ago is now a singer, and their new song is playing everywhere. The lyrics are clearly about your partner: a street they mention, a gift, a nickname… How do you feel when you first hear it? Would you get curious about that relationship and ask your partner about it?",
+        "es": "Una persona con la que tu pareja salió hace muchísimos años ahora es cantante, y su nueva canción suena en todas partes. La letra habla claramente de tu pareja: una calle que se menciona, un regalo, un apodo… ¿Qué sientes la primera vez que la escuchas? ¿Te daría curiosidad esa relación y le harías preguntas a tu pareja?",
+        "pt": "Uma pessoa que namorou seu amor há muitos e muitos anos virou estrela pop, e a nova música dela está tocando em todo lugar. A letra fala claramente do seu amor: uma rua citada, um presente, um apelido… O que você sente quando ouve pela primeira vez? Você ficaria com curiosidade sobre esse namoro e faria perguntas pro seu amor?",
+        "de": "Jemand, mit dem dein Schatz vor vielen, vielen Jahren zusammen war, ist heute Popstar, und der neue Song läuft überall. Der Text handelt eindeutig von deinem Schatz: eine Straße, die erwähnt wird, ein Geschenk, ein Spitzname… Was fühlst du, wenn du ihn zum ersten Mal hörst? Würdest du neugierig auf diese Beziehung werden und deinem Schatz Fragen dazu stellen?",
+        "it": "Una persona con cui il tuo amore è stato insieme tantissimi anni fa oggi è una star della musica, e la sua nuova canzone si sente ovunque. Il testo parla chiaramente del tuo amore: una via citata, un regalo, un soprannome… Cosa provi quando la senti per la prima volta? Quella storia ti incuriosirebbe? Faresti domande al tuo amore?",
+        "pl": "Osoba, z którą twoja druga połówka była wiele, wiele lat temu, robi dziś karierę muzyczną, a jej nowa piosenka leci wszędzie. Tekst wyraźnie opowiada o twojej drugiej połówce: pojawia się w nim ulica, prezent, ksywka… Co czujesz, kiedy pierwszy raz słyszysz tę piosenkę? Ciekawi cię ten dawny związek? Pytasz o niego swoją drugą połówkę?",
+        "fr": "Une personne avec qui ta moitié est sortie il y a très, très longtemps fait aujourd’hui carrière dans la chanson, et son nouveau titre passe partout. Les paroles parlent clairement de ta moitié : une rue citée, un cadeau, un surnom… Qu’est-ce que tu ressens en l’entendant pour la première fois ? Cette histoire d’avant t’intrigue ? Tu poses des questions à ta moitié ?",
+        "ja": "恋人がずっとずっと昔に付き合っていた人が歌手になり、その新曲がどこでも流れている。歌詞は明らかに恋人のこと。出てくる通りの名前、プレゼント、あだ名…。初めて聴いたとき、どんな気持ちになる？その昔の恋が気になって、恋人にいろいろ聞いたりする？",
+        "nl": "Iemand met wie je partner heel, heel lang geleden iets had, is nu een bekende artiest, en de nieuwe single is overal te horen. De tekst gaat overduidelijk over je partner: een straat die genoemd wordt, een cadeau, een bijnaam… Wat voel je als je het voor het eerst hoort? Word je nieuwsgierig naar die relatie en ga je je partner er vragen over stellen?"
+      },
+      {
+        "tr": "Arkadaşlarınızla yemekteyken biri şarkıyı açıyor ve herkes \"Bu senin hakkında değil mi?\" diye partnerine dönüyor. Partnerin gülümseyerek hikâyeyi anlatmaya başlıyor, sen de ilk kez o kadar ayrıntılı dinliyorsun. O an ve eve dönünce partnerine ne dersin?",
+        "en": "You're having dinner with friends when someone puts the song on, and everyone turns to your partner: “Wait, isn't this about you?” Your partner smiles and starts telling the story, and it's the first time you've heard it in this much detail. What do you say to your partner in that moment, and once you're home?",
+        "es": "Están cenando con amigos, alguien pone la canción y todos se voltean hacia tu pareja: «¿Esta no es sobre ti?». Tu pareja sonríe y empieza a contar la historia, y es la primera vez que la escuchas con tanto detalle. ¿Qué le dices a tu pareja en ese momento y al llegar a casa?",
+        "pt": "Vocês estão jantando com amigos, alguém coloca a música e todo mundo se vira pro seu amor: “Essa música não é sobre você?” Seu amor sorri e começa a contar a história, e é a primeira vez que você ouve tudo com tantos detalhes. O que você diz pro seu amor na hora e depois, em casa?",
+        "de": "Ihr esst mit Freunden zu Abend, als jemand den Song anmacht, und alle schauen deinen Schatz an: „Moment, geht's da nicht um dich?“ Dein Schatz lächelt und fängt an, die Geschichte zu erzählen, und du hörst sie zum ersten Mal so ausführlich. Was sagst du deinem Schatz in dem Moment und später zu Hause?",
+        "it": "Siete a cena con amici, qualcuno mette la canzone e tutti si girano verso il tuo amore: «Ma questa non parla di te?» Il tuo amore sorride e comincia a raccontare la storia, e tu per la prima volta la senti con tutti questi dettagli. Cosa dici al tuo amore in quel momento e poi, una volta a casa?",
+        "pl": "Jesteście na kolacji ze znajomymi, ktoś puszcza tę piosenkę i wszyscy patrzą na twoją drugą połówkę: „Czekaj, to nie jest przypadkiem o tobie?”. Twoja druga połówka uśmiecha się i zaczyna opowiadać tę historię, a ty pierwszy raz słyszysz ją z takimi szczegółami. Co mówisz swojej drugiej połówce w tej chwili, a co po powrocie do domu?",
+        "fr": "Vous dînez avec des amis quand quelqu’un met la chanson, et tout le monde se tourne vers ta moitié : « Attends, ça parle pas de toi, ça ? » Ta moitié sourit et commence à raconter l’histoire, et c’est la première fois que tu l’entends avec autant de détails. Tu dis quoi à ta moitié, sur le moment et une fois à la maison ?",
+        "ja": "友だちとごはんを食べていると、誰かがその曲をかけて、みんなが一斉に恋人のほうを見る。「ねえ、この歌ってもしかして…？」恋人は笑顔で当時のことを話し始める。こんなに詳しく聞くのは初めてだ。その場で、そして家に帰ってから、恋人に何て言う？",
+        "nl": "Jullie zitten met vrienden te eten als iemand het nummer opzet, en iedereen kijkt naar je partner: “Wacht, gaat dit niet over jou?” Je partner glimlacht en begint het verhaal te vertellen, en jij hoort het voor het eerst zo uitgebreid. Wat zeg je tegen je partner op dat moment, en later thuis?"
+      },
+      {
+        "tr": "Şarkıcı bir klip çekmek istiyor ve ikinize 100.000 dolar teklif ediyor. Klipte gerçek hikâyeyi canlandıracaksınız, partnerin \"eski sevgili\" rolünü kendisi oynayacak. Partnerin \"Para çok iyi, sadece bir klip\" diyor. Ne yaparsın?",
+        "en": "The singer wants to shoot a music video and offers the two of you $100,000. You'd act out the real story, and your partner would play themselves, the one the song is about. Your partner says, “It's great money, it's just a music video.” What do you do?",
+        "es": "Esa persona quiere grabar un videoclip y les ofrece 100.000 dólares. Recrearían la historia real y tu pareja se interpretaría a sí misma: la persona de la canción. Tu pareja dice: «Es muy buen dinero, solo es un video». ¿Qué haces?",
+        "pt": "Essa pessoa quer gravar um clipe e oferece 500 mil reais a vocês. Vocês vão encenar a história real, e seu amor vai fazer o próprio papel: a pessoa da música. Seu amor diz: “É uma grana boa, é só um clipe.” O que você faz?",
+        "de": "Der Star will ein Musikvideo drehen und bietet euch 100.000 Euro an. Ihr würdet die echte Geschichte nachspielen, und dein Schatz würde sich selbst spielen, also die Person, um die es im Song geht. Dein Schatz sagt: „Das ist richtig gutes Geld, ist doch nur ein Musikvideo.“ Was machst du?",
+        "it": "La star vuole girare un videoclip e vi offre 100.000 euro. Dovreste rimettere in scena la storia vera, e il tuo amore interpreterebbe il proprio ruolo: la persona della canzone. Il tuo amore dice: «Sono un sacco di soldi, è solo un videoclip». Tu cosa fai?",
+        "pl": "Ta osoba chce nakręcić teledysk i proponuje wam 400 tysięcy złotych. Odegracie prawdziwą historię, a twoja druga połówka zagra samą siebie: osobę z piosenki. Twoja druga połówka mówi: „To świetne pieniądze, a to tylko teledysk”. Co robisz?",
+        "fr": "La star veut tourner un clip et vous propose 100 000 euros. Vous rejoueriez la vraie histoire, et ta moitié jouerait son propre rôle : la personne de la chanson. Ta moitié dit : « C’est vraiment beaucoup d’argent, c’est juste un clip. » Tu fais quoi ?",
+        "ja": "その歌手がMVを撮りたいと言って、ふたりに出演料1500万円を提示してきた。実話を再現するもので、恋人は歌に出てくる本人役を自分で演じる。恋人は「すごい額だし、ただのMVだよ」と言っている。あなたはどうする？",
+        "nl": "De artiest wil een videoclip opnemen en biedt jullie 100.000 euro. Jullie spelen het echte verhaal na, en je partner speelt zichzelf: de persoon over wie het nummer gaat. Je partner zegt: “Het is echt veel geld, het is maar een clip.” Wat doe je?"
+      }
+    ],
+    "read_hint": "How each of them handles the partner's romantic past: secure and curious, quietly jealous, or wanting it erased. Whether they want to know more or less about that old relationship, and whether money is worth putting it on screen, shows it."
+  }
+]

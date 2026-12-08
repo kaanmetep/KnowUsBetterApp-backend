@@ -275,3 +275,21 @@ test("scoring: letter guesses and options side by side", () => {
   assert.ok(guessIsRight("t:1:0:en:PIZZA", { correct: 0, word: words[1] }));
   assert.ok(!guessIsRight("t:1:0:en:PIZZA", null));
 });
+
+test("inserting a draw word refuses one that can't make a letter board", async () => {
+  const { assertDrawLetterWord } = await import("../src/services/adminQuestionService.ts");
+  const four = (word: string, decoys = ["cookie", "pie", "pancake"]) =>
+    Object.fromEntries(
+      ["en", "tr", "es", "pt", "de", "it", "pl", "fr", "ja", "nl"].map((l) => [`answers_${l}`, [word, ...decoys]]),
+    ) as any;
+  assert.doesNotThrow(() => assertDrawLetterWord({ answers: four("pizza") }));
+  assert.doesNotThrow(() => assertDrawLetterWord({ answers: four("T-shirt") }));
+  assert.throws(() => assertDrawLetterWord({ answers: four("3D glasses") }), /can't be spelled/);
+  assert.throws(() => assertDrawLetterWord({ answers: four("a") }), /can't be spelled/);
+  assert.throws(() => assertDrawLetterWord({ answers: four("supercalifragilisticexpialidocious") }), /can't be spelled/);
+  assert.throws(() => assertDrawLetterWord({ answers: four("sofa", ["so-fa", "chair", "bed"]) }), /spells the same letters/);
+  // Japanese keeps the options: its word isn't checked for a board.
+  const ja = four("pizza");
+  ja.answers_ja = ["ピザ!", "クッキー", "パイ", "パンケーキ"];
+  assert.doesNotThrow(() => assertDrawLetterWord({ answers: ja }));
+});

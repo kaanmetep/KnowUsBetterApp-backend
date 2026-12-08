@@ -57,7 +57,7 @@ type MemoryGame = {
   host_app_user_id: string;
   participant_ids: string[];
   language: string;
-  status: "playing" | "analyzing" | "ready";
+  status: GameStatus;
   players: ScenarioPlayer[];
   result: ScenarioResult | null;
   started_at: string;
@@ -70,7 +70,13 @@ async function loadMemoryScenarios(): Promise<ScenarioRecord[]> {
   const path = new URL("../../scripts/scenarios/starter.json", import.meta.url);
   const rows = JSON.parse(await readFile(path, "utf8")) as any[];
   memoryScenarios = rows
-    .map((r) => ({ id: r.id, orderIndex: r.order_index, title: r.title, situations: r.situations }))
+    .map((r) => ({
+      id: r.id,
+      orderIndex: r.order_index,
+      title: r.title,
+      situations: r.situations,
+      readHint: r.read_hint ?? null,
+    }))
     .sort((a, b) => a.orderIndex - b.orderIndex);
   return memoryScenarios;
 }
@@ -87,6 +93,12 @@ export interface ScenarioRecord {
   orderIndex: number;
   title: Record<string, string>;
   situations: Record<string, string>[];
+  /**
+   * Internal, English, never shown to players: the hidden angle the end-of-game
+   * read should look for (e.g. how much each trusts the partner), used only
+   * when their answers actually show it.
+   */
+  readHint?: string | null;
 }
 
 /** Situations per night; each is one untimed written round. */
@@ -166,7 +178,8 @@ export async function listScenarios(supabase: SupabaseClient): Promise<ScenarioR
   if (cache && Date.now() - cache.at < CACHE_MS) return cache.list;
   const { data, error } = await supabase
     .from(SCENARIOS_TABLE)
-    .select("id, order_index, title, situations")
+    // "*" so the read_hint column may be added after this code is deployed.
+    .select("*")
     .eq("active", true)
     .order("order_index", { ascending: true });
   if (error) throw error;
@@ -175,6 +188,7 @@ export async function listScenarios(supabase: SupabaseClient): Promise<ScenarioR
     orderIndex: row.order_index as number,
     title: (row.title ?? {}) as Record<string, string>,
     situations: (Array.isArray(row.situations) ? row.situations : []) as Record<string, string>[],
+    readHint: typeof row.read_hint === "string" && row.read_hint.trim() ? row.read_hint.trim() : null,
   }))
     // A topic needs all of its situations to be playable.
     .filter((s) => s.situations.length >= SCENARIO_ROUNDS);
@@ -301,6 +315,15 @@ export async function scenarioForDay(
   }
 }
 
+/** The hidden read angle of a scenario, or null. Never throws. */
+export async function scenarioReadHint(supabase: SupabaseClient, id: string): Promise<string | null> {
+  try {
+    return (await listScenarios(supabase)).find((s) => s.id === id)?.readHint ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export const pickText = (texts: Record<string, string>, language: string) =>
   texts[language] || texts.en || texts.tr || Object.values(texts)[0] || "";
 
@@ -319,16 +342,24 @@ export function toScenarioRounds(scenario: ScenarioRecord, day: string): Scenari
 // STATUS & CLAIMS
 // ============================================
 
+/**
+ * playing -> analyzing -> ready. "unreadable": Claude found nonsense answers;
+ * the row is kept (answers, for checking the call later) but holds no day.
+ */
+type GameStatus = "playing" | "analyzing" | "ready" | "unreadable";
+
 type GameRow = {
   id: string;
   scenario_day: string;
-  status: "playing" | "analyzing" | "ready";
+  status: GameStatus;
   started_at: string;
   participant_ids: string[];
 };
 
 const holdsDay = (row: Pick<GameRow, "status" | "started_at">, now: number) =>
-  row.status !== "playing" || now - new Date(row.started_at).getTime() < ABANDONED_GAME_MS;
+  row.status === "unreadable"
+    ? false
+    : row.status !== "playing" || now - new Date(row.started_at).getTime() < ABANDONED_GAME_MS;
 
 /** The game (if any) that holds this player's scenario day. */
 export async function gameOnDay(
@@ -349,6 +380,7 @@ export async function gameOnDay(
     .select("id, scenario_day, status, started_at, participant_ids")
     .contains("participant_ids", [appUserId])
     .eq("scenario_day", day)
+    .neq("status", "unreadable")
     .order("started_at", { ascending: false })
     .limit(5);
   if (error) throw error;
@@ -448,6 +480,28 @@ export async function releaseScenarioGame(supabase: SupabaseClient, id: string):
   if (error) console.error(`❌ Couldn't release scenario game ${id}:`, error);
 }
 
+/**
+ * A read that found nonsense answers: keeps the row and its answers (so the
+ * call can be checked later) but gives everyone their day back. Falls back to
+ * deleting the row if the status can't be written (e.g. migration not applied).
+ */
+export async function markScenarioUnreadable(supabase: SupabaseClient, id: string): Promise<void> {
+  if (memoryStore()) {
+    const game = memoryGames.get(id);
+    if (game && game.status !== "ready") game.status = "unreadable";
+    return;
+  }
+  const { error } = await supabase
+    .from(GAMES_TABLE)
+    .update({ status: "unreadable", ready_at: new Date().toISOString() })
+    .eq("id", id)
+    .in("status", ["playing", "analyzing"]);
+  if (error) {
+    console.error(`❌ Couldn't mark scenario game ${id} unreadable, releasing it:`, error);
+    await releaseScenarioGame(supabase, id);
+  }
+}
+
 export async function saveScenarioAnswers(
   supabase: SupabaseClient,
   id: string,
@@ -518,7 +572,7 @@ export async function getScenarioGameFor(
     if (response.error) throw response.error;
     data = response.data;
   }
-  if (!data || data.status === "playing") return null;
+  if (!data || data.status === "playing" || data.status === "unreadable") return null;
   const scenario = (await listScenarios(supabase)).find((s) => s.id === data.scenario_id);
   return {
     id: data.id,
@@ -618,6 +672,17 @@ Decide this from what they wrote, not from the fact that a split exists. Every c
 The split and the verdict must agree: if your split says one of them would be hurt, feel unheard, left out or call it selfish, the verdict is "talk". A "same_team" split describes a difference they would laugh about or sort out on the spot.
 Then one line, at most 12 words, why, specific to them. A same_team line names what they share; it is not a warning.
 
+TONIGHT'S ANGLE
+Some topics end with a line "Tonight's angle". It names the hidden question this topic was written to bring out, for example how much each of them trusts the partner. It is a lead for you, not a fact about them.
+- For each person, decide from their own words whether they clearly show where they stand on it. Clear means you could point at the words that show it. A choice every player was pushed into does not count by itself; how they made it and what they said about it does.
+- Clear for one or both: make it the sharpest line of the read. Give that person one insight about it, and when both show it and stand in different places, make that the split. This is the line they will remember.
+- Clear for only one of them: it goes in that person's insights. Do not invent how the other would react to it, and it does not by itself make the verdict "talk"; decide the verdict from everything they wrote, as below.
+- Only a hint of it: you may touch it in one insight, saying only what they actually did, plainly. Never stretch a hint into a judgment.
+- Not there: ignore the angle completely, in the insights, the split and the verdict. Never guess it, never fill in what they did not say.
+- Silence is not a stance. If someone never mentions it, you know nothing about where they stand: do not read trust, calm, jealousy or "it didn't even cross your mind" from what they left out.
+- Name only what they showed. If they said they would be a little bothered, say that; do not upgrade it to jealousy, fear or distrust.
+- Never say or suggest that there was an angle, a test or a hidden question.
+
 ANSWERS YOU CAN'T READ
 If either person's answers are mostly nonsense (random letters, keyboard mashing, the same word repeated, "test", "asdf", empty filler) so that there is nothing real to read about that person, write ONLY this and nothing else:
 [[NOREAD]]
@@ -650,7 +715,7 @@ Or, only for unreadable answers, the single line [[NOREAD]].
 The markers stay in English exactly as shown. Everything else is in the language named on the first line, with one exception: if BOTH players clearly wrote all their answers in another one of these languages (English, Turkish, Spanish, Portuguese, German, Italian, Polish, French, Japanese, Dutch), write in that language instead. A close dialect (for example Azerbaijani answers in a Turkish game) does not count: keep the named language.`;
 
 export function buildScenarioUserMessage(
-  scenario: { title: string; situations: string[] },
+  scenario: { title: string; situations: string[]; readHint?: string | null },
   players: { name: string; answers: string[] }[],
   language: string,
 ): string {
@@ -665,6 +730,7 @@ export function buildScenarioUserMessage(
     );
   });
   lines.push("", `First player (P1): ${a?.name ?? "Player 1"}`, `Second player (P2): ${b?.name ?? "Player 2"}`);
+  if (scenario.readHint?.trim()) lines.push("", `Tonight's angle: ${scenario.readHint.trim()}`);
   return lines.join("\n");
 }
 
@@ -753,7 +819,7 @@ export function isCompleteResult(result: ScenarioResult): boolean {
  * players their day (and coins) back.
  */
 export async function streamScenarioRead(
-  scenario: { title: string; situations: string[] },
+  scenario: { title: string; situations: string[]; readHint?: string | null },
   players: { name: string; answers: string[] }[],
   language: string,
   onText: (textSoFar: string) => void,

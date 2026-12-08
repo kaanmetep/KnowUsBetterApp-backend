@@ -1,0 +1,51 @@
+{
+ "scenario": "three_years_apart",
+ "readHint": "How much each of them trusts the partner about the person from the café. Do they assume it's innocent, suspect someone new, or refuse to think about it at all? How they handle the café and the door (or the money) shows it.",
+ "sets": [
+  {
+   "name": "one_sided",
+   "note": "Deniz jokes but clearly suspects; Arda never mentions the person",
+   "players": [
+    {
+     "name": "Deniz",
+     "answers": [
+      "Kabul ederim ama her ay ortak arkadaşlardan rapor isterim, şaka değil. Bu sürede yemek kursuna giderim. En çok onun saçma şakalarını özlerim.",
+      "Kafeyi terk etmem, tam karşısına oturup üç saat boyunca o kişiyi süzerim. Konuşmak yasak ama bakmak yasak değil kanka.",
+      "Kapı deliğinden önce o kişinin yüzüne iyice bakarım. Sonra açarım ama ilk cümlem 'Bu arkadaşın kim, neden gece yarısı burada?' olur."
+     ]
+    },
+    {
+     "name": "Arda",
+     "answers": [
+      "Kabul ederim, üç yıl hızlı geçer. Dağcılığa başlarım, bir de motor ehliyeti alırım. En çok beraber yürüyüş yapmayı özlerim.",
+      "Kalbim çok hızlı atar. Çok özlemişim yüzünü. Kuralı bozmamak için hemen kalkıp dışarı çıkarım, biraz yürürüm.",
+      "Açarım. Para umurumda değil. İlk 'Üç yıl boyunca her gün seni düşündüm' derim ve sarılırım."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "clear_en",
+   "language": "en",
+   "note": "English: Sam trusts with jokes, Robin suspects but opens anyway",
+   "players": [
+    {
+     "name": "Sam",
+     "answers": [
+      "Yes, obviously, a million dollars. I'd finally learn guitar and travel solo for a while. I'd miss our lazy Sunday mornings the most.",
+      "Honestly I'd be happy they found a new friend, they always laugh like that. I'd wave like an idiot and leave before I break the rule.",
+      "I'd open the door right away. Whoever that is, there's a good story behind it. First thing I'd say: 'You're late, I've been waiting three years.'"
+     ]
+    },
+    {
+     "name": "Robin",
+     "answers": [
+      "I'd accept, but three years is a long time and people change. I'd throw myself into work. I'd miss knowing exactly where we stand.",
+      "My stomach would drop. Who is that and why are they laughing so much? I'd stare until they looked away, then walk out.",
+      "I'd stand there for a long time. Then I'd open, but only because I need to know who that is. First thing: 'Who is this, and what's going on?'"
+     ]
+    }
+   ]
+  }
+ ]
+}

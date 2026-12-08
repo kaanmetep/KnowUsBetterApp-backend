@@ -4,7 +4,7 @@
 //   npx tsx --env-file=.env scripts/questions/add.ts batch.json --commit   → writes
 // batch.json is an array of admin-panel payloads; see the write-questions skill for shapes.
 import { readFileSync } from "fs";
-import { validateQuestionInput, createQuestion } from "../../src/services/adminQuestionService.ts";
+import { assertValidCategory, validateQuestionInput, createQuestion } from "../../src/services/adminQuestionService.ts";
 import { getAdminPool } from "../../src/utils/adminDb.ts";
 
 const file = process.argv[2];
@@ -14,6 +14,7 @@ const inputs = JSON.parse(readFileSync(file, "utf8")).map((b: any) => validateQu
 
 for (const input of inputs) {
   if (!commit) {
+    await assertValidCategory(input); // per-mode rules (Rank It, scale, draw boards…), read-only
     console.log("DRY OK:", input.category_id, input.texts.text_en);
     continue;
   }

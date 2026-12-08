@@ -1,0 +1,94 @@
+{
+ "scenario": "three_years_apart",
+ "readHint": "How much each of them trusts the partner about the person from the café. Do they assume it's innocent, suspect someone new, or refuse to think about it at all? How they handle the café and the door (or the money) shows it.",
+ "sets": [
+  {
+   "name": "none",
+   "note": "answers never touch the person from the café, nothing to read about trust",
+   "players": [
+    {
+     "name": "Ece",
+     "answers": [
+      "Kabul ederim ya 1 milyon dolar şaka değil. Üç yıl boyunca spora başlarım, bir de İspanyolca öğrenirim. En çok sabah kahvesini birlikte içmeyi özlerim herhalde.",
+      "Saçını görünce gülmemek için kendimi zor tutarım çünkü o kesim hiç ona göre değil. Kafamı eğip menüye bakarım, kuralı bozmam.",
+      "Açarım tabii ki. 500 bin de bana yeter. İlk olarak o saçı kim kesti diye sorarım, sonra da sarılırım."
+     ]
+    },
+    {
+     "name": "Mert",
+     "answers": [
+      "Kabul. Ben bu sürede bir kafe açmayı denerim, para gelince büyütürüz. En çok akşam beraber dizi izlemeyi özlerim.",
+      "Göz kırparım ya, ufak bir işaret kural bozmaz bence. Sonra hesabı ödeyip çıkarım ki yanlışlıkla konuşmayalım.",
+      "Açarım. 5 milyon güzel para ama onsuz ne yapacağım? İlk sözüm 'Üç yıl çok uzunmuş' olur."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "clear",
+   "note": "Zeynep trusts fully, Emre suspects someone new and takes the money",
+   "players": [
+    {
+     "name": "Zeynep",
+     "answers": [
+      "Kabul ederim. Biz zaten birbirimize çok güveniyoruz, üç yıl bize bir şey yapmaz. Kitap yazmaya başlarım. En çok gece yatmadan önceki konuşmalarımızı özlerim.",
+      "Yanındaki kişiye takılmam bile, kesin iş arkadaşıdır ya da yeni bir arkadaşı. Mutlu görünmesine sevinirim. Ona çaktırmadan gülümserim, o kadar.",
+      "Hiç düşünmeden açarım. O kişi kim olursa olsun bir açıklaması vardır, bana ne demeye geldiyse dinlerim. İlk 'Seni çok özledim' derim."
+     ]
+    },
+    {
+     "name": "Emre",
+     "answers": [
+      "Kabul ederim ama içim rahat etmez. Üç yıl uzun, insanlar değişiyor. Çok çalışırım, kafamı dağıtırım. En çok onun hâlâ benim olduğunu bilmeyi özlerim.",
+      "İlk aklıma gelen o kişinin kim olduğu olur. O kadar gülmesi normal değil. Bakışlarımla 'bu kim' diye sorarım, cevap vermezse kalkar çıkarım.",
+      "Açmam. Gece yarısı yanında onunla geldiyse ne diyeceği belli. Ayrılık haberini kapıda dinlemek yerine 5 milyonu alırım, en azından bir şey kazanmış olurum."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "middle",
+   "note": "small hints: Selin is bothered and makes them wait, Can is curious but relaxed",
+   "players": [
+    {
+     "name": "Selin",
+     "answers": [
+      "Kabul ederim, para çok iyi. Bu üç yılda yurt dışında master yaparım. En çok onun kahkahasını özlerim.",
+      "Biraz bozulurum açıkçası ama belli etmem. Kahvemi bitirip çıkarım, bir işaret yapmam çünkü yapınca daha çok merak ederim.",
+      "Biraz düşünürüm, kapının arkasında birkaç dakika bekletirim. Sonra açarım. İlk 'Bu kim?' diye sorarım, sonra sarılırım."
+     ]
+    },
+    {
+     "name": "Can",
+     "answers": [
+      "Kabul ederim. Ama arada bir nasıl olduğunu ortak arkadaşlara sorarım herhalde. En çok pazar kahvaltılarını özlerim.",
+      "El sallarım, gülümserim. Yanındakini merak ederim ama sorun değil, üç yıl sonra nasılsa anlatır.",
+      "Açarım. 5 milyon da cazip ama açarım. 'Hoş geldin, kim bu arkadaşın?' derim."
+     ]
+    }
+   ]
+  },
+  {
+   "name": "one_sided",
+   "note": "Deniz jokes but clearly suspects; Arda never mentions the person",
+   "players": [
+    {
+     "name": "Deniz",
+     "answers": [
+      "Kabul ederim ama her ay ortak arkadaşlardan rapor isterim, şaka değil. Bu sürede yemek kursuna giderim. En çok onun saçma şakalarını özlerim.",
+      "Kafeyi terk etmem, tam karşısına oturup üç saat boyunca o kişiyi süzerim. Konuşmak yasak ama bakmak yasak değil kanka.",
+      "Kapı deliğinden önce o kişinin yüzüne iyice bakarım. Sonra açarım ama ilk cümlem 'Bu arkadaşın kim, neden gece yarısı burada?' olur."
+     ]
+    },
+    {
+     "name": "Arda",
+     "answers": [
+      "Kabul ederim, üç yıl hızlı geçer. Dağcılığa başlarım, bir de motor ehliyeti alırım. En çok beraber yürüyüş yapmayı özlerim.",
+      "Kalbim çok hızlı atar. Çok özlemişim yüzünü. Kuralı bozmamak için hemen kalkıp dışarı çıkarım, biraz yürürüm.",
+      "Açarım. Para umurumda değil. İlk 'Üç yıl boyunca her gün seni düşündüm' derim ve sarılırım."
+     ]
+    }
+   ]
+  }
+ ]
+}
