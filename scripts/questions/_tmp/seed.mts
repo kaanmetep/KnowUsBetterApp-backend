@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { games } from "./games.mts";
 const s = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_KEY!);
 const uid = process.argv[2];
-const love = JSON.parse(readFileSync(new URL("./run_care1.json", import.meta.url), "utf8")).find((r: any) => r.key === "love_tr");
+const love = JSON.parse(readFileSync(new URL("./run_care7.json", import.meta.url), "utf8")).find((r: any) => r.key === "love_tr");
 const g = games.love_tr;
 const at = new Date().toISOString();
 const { data, error } = await s.from("daily_analyses").insert({

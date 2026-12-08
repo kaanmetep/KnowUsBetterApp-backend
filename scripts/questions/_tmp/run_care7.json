@@ -1,0 +1,146 @@
+[
+ {
+  "key": "love_tr",
+  "report": {
+   "version": 2,
+   "headline": "İkiniz de en çok karşı tarafın yöntemiyle sevildiğinizi hissetmişsiniz",
+   "story": "Ece için sözler her şey, ama en sevildiği an Mert'in sormadan yaptığı çorbaymış. Mert ise emeğinin görülmesini önemsiyor, ama aklında kalan Ece'nin doğum gününde yazdığı konuşma. Yani ikiniz de kendi tarzınızı istediğinizi söylüyorsunuz, ama sizi asıl etkileyen karşı tarafın tarzı. Bu da birbirinize verdiğiniz sevginin aslında yerine ulaştığını gösteriyor. Tek fark şu: Ece sevgisinin neredeyse hep fark edildiğini düşünüyor, Mert ise sık sık fark edilmediğini.",
+   "reads": [
+    {
+     "name": "Ece",
+     "line": "Sevgiyi kelimelerle ölçtüğünü düşünüyorsun, ama seni en çok etkileyen şey hiç konuşmadan yapılan bir iyilik olmuş. Mert'in sessizce yaptığı şeyler sana sandığından çok daha iyi geliyor. Sadece güzel bir söz beklerken bazen bunları kaçırıyor olabilirsin."
+    },
+    {
+     "name": "Mert",
+     "line": "Yapılan işe değer veren biri gibi görünüyorsun, ama seni en çok etkileyen şey Ece'nin senin için oturup yazdığı sözler olmuş. Yani sen de kelimelere sandığından fazla ihtiyaç duyuyorsun. Emeğinin fark edildiğini, biri bunu sana açıkça söylediğinde hissediyorsun."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ece",
+     "items": [
+      "Ece için bir şey yaptığında yanına tek bir cümle ekle, mesela \"bunu seni düşündüğüm için yaptım\". Böylece yaptığın iyilik tahmine kalmaz, doğrudan Ece'ye ulaşır.",
+      "Ece stresliyken içinden geri çekilmek gelse bile on dakika yanına otur ve sadece dinle. O kısa konuşmadan sonra Ece günün geri kalanını çok daha sakin geçirir.",
+      "Evde yanından geçerken Ece'nin omzuna dokun ya da kısa bir sarıl, özel bir an bekleme. Bu küçük temaslar gün içinde aranızı hep yakın tutar."
+     ]
+    },
+    {
+     "name": "Mert",
+     "items": [
+      "Mert'in evde senin için yaptığı küçük bir şeyi seç ve o gün adını koyarak teşekkür et: \"bunu hep sen yapıyorsun, farkındayım\". Böylece Mert'in emeği görünmez bir iş olmaktan çıkar.",
+      "Mert gergin olduğunda hemen konuşmaya çağırma, \"hazır olunca konuşalım\" de ve bekle. Konuşma geldiğinde Mert kendini savunmak yerine gerçekten seninle olur.",
+      "Bu hafta Mert'e kısa bir not yaz: son zamanlarda yaptığı bir şeyi ve bunun sana ne kattığını anlat. Mert yaptıklarının bir işe yaradığını kendi gözüyle okur."
+     ]
+    }
+   ],
+   "summary": "Ece için sözler her şey, ama en sevildiği an Mert'in sormadan yaptığı çorbaymış. Mert ise emeğinin görülmesini önemsiyor, ama aklında kalan Ece'nin doğum gününde yazdığı konuşma. Yani ikiniz de kendi tarzınızı istediğinizi söylüyorsunuz, ama sizi asıl etkileyen karşı tarafın tarzı. Bu da birbirinize verdiğiniz sevginin aslında yerine ulaştığını gösteriyor. Tek fark şu: Ece sevgisinin neredeyse hep fark edildiğini düşünüyor, Mert ise sık sık fark edilmediğini.",
+   "insights": [
+    {
+     "title": "Ece",
+     "text": "Sevgiyi kelimelerle ölçtüğünü düşünüyorsun, ama seni en çok etkileyen şey hiç konuşmadan yapılan bir iyilik olmuş. Mert'in sessizce yaptığı şeyler sana sandığından çok daha iyi geliyor. Sadece güzel bir söz beklerken bazen bunları kaçırıyor olabilirsin."
+    },
+    {
+     "title": "Mert",
+     "text": "Yapılan işe değer veren biri gibi görünüyorsun, ama seni en çok etkileyen şey Ece'nin senin için oturup yazdığı sözler olmuş. Yani sen de kelimelere sandığından fazla ihtiyaç duyuyorsun. Emeğinin fark edildiğini, biri bunu sana açıkça söylediğinde hissediyorsun."
+    }
+   ],
+   "blindSpot": "Mert → Ece: Ece için bir şey yaptığında yanına tek bir cümle ekle, mesela \"bunu seni düşündüğüm için yaptım\". Böylece yaptığın iyilik tahmine kalmaz, doğrudan Ece'ye ulaşır. Ece stresliyken içinden geri çekilmek gelse bile on dakika yanına otur ve sadece dinle. O kısa konuşmadan sonra Ece günün geri kalanını çok daha sakin geçirir. Evde yanından geçerken Ece'nin omzuna dokun ya da kısa bir sarıl, özel bir an bekleme. Bu küçük temaslar gün içinde aranızı hep yakın tutar.\n\nEce → Mert: Mert'in evde senin için yaptığı küçük bir şeyi seç ve o gün adını koyarak teşekkür et: \"bunu hep sen yapıyorsun, farkındayım\". Böylece Mert'in emeği görünmez bir iş olmaktan çıkar. Mert gergin olduğunda hemen konuşmaya çağırma, \"hazır olunca konuşalım\" de ve bekle. Konuşma geldiğinde Mert kendini savunmak yerine gerçekten seninle olur. Bu hafta Mert'e kısa bir not yaz: son zamanlarda yaptığı bir şeyi ve bunun sana ne kattığını anlat. Mert yaptıklarının bir işe yaradığını kendi gözüyle okur."
+  }
+ },
+ {
+  "key": "love_en",
+  "report": {
+   "version": 2,
+   "headline": "You both felt most loved in the other's style",
+   "story": "Emma says words matter most, yet the moment she felt truly loved was Jake making soup when she was sick. Jake says what counts is having life made easier, yet what stayed with him was Emma's speech on his birthday. So each of you already reaches the other, just not in the way you'd ask for. The difference is that Jake often feels his effort goes unnoticed, while Emma almost never does.",
+   "reads": [
+    {
+     "name": "Emma",
+     "line": "You ask for words and you give them freely, so it's easy to think words are all you need. But it was a bowl of soup that stayed with you. Jake's quiet gestures land harder than you give them credit for."
+    },
+    {
+     "name": "Jake",
+     "line": "You'd rather show love than talk about it, and you'd rather be left alone when things get hard. But a speech is what you remember most. Words reach you more than you admit, especially words about what you do."
+    }
+   ],
+   "care": [
+    {
+     "name": "Emma",
+     "items": [
+      "When Emma is stressed, ask what happened and listen before you suggest anything. The stress gets lighter when it's shared, instead of Emma carrying it alone.",
+      "Send Emma a short text in the middle of the day with one specific thing you like about her day or her. A few words from you go further than you'd expect.",
+      "When you make coffee or do something for Emma, say one line with it, like \"made this for you.\" Then the effort gets seen, and it counts twice."
+     ]
+    },
+    {
+     "name": "Jake",
+     "items": [
+      "Tomorrow morning, when the coffee shows up, tell Jake you noticed and that you'd miss it. The daily effort stops feeling like it disappears.",
+      "When Jake is stressed, say \"I'm here when you're ready\" and then give Jake some room. The space then feels like trust, not distance.",
+      "This week, do one practical thing for Jake without being asked, like taking over a chore. Getting care in that form makes it easier for Jake to keep giving it."
+     ]
+    }
+   ],
+   "summary": "Emma says words matter most, yet the moment she felt truly loved was Jake making soup when she was sick. Jake says what counts is having life made easier, yet what stayed with him was Emma's speech on his birthday. So each of you already reaches the other, just not in the way you'd ask for. The difference is that Jake often feels his effort goes unnoticed, while Emma almost never does.",
+   "insights": [
+    {
+     "title": "Emma",
+     "text": "You ask for words and you give them freely, so it's easy to think words are all you need. But it was a bowl of soup that stayed with you. Jake's quiet gestures land harder than you give them credit for."
+    },
+    {
+     "title": "Jake",
+     "text": "You'd rather show love than talk about it, and you'd rather be left alone when things get hard. But a speech is what you remember most. Words reach you more than you admit, especially words about what you do."
+    }
+   ],
+   "blindSpot": "Jake → Emma: When Emma is stressed, ask what happened and listen before you suggest anything. The stress gets lighter when it's shared, instead of Emma carrying it alone. Send Emma a short text in the middle of the day with one specific thing you like about her day or her. A few words from you go further than you'd expect. When you make coffee or do something for Emma, say one line with it, like \"made this for you.\" Then the effort gets seen, and it counts twice.\n\nEmma → Jake: Tomorrow morning, when the coffee shows up, tell Jake you noticed and that you'd miss it. The daily effort stops feeling like it disappears. When Jake is stressed, say \"I'm here when you're ready\" and then give Jake some room. The space then feels like trust, not distance. This week, do one practical thing for Jake without being asked, like taking over a chore. Getting care in that form makes it easier for Jake to keep giving it."
+  }
+ },
+ {
+  "key": "love_pl",
+  "report": {
+   "version": 2,
+   "headline": "Ola woli słowa, a pamięta zupę od Kuby",
+   "story": "Ola mówi, że najbardziej liczą się dla niej słowa, a gdy ma wskazać chwilę prawdziwej miłości, wybiera zupę od Kuby w czasie choroby. Kuba stawia na pomoc w codziennych sprawach, a najmocniej pamięta przemowę Oli na swoich urodzinach. Czyli sposób drugiej osoby trafia do was głębiej, niż wam się wydaje. Różnica jest taka, że miłość Oli prawie zawsze dociera, a Kuba często ma wrażenie, że codzienna kawa i inne starania przechodzą bez echa.",
+   "reads": [
+    {
+     "name": "Ola",
+     "line": "Słowa są dla ciebie najważniejsze, a jednak najmocniej zapamiętujesz zupę od Kuby, bez żadnej przemowy. To znaczy, że cisza Kuby wcale nie oznacza braku czułości. W dniach bez miłego słowa miłość dalej jest, tylko w innej formie."
+    },
+    {
+     "name": "Kuba",
+     "line": "Cicho robisz swoje i liczysz, że ktoś to zauważy, a brak reakcji boli cię bardziej, niż pokazujesz. Do tego najbardziej porusza cię przemowa, czyli właśnie słowa. Potrzebujesz więcej tego, co Ola robi najlepiej, niż chcesz przyznać."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ola",
+     "items": [
+      "Gdy robisz coś dla Oli, dodaj jedno krótkie zdanie, na przykład przy porannej kawie: kocham cię. Wtedy twoje starania nie giną w ciszy, tylko trafiają prosto do Oli.",
+      "Gdy coś cię stresuje i chcesz pobyć w spokoju, powiedz Oli: potrzebuję godziny, potem pogadamy. Wtedy twoje milczenie nie wygląda jak odcięcie się od Oli.",
+      "Przytul Olę przy wyjściu z domu i po powrocie, nawet na kilka sekund. Dzięki takim drobnym gestom zwykły dzień nie robi się między wami chłodny."
+     ]
+    },
+    {
+     "name": "Kuba",
+     "items": [
+      "Rano przy kawie powiedz Kubie wprost: dzięki, ta kawa robi mi dzień. Wtedy codzienne starania Kuby przestają być niewidoczne.",
+      "Gdy Kubę coś stresuje, daj chwilę spokoju i wróć do rozmowy wieczorem. Dzięki temu rozmowa przychodzi w dobrym momencie, a nie jako dodatkowy ciężar.",
+      "Zostaw Kubie kartkę albo wiadomość z jednym zdaniem o tym, co lubisz w Kubie. Takie słowa zostają z Kubą na dłużej niż szybkie dzięki w przelocie."
+     ]
+    }
+   ],
+   "summary": "Ola mówi, że najbardziej liczą się dla niej słowa, a gdy ma wskazać chwilę prawdziwej miłości, wybiera zupę od Kuby w czasie choroby. Kuba stawia na pomoc w codziennych sprawach, a najmocniej pamięta przemowę Oli na swoich urodzinach. Czyli sposób drugiej osoby trafia do was głębiej, niż wam się wydaje. Różnica jest taka, że miłość Oli prawie zawsze dociera, a Kuba często ma wrażenie, że codzienna kawa i inne starania przechodzą bez echa.",
+   "insights": [
+    {
+     "title": "Ola",
+     "text": "Słowa są dla ciebie najważniejsze, a jednak najmocniej zapamiętujesz zupę od Kuby, bez żadnej przemowy. To znaczy, że cisza Kuby wcale nie oznacza braku czułości. W dniach bez miłego słowa miłość dalej jest, tylko w innej formie."
+    },
+    {
+     "title": "Kuba",
+     "text": "Cicho robisz swoje i liczysz, że ktoś to zauważy, a brak reakcji boli cię bardziej, niż pokazujesz. Do tego najbardziej porusza cię przemowa, czyli właśnie słowa. Potrzebujesz więcej tego, co Ola robi najlepiej, niż chcesz przyznać."
+    }
+   ],
+   "blindSpot": "Kuba → Ola: Gdy robisz coś dla Oli, dodaj jedno krótkie zdanie, na przykład przy porannej kawie: kocham cię. Wtedy twoje starania nie giną w ciszy, tylko trafiają prosto do Oli. Gdy coś cię stresuje i chcesz pobyć w spokoju, powiedz Oli: potrzebuję godziny, potem pogadamy. Wtedy twoje milczenie nie wygląda jak odcięcie się od Oli. Przytul Olę przy wyjściu z domu i po powrocie, nawet na kilka sekund. Dzięki takim drobnym gestom zwykły dzień nie robi się między wami chłodny.\n\nOla → Kuba: Rano przy kawie powiedz Kubie wprost: dzięki, ta kawa robi mi dzień. Wtedy codzienne starania Kuby przestają być niewidoczne. Gdy Kubę coś stresuje, daj chwilę spokoju i wróć do rozmowy wieczorem. Dzięki temu rozmowa przychodzi w dobrym momencie, a nie jako dodatkowy ciężar. Zostaw Kubie kartkę albo wiadomość z jednym zdaniem o tym, co lubisz w Kubie. Takie słowa zostają z Kubą na dłużej niż szybkie dzięki w przelocie."
+  }
+ }
+]

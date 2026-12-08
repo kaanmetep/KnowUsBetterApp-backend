@@ -1,0 +1,146 @@
+[
+ {
+  "key": "love_tr",
+  "report": {
+   "version": 2,
+   "headline": "Ece bir çorbayla, Mert bir konuşmayla sevildiğini hissetmiş",
+   "story": "Ece için söz çok önemli, ama en son kendini gerçekten sevilmiş hissettiği an Mert'in hiç sormadan yaptığı bir çorba. Mert yapılan şeylere değer veriyor, ama aklında kalan Ece'nin doğum günü için yazdığı konuşma. Yani ikiniz de kendi tarzınızı istediğinizi söylüyorsunuz, ama sizi asıl etkileyen diğerinin tarzı. Yalnız bir fark var: Mert'in sessiz emekleri Ece'nin sözleri kadar kolay fark edilmiyor ve bunu en çok Mert hissediyor.",
+   "reads": [
+    {
+     "name": "Ece",
+     "line": "Söze çok önem veriyorsun ama seni en çok etkileyen an hiç konuşulmadan yaşanmış. Yani senin için yapılan şeyler de duyduğun sözler kadar sana dokunuyor, sadece bunu hiç istemiyorsun. Senin sevgin pek gözden kaçmıyor, çünkü söyleyerek gösteriyorsun."
+    },
+    {
+     "name": "Mert",
+     "line": "Sevgini yaparak gösteriyorsun ve her gün yapılan şeyler bir süre sonra alışkanlık gibi görünüp gözden kaçıyor. Öte yandan seni en çok etkileyen şey bir konuşma olmuş. Yani sen de sözü seviyorsun, özellikle emeğinin görüldüğünü duymayı."
+    }
+   ],
+   "care": [
+    {
+     "name": "Ece",
+     "items": [
+      "Ece için bir şey yaptığında yanına kısa bir cümle ekle, mesela \"bunu senin için yaptım\". Böylece yaptığın şey hem hissedilir hem de duyulur, iki kat akılda kalır.",
+      "Ece gergin göründüğünde akşam yemekten sonra telefonları bırakıp on dakika ne olduğunu sor. Böylece stres büyümeden ortaya çıkar ve Ece onunla tek başına uğraşmaz.",
+      "Gün içinde hiçbir sebep yokken sarıl, mesela mutfakta yanından geçerken. Bu küçük anlar, gün boyu aranızdaki mesafeyi kısa tutar."
+     ]
+    },
+    {
+     "name": "Mert",
+     "items": [
+      "Bu hafta Mert'in senin için yaptığı küçük bir şeyi seç ve akşam bunu adıyla söyle. Emeğinin görüldüğünü bilmek, Mert'in sevgisini daha rahat ve daha sık göstermesini sağlar.",
+      "Mert gergin olduğunda hemen konuşmaya çalışma, \"hazır olunca buradayım\" de ve bekle. Böylece Mert sıkışmaz ve konuşmaya kendisi gelir.",
+      "Özel bir gün beklemeden Mert'e kısa bir not yaz ve görebileceği bir yere bırak. Sözlerin Mert'in yanında kalır, istediğinde tekrar okuyabilir."
+     ]
+    }
+   ],
+   "summary": "Ece için söz çok önemli, ama en son kendini gerçekten sevilmiş hissettiği an Mert'in hiç sormadan yaptığı bir çorba. Mert yapılan şeylere değer veriyor, ama aklında kalan Ece'nin doğum günü için yazdığı konuşma. Yani ikiniz de kendi tarzınızı istediğinizi söylüyorsunuz, ama sizi asıl etkileyen diğerinin tarzı. Yalnız bir fark var: Mert'in sessiz emekleri Ece'nin sözleri kadar kolay fark edilmiyor ve bunu en çok Mert hissediyor.",
+   "insights": [
+    {
+     "title": "Ece",
+     "text": "Söze çok önem veriyorsun ama seni en çok etkileyen an hiç konuşulmadan yaşanmış. Yani senin için yapılan şeyler de duyduğun sözler kadar sana dokunuyor, sadece bunu hiç istemiyorsun. Senin sevgin pek gözden kaçmıyor, çünkü söyleyerek gösteriyorsun."
+    },
+    {
+     "title": "Mert",
+     "text": "Sevgini yaparak gösteriyorsun ve her gün yapılan şeyler bir süre sonra alışkanlık gibi görünüp gözden kaçıyor. Öte yandan seni en çok etkileyen şey bir konuşma olmuş. Yani sen de sözü seviyorsun, özellikle emeğinin görüldüğünü duymayı."
+    }
+   ],
+   "blindSpot": "Ece: Ece için bir şey yaptığında yanına kısa bir cümle ekle, mesela \"bunu senin için yaptım\". Böylece yaptığın şey hem hissedilir hem de duyulur, iki kat akılda kalır. Ece gergin göründüğünde akşam yemekten sonra telefonları bırakıp on dakika ne olduğunu sor. Böylece stres büyümeden ortaya çıkar ve Ece onunla tek başına uğraşmaz. Gün içinde hiçbir sebep yokken sarıl, mesela mutfakta yanından geçerken. Bu küçük anlar, gün boyu aranızdaki mesafeyi kısa tutar.\n\nMert: Bu hafta Mert'in senin için yaptığı küçük bir şeyi seç ve akşam bunu adıyla söyle. Emeğinin görüldüğünü bilmek, Mert'in sevgisini daha rahat ve daha sık göstermesini sağlar. Mert gergin olduğunda hemen konuşmaya çalışma, \"hazır olunca buradayım\" de ve bekle. Böylece Mert sıkışmaz ve konuşmaya kendisi gelir. Özel bir gün beklemeden Mert'e kısa bir not yaz ve görebileceği bir yere bırak. Sözlerin Mert'in yanında kalır, istediğinde tekrar okuyabilir."
+  }
+ },
+ {
+  "key": "conflict_tr",
+  "report": {
+   "version": 2,
+   "headline": "Can sustukça Zeynep'in sesi yükseliyor, ses yükseldikçe Can susuyor",
+   "story": "Bir şey ters gidince Zeynep hemen konuşmak istiyor, Can ise önce susup kenara çekiliyor. Zeynep'i en çok kızdıran şey tam olarak bu sessizlik, Can'ı en çok geren şey de yükselen ses. Yani ikiniz farkında olmadan birbirinizi daha da kızıştırıyorsunuz. Zeynep tartıştığınız konuları sayıyor: bulaşık, telefon. Can ise sadece \"ses tonu\" diyor. Zeynep neyi konuştuğunuza bakıyor, Can nasıl konuştuğunuza.",
+   "reads": [
+    {
+     "name": "Zeynep",
+     "line": "Sorunu hemen konuşup kapatmak istiyorsun, ama kavga sende bir iki gün sürüyor. Barışmak için ilk adımı hep senin atman da seni yormaya başlamış. Can'ın eski kavgaları açman dediği şey, büyük ihtimalle tam kapanmadan kalan konular."
+    },
+    {
+     "name": "Can",
+     "line": "Susmak senin için sakinleşmenin yolu, ama Zeynep bunu uzaklaşman olarak görüyor. Küçük şeyleri ortam bozulmasın diye içine atıyorsun, ilk adımı da Zeynep'ten bekliyorsun. Kavga sende hızlı bitiyor, çünkü işin zor kısmını genelde Zeynep yapıyor."
+    }
+   ],
+   "care": [
+    {
+     "name": "Zeynep",
+     "items": [
+      "Sakinleşmek için ara vereceksen bunu söyleyerek çık: \"Yarım saat sonra konuşalım.\" Böylece sessizliğin bir mola gibi olur ve Zeynep beklerken kavga büyümez.",
+      "Bu hafta bir tartışmadan sonra ilk adımı sen at, Zeynep'i bekleme. Barışmak ikinizin işi olur, yük tek bir kişinin omzunda kalmaz.",
+      "Barıştıktan sonra Zeynep'in söylediklerinden birini kendi cümlelerinle tekrar et. Böylece konu gerçekten kapanır ve ertesi gün yeniden açılmaz."
+     ]
+    },
+    {
+     "name": "Can",
+     "items": [
+      "Kızdığında önce tek bir cümleyle neyi dert ettiğini söyle, gerisini biraz sonra anlat. Can kaçmak yerine dinlemeye başlar.",
+      "Haftada bir sakin bir akşam \"Bu hafta seni rahatsız eden küçük bir şey oldu mu?\" diye sor. Küçük şeyler birikmeden konuşulur, büyük kavgaya dönüşmez.",
+      "Can sakinleşip yanına geldiğinde ilk birkaç dakika sadece dinle. Geri dönmek kolaylaşır, susma süreleri de giderek kısalır."
+     ]
+    }
+   ],
+   "summary": "Bir şey ters gidince Zeynep hemen konuşmak istiyor, Can ise önce susup kenara çekiliyor. Zeynep'i en çok kızdıran şey tam olarak bu sessizlik, Can'ı en çok geren şey de yükselen ses. Yani ikiniz farkında olmadan birbirinizi daha da kızıştırıyorsunuz. Zeynep tartıştığınız konuları sayıyor: bulaşık, telefon. Can ise sadece \"ses tonu\" diyor. Zeynep neyi konuştuğunuza bakıyor, Can nasıl konuştuğunuza.",
+   "insights": [
+    {
+     "title": "Zeynep",
+     "text": "Sorunu hemen konuşup kapatmak istiyorsun, ama kavga sende bir iki gün sürüyor. Barışmak için ilk adımı hep senin atman da seni yormaya başlamış. Can'ın eski kavgaları açman dediği şey, büyük ihtimalle tam kapanmadan kalan konular."
+    },
+    {
+     "title": "Can",
+     "text": "Susmak senin için sakinleşmenin yolu, ama Zeynep bunu uzaklaşman olarak görüyor. Küçük şeyleri ortam bozulmasın diye içine atıyorsun, ilk adımı da Zeynep'ten bekliyorsun. Kavga sende hızlı bitiyor, çünkü işin zor kısmını genelde Zeynep yapıyor."
+    }
+   ],
+   "blindSpot": "Zeynep: Sakinleşmek için ara vereceksen bunu söyleyerek çık: \"Yarım saat sonra konuşalım.\" Böylece sessizliğin bir mola gibi olur ve Zeynep beklerken kavga büyümez. Bu hafta bir tartışmadan sonra ilk adımı sen at, Zeynep'i bekleme. Barışmak ikinizin işi olur, yük tek bir kişinin omzunda kalmaz. Barıştıktan sonra Zeynep'in söylediklerinden birini kendi cümlelerinle tekrar et. Böylece konu gerçekten kapanır ve ertesi gün yeniden açılmaz.\n\nCan: Kızdığında önce tek bir cümleyle neyi dert ettiğini söyle, gerisini biraz sonra anlat. Can kaçmak yerine dinlemeye başlar. Haftada bir sakin bir akşam \"Bu hafta seni rahatsız eden küçük bir şey oldu mu?\" diye sor. Küçük şeyler birikmeden konuşulur, büyük kavgaya dönüşmez. Can sakinleşip yanına geldiğinde ilk birkaç dakika sadece dinle. Geri dönmek kolaylaşır, susma süreleri de giderek kısalır."
+  }
+ },
+ {
+  "key": "everyday_tr",
+  "report": {
+   "version": 2,
+   "headline": "Burak kapıda karşılanmayı seviyor, Selin o an sessizlik istiyor",
+   "story": "Burak için günün en güzel anı kapıda karşılanmak. Selin ise eve girildikten sonraki ilk yirmi dakikada sessizlik istiyor. İkiniz de aynı ana bakıyorsunuz ama ondan bambaşka şeyler bekliyorsunuz. Selin'in kafasını dinlemeye ihtiyacı Burak'tan çok daha fazla ve bunu her zaman söylemiyor. Burak bunu fark etmiyor, çünkü Selin dile getirmiyor. Yani Burak'ın en sevdiği o karşılama, bazen Selin'in kendi sessizliğinden vazgeçtiği an olabilir.",
+   "reads": [
+    {
+     "name": "Selin",
+     "line": "En eğlenceli halin, kendine yeterince vakit bulduğunda ortaya çıkıyor. Pazar kahvaltısında dans etmen de bunu gösteriyor. Ama sessizliğe ne kadar ihtiyacın olduğunu her zaman söylemiyorsun, Burak da bunu kendi başına tahmin edemiyor."
+    },
+    {
+     "name": "Burak",
+     "line": "Sen birlikte olmaktan ve dolu bir hafta sonundan enerji alıyorsun, yalnız kalmaya pek ihtiyaç duymuyorsun. Telefona fazla takıldığını kendin söyleyecek kadar dürüstsün. Ama ev işlerinde durum farklı: sen her şeyi adil görüyorsun, Selin ise yükün daha çok kendisinde olduğunu düşünüyor."
+    }
+   ],
+   "care": [
+    {
+     "name": "Selin",
+     "items": [
+      "Akşam eve geldiğinizde \"biraz kafanı dinle, sonra konuşuruz\" teklifini önce sen yap. Selin bunu istemek zorunda kalmayınca akşamın geri kalanı ikinize de daha keyifli geçer.",
+      "Bu hafta evdeki işleri birlikte yazın ve iki üç tanesini tamamen sen üstlen, kimse hatırlatmadan yap. Böylece Selin'in her şeyi aklında tutma yükü azalır.",
+      "Hafta sonu planı yaparken bir yarım günü bilerek boş bırak. Böylece Selin dolu programın geri kalanına da gönülden katılır."
+     ]
+    },
+    {
+     "name": "Burak",
+     "items": [
+      "Sessiz kalmak istediğin akşamlarda bile kapıda kısa bir sarılmayı atlama, sonra kendi köşene geç. Böylece ardından gelen sessizlik ikinize de mesafe gibi gelmez.",
+      "Ev işlerinde eksik gördüğün bir şeyi yorgunken değil, sakin bir anda ve tek bir somut iş olarak söyle. Böylece konu kavgaya dönmeden çözülür.",
+      "Burak'ın yaptığı hafta sonu planlarından birine sen de bir fikir ekle. Böylece o planlar tek kişinin işi olmaktan çıkar, ikinizin hafta sonu olur."
+     ]
+    }
+   ],
+   "summary": "Burak için günün en güzel anı kapıda karşılanmak. Selin ise eve girildikten sonraki ilk yirmi dakikada sessizlik istiyor. İkiniz de aynı ana bakıyorsunuz ama ondan bambaşka şeyler bekliyorsunuz. Selin'in kafasını dinlemeye ihtiyacı Burak'tan çok daha fazla ve bunu her zaman söylemiyor. Burak bunu fark etmiyor, çünkü Selin dile getirmiyor. Yani Burak'ın en sevdiği o karşılama, bazen Selin'in kendi sessizliğinden vazgeçtiği an olabilir.",
+   "insights": [
+    {
+     "title": "Selin",
+     "text": "En eğlenceli halin, kendine yeterince vakit bulduğunda ortaya çıkıyor. Pazar kahvaltısında dans etmen de bunu gösteriyor. Ama sessizliğe ne kadar ihtiyacın olduğunu her zaman söylemiyorsun, Burak da bunu kendi başına tahmin edemiyor."
+    },
+    {
+     "title": "Burak",
+     "text": "Sen birlikte olmaktan ve dolu bir hafta sonundan enerji alıyorsun, yalnız kalmaya pek ihtiyaç duymuyorsun. Telefona fazla takıldığını kendin söyleyecek kadar dürüstsün. Ama ev işlerinde durum farklı: sen her şeyi adil görüyorsun, Selin ise yükün daha çok kendisinde olduğunu düşünüyor."
+    }
+   ],
+   "blindSpot": "Selin: Akşam eve geldiğinizde \"biraz kafanı dinle, sonra konuşuruz\" teklifini önce sen yap. Selin bunu istemek zorunda kalmayınca akşamın geri kalanı ikinize de daha keyifli geçer. Bu hafta evdeki işleri birlikte yazın ve iki üç tanesini tamamen sen üstlen, kimse hatırlatmadan yap. Böylece Selin'in her şeyi aklında tutma yükü azalır. Hafta sonu planı yaparken bir yarım günü bilerek boş bırak. Böylece Selin dolu programın geri kalanına da gönülden katılır.\n\nBurak: Sessiz kalmak istediğin akşamlarda bile kapıda kısa bir sarılmayı atlama, sonra kendi köşene geç. Böylece ardından gelen sessizlik ikinize de mesafe gibi gelmez. Ev işlerinde eksik gördüğün bir şeyi yorgunken değil, sakin bir anda ve tek bir somut iş olarak söyle. Böylece konu kavgaya dönmeden çözülür. Burak'ın yaptığı hafta sonu planlarından birine sen de bir fikir ekle. Böylece o planlar tek kişinin işi olmaktan çıkar, ikinizin hafta sonu olur."
+  }
+ }
+]
