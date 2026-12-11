@@ -30,6 +30,8 @@ export const CLIENT_FEATURE_SCALE = "scale";
 export const CLIENT_FEATURE_DRAW = "draw";
 // Builds with the "Ne Yapardın?" scenario screens (write, AI read, answers).
 export const CLIENT_FEATURE_SCENARIO = "scenario";
+// Builds with the "OK mu, NOK mu?" card deck (both tap at once, fast reveal).
+export const CLIENT_FEATURE_OK_NOK = "ok_nok";
 
 export type GameMode =
   | "see_your_match"
@@ -41,7 +43,8 @@ export type GameMode =
   | "two_truths"
   | "scale"
   | "draw"
-  | "scenario";
+  | "scenario"
+  | "ok_nok";
 
 /**
  * two_truths: every turn is a write round followed by a guess round (see
@@ -124,6 +127,8 @@ export interface QuestionRound {
   /** draw guess rounds only, once completed: the answers and each guesser's points (see utils/draw). */
   drawReveal?: DrawItReveal;
   status: "waiting_answers" | "completed";
+  /** ok_nok only: share of all players who said OK to this card (once there are enough answers). */
+  okNokStat?: { okPercent: number; answers: number };
   /** Server time the round was sent out; tells apart rounds of the same question in replays. */
   startedAt?: number;
   /**
@@ -153,6 +158,7 @@ export interface Player {
   supportsScale?: boolean;
   supportsDraw?: boolean;
   supportsScenario?: boolean;
+  supportsOkNok?: boolean;
   /** Agreed (on their device) to their answers going to an AI provider for a daily analysis. */
   aiConsent?: boolean;
   /** Which consent text: 1 (or missing) named only OpenAI, 2 names Anthropic and OpenAI. */

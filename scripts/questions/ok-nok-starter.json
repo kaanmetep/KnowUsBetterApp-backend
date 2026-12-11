@@ -1,0 +1,2212 @@
+[
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Splitting the bill on a first date",
+      "text_tr": "İlk buluşmada hesabı ikiye bölmek",
+      "text_es": "Pagar a medias en la primera cita",
+      "text_pt": "Dividir a conta no primeiro encontro",
+      "text_de": "Beim ersten Date die Rechnung teilen",
+      "text_it": "Fare alla romana al primo appuntamento",
+      "text_pl": "Dzielenie rachunku na pierwszej randce",
+      "text_fr": "Partager l'addition au premier rendez-vous",
+      "text_ja": "初デートで割り勘",
+      "text_nl": "De rekening delen op een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Double texting before they reply",
+      "text_tr": "Cevap gelmeden üst üste mesaj atmak",
+      "text_es": "Mandar otro mensaje antes de que te contesten",
+      "text_pt": "Mandar outra mensagem antes de a resposta chegar",
+      "text_de": "Nochmal schreiben, bevor eine Antwort kommt",
+      "text_it": "Scrivere di nuovo prima di ricevere risposta",
+      "text_pl": "Pisanie kolejnej wiadomości, zanim przyjdzie odpowiedź",
+      "text_fr": "Renvoyer un message avant d'avoir une réponse",
+      "text_ja": "返信が来る前に追いLINEする",
+      "text_nl": "Nog een berichtje sturen voordat er antwoord is"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Kissing on the first date",
+      "text_tr": "İlk buluşmada öpüşmek",
+      "text_es": "Besarse en la primera cita",
+      "text_pt": "Beijar no primeiro encontro",
+      "text_de": "Küssen beim ersten Date",
+      "text_it": "Baciarsi al primo appuntamento",
+      "text_pl": "Pocałunek na pierwszej randce",
+      "text_fr": "S'embrasser au premier rendez-vous",
+      "text_ja": "初デートでキスする",
+      "text_nl": "Zoenen op de eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Bringing a friend along to a first date",
+      "text_tr": "İlk buluşmaya bir arkadaşını getirmek",
+      "text_es": "Llevar a alguien de tu grupo a la primera cita",
+      "text_pt": "Levar alguém da sua turma pro primeiro encontro",
+      "text_de": "Jemanden aus dem Freundeskreis zum ersten Date mitbringen",
+      "text_it": "Portarsi dietro qualcuno del gruppo al primo appuntamento",
+      "text_pl": "Zabranie kogoś ze znajomych na pierwszą randkę",
+      "text_fr": "Venir avec quelqu'un de sa bande au premier rendez-vous",
+      "text_ja": "初デートに友達を連れてくる",
+      "text_nl": "Iemand uit je vriendengroep meenemen naar een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Keeping your phone on the table during a date",
+      "text_tr": "Buluşma boyunca telefonu masada tutmak",
+      "text_es": "Tener el móvil sobre la mesa durante la cita",
+      "text_pt": "Deixar o celular na mesa durante o encontro",
+      "text_de": "Beim Date das Handy auf dem Tisch liegen lassen",
+      "text_it": "Tenere il telefono sul tavolo durante l'appuntamento",
+      "text_pl": "Telefon na stole przez całą randkę",
+      "text_fr": "Laisser son téléphone sur la table pendant le rendez-vous",
+      "text_ja": "デート中、スマホをテーブルに置いておく",
+      "text_nl": "Je telefoon op tafel laten liggen tijdens een date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sending a “you up?” text at 2 a.m.",
+      "text_tr": "Gece 2'de 'uyudun mu?' diye yazmak",
+      "text_es": "Escribir «¿duermes?» a las 2 de la mañana",
+      "text_pt": "Mandar um “já dormiu?” às 2 da manhã",
+      "text_de": "Um 2 Uhr nachts „Schläfst du schon?“ schreiben",
+      "text_it": "Scrivere «dormi?» alle 2 di notte",
+      "text_pl": "Pisanie „Śpisz?” o drugiej w nocy",
+      "text_fr": "Envoyer « tu dors ? » à 2 h du matin",
+      "text_ja": "深夜2時に「起きてる？」って送る",
+      "text_nl": "Om 2 uur 's nachts “Slaap je al?” sturen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Talking about exes on the first date",
+      "text_tr": "İlk buluşmada eski sevgililerden bahsetmek",
+      "text_es": "Hablar de tus ex en la primera cita",
+      "text_pt": "Falar dos ex no primeiro encontro",
+      "text_de": "Beim ersten Date über Ex-Beziehungen reden",
+      "text_it": "Parlare degli ex al primo appuntamento",
+      "text_pl": "Rozmowa o byłych związkach na pierwszej randce",
+      "text_fr": "Parler de ses ex au premier rendez-vous",
+      "text_ja": "初デートで元恋人の話をする",
+      "text_nl": "Over je exen praten op de eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Showing up 20 minutes late to a first date",
+      "text_tr": "İlk buluşmaya 20 dakika geç kalmak",
+      "text_es": "Llegar 20 minutos tarde a la primera cita",
+      "text_pt": "Se atrasar 20 minutos no primeiro encontro",
+      "text_de": "20 Minuten zu spät zum ersten Date kommen",
+      "text_it": "Arrivare 20 minuti in ritardo al primo appuntamento",
+      "text_pl": "Spóźnienie 20 minut na pierwszą randkę",
+      "text_fr": "Arriver avec 20 minutes de retard au premier rendez-vous",
+      "text_ja": "初デートに20分遅刻する",
+      "text_nl": "20 minuten te laat komen op een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Saying “I love you” after two weeks",
+      "text_tr": "İki haftada 'seni seviyorum' demek",
+      "text_es": "Decir «te quiero» a las dos semanas",
+      "text_pt": "Dizer “eu te amo” depois de duas semanas",
+      "text_de": "Nach zwei Wochen „Ich liebe dich“ sagen",
+      "text_it": "Dire «ti amo» dopo due settimane",
+      "text_pl": "Mówienie „kocham cię” po dwóch tygodniach",
+      "text_fr": "Dire « je t'aime » au bout de deux semaines",
+      "text_ja": "付き合って2週間で「愛してる」と言う",
+      "text_nl": "Na twee weken al “ik hou van je” zeggen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Posting them on your story after date three",
+      "text_tr": "Üçüncü buluşmadan sonra story'de paylaşmak",
+      "text_es": "Subir a esa persona a tu story tras la tercera cita",
+      "text_pt": "Postar a pessoa no story depois do terceiro encontro",
+      "text_de": "Die Person nach dem dritten Date in die Story packen",
+      "text_it": "Mettere l'altra persona nelle storie dopo il terzo appuntamento",
+      "text_pl": "Wrzucenie tej osoby na story po trzeciej randce",
+      "text_fr": "Afficher l'autre en story après le troisième rendez-vous",
+      "text_ja": "3回目のデートでもうストーリーに載せる",
+      "text_nl": "Na date drie de ander al in je story zetten"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Using photos from three years ago on your profile",
+      "text_tr": "Profilde 3 yıl önceki fotoğrafları kullanmak",
+      "text_es": "Usar fotos de hace tres años en tu perfil",
+      "text_pt": "Usar fotos de três anos atrás no perfil",
+      "text_de": "Profilfotos von vor drei Jahren benutzen",
+      "text_it": "Usare foto di tre anni fa nel profilo",
+      "text_pl": "Zdjęcia sprzed trzech lat na profilu",
+      "text_fr": "Mettre des photos d'il y a trois ans sur son profil",
+      "text_ja": "3年前の写真をプロフィールに使う",
+      "text_nl": "Foto's van drie jaar geleden op je profiel zetten"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Having the first date at home with a movie",
+      "text_tr": "İlk buluşmayı evde film izleyerek yapmak",
+      "text_es": "Tener la primera cita en casa viendo una peli",
+      "text_pt": "Fazer o primeiro encontro em casa vendo filme",
+      "text_de": "Das erste Date zu Hause mit einem Film",
+      "text_it": "Primo appuntamento a casa con un film",
+      "text_pl": "Pierwsza randka w domu przy filmie",
+      "text_fr": "Premier rendez-vous à la maison devant un film",
+      "text_ja": "初デートは家で映画",
+      "text_nl": "De eerste date thuis met een film"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Waiting three days to text after a date",
+      "text_tr": "Buluşmadan sonra yazmak için 3 gün beklemek",
+      "text_es": "Esperar tres días para escribir después de una cita",
+      "text_pt": "Esperar três dias pra mandar mensagem depois do encontro",
+      "text_de": "Nach einem Date drei Tage mit dem Schreiben warten",
+      "text_it": "Aspettare tre giorni per scrivere dopo un appuntamento",
+      "text_pl": "Czekanie trzech dni z napisaniem po randce",
+      "text_fr": "Attendre trois jours avant d'écrire après un rendez-vous",
+      "text_ja": "デートのあと3日間わざと連絡しない",
+      "text_nl": "Na een date drie dagen wachten met appen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Bringing up marriage and kids on a first date",
+      "text_tr": "İlk buluşmada evlilik ve çocuk konusunu açmak",
+      "text_es": "Sacar el tema de boda e hijos en la primera cita",
+      "text_pt": "Falar de casamento e filhos no primeiro encontro",
+      "text_de": "Beim ersten Date über Hochzeit und Kinder reden",
+      "text_it": "Parlare di matrimonio e figli al primo appuntamento",
+      "text_pl": "Rozmowa o ślubie i dzieciach na pierwszej randce",
+      "text_fr": "Parler mariage et enfants au premier rendez-vous",
+      "text_ja": "初デートで結婚や子どもの話をする",
+      "text_nl": "Op de eerste date over trouwen en kinderen beginnen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Stalking their entire Instagram before the date",
+      "text_tr": "Buluşmadan önce bütün Instagram'ını incelemek",
+      "text_es": "Stalkear todo su Instagram antes de la cita",
+      "text_pt": "Stalkear o Instagram inteiro da pessoa antes do encontro",
+      "text_de": "Vor dem Date das ganze Instagram durchstöbern",
+      "text_it": "Spulciare tutto il suo Instagram prima dell'appuntamento",
+      "text_pl": "Przejrzenie całego Instagrama tej osoby przed randką",
+      "text_fr": "Stalker tout son Instagram avant le rendez-vous",
+      "text_ja": "デート前に相手のインスタを全部さかのぼる",
+      "text_nl": "Voor de date het hele Instagram-account doorspitten"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Cancelling a date at the last minute",
+      "text_tr": "Buluşmayı son dakika iptal etmek",
+      "text_es": "Cancelar una cita en el último momento",
+      "text_pt": "Cancelar um encontro em cima da hora",
+      "text_de": "Ein Date in letzter Minute absagen",
+      "text_it": "Disdire un appuntamento all'ultimo minuto",
+      "text_pl": "Odwołanie randki w ostatniej chwili",
+      "text_fr": "Annuler un rendez-vous à la dernière minute",
+      "text_ja": "デートをドタキャンする",
+      "text_nl": "Een date op het laatste moment afzeggen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Flirting mostly through voice notes",
+      "text_tr": "Flörtü hep sesli mesajla yürütmek",
+      "text_es": "Ligar casi solo con audios",
+      "text_pt": "Flertar quase só por áudio",
+      "text_de": "Fast nur per Sprachnachricht flirten",
+      "text_it": "Flirtare quasi solo con i vocali",
+      "text_pl": "Flirtowanie głównie przez wiadomości głosowe",
+      "text_fr": "Flirter surtout par messages vocaux",
+      "text_ja": "ほぼボイスメッセージだけでやりとりする",
+      "text_nl": "Vooral via spraakberichten flirten"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going to the cinema on a first date",
+      "text_tr": "İlk buluşmada sinemaya gitmek",
+      "text_es": "Ir al cine en la primera cita",
+      "text_pt": "Ir ao cinema no primeiro encontro",
+      "text_de": "Beim ersten Date ins Kino gehen",
+      "text_it": "Andare al cinema al primo appuntamento",
+      "text_pl": "Kino na pierwszej randce",
+      "text_fr": "Aller au cinéma au premier rendez-vous",
+      "text_ja": "初デートで映画館に行く",
+      "text_nl": "Naar de bioscoop op een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Bringing flowers to a first date",
+      "text_tr": "İlk buluşmaya çiçekle gelmek",
+      "text_es": "Llevar flores a la primera cita",
+      "text_pt": "Levar flores no primeiro encontro",
+      "text_de": "Mit Blumen zum ersten Date kommen",
+      "text_it": "Portare dei fiori al primo appuntamento",
+      "text_pl": "Kwiaty na pierwszą randkę",
+      "text_fr": "Apporter des fleurs au premier rendez-vous",
+      "text_ja": "初デートに花束を持っていく",
+      "text_nl": "Bloemen meenemen naar een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Replying with just an emoji",
+      "text_tr": "Mesaja sadece emojiyle cevap vermek",
+      "text_es": "Responder solo con un emoji",
+      "text_pt": "Responder só com um emoji",
+      "text_de": "Nur mit einem Emoji antworten",
+      "text_it": "Rispondere solo con un'emoji",
+      "text_pl": "Odpisywanie samym emoji",
+      "text_fr": "Répondre juste avec un emoji",
+      "text_ja": "スタンプだけで返信する",
+      "text_nl": "Alleen met een emoji antwoorden"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Getting tipsy on a first date",
+      "text_tr": "İlk buluşmada çakırkeyif olmak",
+      "text_es": "Achisparse en la primera cita",
+      "text_pt": "Beber além da conta no primeiro encontro",
+      "text_de": "Beim ersten Date beschwipst werden",
+      "text_it": "Bere un po' troppo al primo appuntamento",
+      "text_pl": "Lekki rausz na pierwszej randce",
+      "text_fr": "Être un peu pompette au premier rendez-vous",
+      "text_ja": "初デートでほろ酔いになる",
+      "text_nl": "Aangeschoten raken op een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sending screenshots of their texts to your friends",
+      "text_tr": "Mesajlarının ekran görüntüsünü arkadaşlara atmak",
+      "text_es": "Mandar capturas de sus mensajes a tus amigos",
+      "text_pt": "Mandar print das mensagens pros amigos",
+      "text_de": "Screenshots der Nachrichten an Freunde schicken",
+      "text_it": "Mandare gli screenshot dei suoi messaggi agli amici",
+      "text_pl": "Wysyłanie znajomym screenów wiadomości",
+      "text_fr": "Envoyer des captures de ses messages à ses potes",
+      "text_ja": "相手とのトーク画面のスクショを友達に送る",
+      "text_nl": "Screenshots van de berichten naar je vrienden sturen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going for fast food on a first date",
+      "text_tr": "İlk buluşmada fast food yemek",
+      "text_es": "Comer comida rápida en la primera cita",
+      "text_pt": "Comer fast food no primeiro encontro",
+      "text_de": "Beim ersten Date Fast Food essen",
+      "text_it": "Mangiare in un fast food al primo appuntamento",
+      "text_pl": "Fast food na pierwszej randce",
+      "text_fr": "Manger dans un fast-food au premier rendez-vous",
+      "text_ja": "初デートでファストフード",
+      "text_nl": "Fastfood eten op een eerste date"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Expecting a good-morning text in the talking stage",
+      "text_tr": "Daha konuşma aşamasında 'günaydın' mesajı beklemek",
+      "text_es": "Esperar un «buenos días» cuando apenas se están conociendo",
+      "text_pt": "Esperar um “bom dia” ainda na fase de se conhecer",
+      "text_de": "Schon in der Kennenlernphase ein „Guten Morgen“ erwarten",
+      "text_it": "Aspettarsi il «buongiorno» quando vi state ancora conoscendo",
+      "text_pl": "Oczekiwanie „dzień dobry” już na etapie poznawania się",
+      "text_fr": "Attendre un « bonjour » chaque matin dès le tout début",
+      "text_ja": "付き合う前から毎朝「おはよう」を期待する",
+      "text_nl": "Al in de kennismakingsfase een goedemorgenberichtje verwachten"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Leaving them on read until the next day",
+      "text_tr": "Görüldü atıp ertesi gün cevap vermek",
+      "text_es": "Dejar en visto hasta el día siguiente",
+      "text_pt": "Deixar no visto até o dia seguinte",
+      "text_de": "Bis zum nächsten Tag auf „gelesen“ lassen",
+      "text_it": "Lasciare un messaggio visualizzato fino al giorno dopo",
+      "text_pl": "Odczytanie i odpisanie dopiero następnego dnia",
+      "text_fr": "Laisser en vu jusqu'au lendemain",
+      "text_ja": "既読スルーして返信は次の日",
+      "text_nl": "Iemand tot de volgende dag op gelezen laten staan"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Keeping the dating app after a few great dates",
+      "text_tr": "Birkaç güzel buluşmadan sonra bile uygulamayı silmemek",
+      "text_es": "No borrar la app de citas tras varias citas geniales",
+      "text_pt": "Não apagar o app de namoro depois de uns encontros ótimos",
+      "text_de": "Die Dating-App nach ein paar tollen Dates behalten",
+      "text_it": "Tenere l'app di incontri dopo qualche appuntamento riuscito",
+      "text_pl": "Zostawienie aplikacji randkowej po kilku udanych randkach",
+      "text_fr": "Garder l'appli de rencontre après quelques super rendez-vous",
+      "text_ja": "いい感じのデートが続いてもアプリを消さない",
+      "text_nl": "De datingapp houden na een paar leuke dates"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Letting your date order for you",
+      "text_tr": "Siparişini karşındakinin vermesine izin vermek",
+      "text_es": "Dejar que tu cita pida por ti",
+      "text_pt": "Deixar a outra pessoa pedir por você",
+      "text_de": "Das Date für dich bestellen lassen",
+      "text_it": "Lasciar ordinare l'altra persona anche per te",
+      "text_pl": "Pozwolenie, żeby druga osoba zamówiła za ciebie",
+      "text_fr": "Laisser l'autre commander pour toi",
+      "text_ja": "注文を相手に全部任せる",
+      "text_nl": "Je date voor je laten bestellen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Meeting the parents after just one month",
+      "text_tr": "Daha bir ayda aileyle tanışmak",
+      "text_es": "Conocer a sus padres al mes de salir",
+      "text_pt": "Conhecer a família depois de só um mês",
+      "text_de": "Schon nach einem Monat die Eltern kennenlernen",
+      "text_it": "Conoscere i genitori dopo solo un mese",
+      "text_pl": "Poznanie rodziców już po miesiącu",
+      "text_fr": "Rencontrer les parents au bout d'un mois",
+      "text_ja": "付き合って1か月で親に会う",
+      "text_nl": "Na één maand al de ouders ontmoeten"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Dating more than one person in the talking stage",
+      "text_tr": "Konuşma aşamasında birden fazla kişiyle görüşmek",
+      "text_es": "Salir con varias personas en la etapa de conocerse",
+      "text_pt": "Sair com mais de uma pessoa na fase de se conhecer",
+      "text_de": "In der Kennenlernphase mehrere Leute daten",
+      "text_it": "Uscire con più persone nella fase di conoscenza",
+      "text_pl": "Spotykanie się z kilkoma osobami na etapie poznawania",
+      "text_fr": "Fréquenter plusieurs personnes au tout début",
+      "text_ja": "付き合う前に何人かと同時にデートする",
+      "text_nl": "Met meerdere mensen daten in de kennismakingsfase"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Faking an excuse to leave a boring date",
+      "text_tr": "Sıkıcı bir buluşmadan bahane uydurup kaçmak",
+      "text_es": "Inventar una excusa para irte de una cita aburrida",
+      "text_pt": "Inventar uma desculpa pra sair de um encontro chato",
+      "text_de": "Mit einer Ausrede ein langweiliges Date verlassen",
+      "text_it": "Inventare una scusa per scappare da un appuntamento noioso",
+      "text_pl": "Wymyślenie wymówki, żeby uciec z nudnej randki",
+      "text_fr": "Inventer une excuse pour fuir un rendez-vous ennuyeux",
+      "text_ja": "つまらないデートを言い訳して切り上げる",
+      "text_nl": "Een smoesje verzinnen om een saaie date te verlaten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Having a joint bank account",
+      "text_tr": "Ortak banka hesabı açmak",
+      "text_es": "Tener una cuenta bancaria en común",
+      "text_pt": "Ter uma conta conjunta",
+      "text_de": "Ein gemeinsames Konto haben",
+      "text_it": "Avere un conto cointestato",
+      "text_pl": "Wspólne konto w banku",
+      "text_fr": "Avoir un compte commun",
+      "text_ja": "ふたりの共同口座を作る",
+      "text_nl": "Een gezamenlijke bankrekening hebben"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sleeping under separate blankets",
+      "text_tr": "Ayrı yorganlarda uyumak",
+      "text_es": "Dormir con mantas separadas",
+      "text_pt": "Dormir com cobertas separadas",
+      "text_de": "Mit getrennten Decken schlafen",
+      "text_it": "Dormire con coperte separate",
+      "text_pl": "Spanie pod osobnymi kołdrami",
+      "text_fr": "Dormir avec deux couettes séparées",
+      "text_ja": "布団を別々にして寝る",
+      "text_nl": "Onder aparte dekbedden slapen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sleeping in separate rooms because of snoring",
+      "text_tr": "Horlama yüzünden ayrı odalarda uyumak",
+      "text_es": "Dormir en cuartos separados por los ronquidos",
+      "text_pt": "Dormir em quartos separados por causa do ronco",
+      "text_de": "Wegen Schnarchen in getrennten Zimmern schlafen",
+      "text_it": "Dormire in camere separate per colpa del russare",
+      "text_pl": "Spanie w osobnych pokojach przez chrapanie",
+      "text_fr": "Faire chambre à part à cause des ronflements",
+      "text_ja": "いびきが理由で寝室を分ける",
+      "text_nl": "Apart slapen vanwege gesnurk"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Knowing each other's phone passcode",
+      "text_tr": "Birbirinin telefon şifresini bilmek",
+      "text_es": "Saberse la contraseña del móvil de tu pareja",
+      "text_pt": "Saber a senha do celular do seu amor",
+      "text_de": "Den Handy-Code voneinander kennen",
+      "text_it": "Conoscere il codice del telefono del tuo amore",
+      "text_pl": "Znajomość kodu do telefonu drugiej połówki",
+      "text_fr": "Connaître le code du téléphone de ta moitié",
+      "text_ja": "お互いのスマホのパスコードを知ってる",
+      "text_nl": "Elkaars telefooncode kennen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Family dropping by without calling first",
+      "text_tr": "Ailelerin haber vermeden eve gelmesi",
+      "text_es": "Que la familia se presente en casa sin avisar",
+      "text_pt": "A família aparecer em casa sem avisar",
+      "text_de": "Familie, die unangekündigt vorbeikommt",
+      "text_it": "La famiglia che passa a casa senza avvisare",
+      "text_pl": "Rodzina wpadająca bez zapowiedzi",
+      "text_fr": "La famille qui débarque sans prévenir",
+      "text_ja": "親が連絡なしで家に来る",
+      "text_nl": "Familie die onaangekondigd langskomt"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Spending the holidays with separate families",
+      "text_tr": "Bayramı ayrı ayrı kendi ailelerinizle geçirmek",
+      "text_es": "Pasar las fiestas cada quien con su familia",
+      "text_pt": "Passar as festas cada um com a própria família",
+      "text_de": "Die Feiertage getrennt bei den eigenen Familien verbringen",
+      "text_it": "Passare le feste ognuno con la propria famiglia",
+      "text_pl": "Święta osobno, każde u swojej rodziny",
+      "text_fr": "Passer les fêtes chacun dans sa famille",
+      "text_ja": "年末年始はそれぞれの実家で過ごす",
+      "text_nl": "De feestdagen ieder bij de eigen familie doorbrengen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Forgetting your anniversary",
+      "text_tr": "Yıldönümünü unutmak",
+      "text_es": "Olvidarse del aniversario",
+      "text_pt": "Esquecer o aniversário de namoro",
+      "text_de": "Den Jahrestag vergessen",
+      "text_it": "Dimenticare l'anniversario",
+      "text_pl": "Zapomnienie o rocznicy",
+      "text_fr": "Oublier l'anniversaire de couple",
+      "text_ja": "記念日を忘れる",
+      "text_nl": "Jullie jubileum vergeten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Farting in front of each other",
+      "text_tr": "Birbirinin yanında rahat rahat gaz çıkarmak",
+      "text_es": "Tirarse pedos en pareja sin vergüenza",
+      "text_pt": "Soltar pum sem vergonha na frente do seu amor",
+      "text_de": "Voreinander pupsen",
+      "text_it": "Scoreggiare senza problemi davanti al tuo amore",
+      "text_pl": "Puszczanie bąków przy drugiej połówce",
+      "text_fr": "Péter devant ta moitié sans gêne",
+      "text_ja": "恋人の前で平気でおならする",
+      "text_nl": "Gewoon een scheet laten bij je partner"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Using the toilet with the door open",
+      "text_tr": "Kapı açıkken tuvalete girmek",
+      "text_es": "Ir al baño con la puerta abierta",
+      "text_pt": "Usar o banheiro de porta aberta",
+      "text_de": "Bei offener Tür aufs Klo gehen",
+      "text_it": "Andare in bagno con la porta aperta",
+      "text_pl": "Korzystanie z toalety przy otwartych drzwiach",
+      "text_fr": "Aller aux toilettes porte ouverte",
+      "text_ja": "ドアを開けたままトイレに入る",
+      "text_nl": "Met de deur open naar de wc gaan"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Gaming until sunrise",
+      "text_tr": "Sabaha kadar oyun oynamak",
+      "text_es": "Jugar videojuegos hasta que amanezca",
+      "text_pt": "Jogar videogame até o sol nascer",
+      "text_de": "Bis zum Sonnenaufgang zocken",
+      "text_it": "Giocare ai videogiochi fino all'alba",
+      "text_pl": "Granie do świtu",
+      "text_fr": "Jouer aux jeux vidéo jusqu'au lever du soleil",
+      "text_ja": "朝までゲームする",
+      "text_nl": "Tot zonsopgang gamen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Wearing your partner's clothes without asking",
+      "text_tr": "Partnerinin kıyafetlerini sormadan giymek",
+      "text_es": "Ponerte la ropa de tu pareja sin preguntar",
+      "text_pt": "Usar a roupa do seu amor sem pedir",
+      "text_de": "Die Klamotten von deinem Schatz ungefragt anziehen",
+      "text_it": "Mettere i vestiti del tuo amore senza chiedere",
+      "text_pl": "Noszenie ubrań drugiej połówki bez pytania",
+      "text_fr": "Piquer les vêtements de ta moitié sans demander",
+      "text_ja": "恋人の服を勝手に着る",
+      "text_nl": "De kleren van je partner aantrekken zonder te vragen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going on vacation with friends, without your partner",
+      "text_tr": "Partnersiz, arkadaşlarla tatile gitmek",
+      "text_es": "Irte de vacaciones con amigos, sin tu pareja",
+      "text_pt": "Viajar com os amigos sem o seu amor",
+      "text_de": "Ohne deinen Schatz mit Freunden in Urlaub fahren",
+      "text_it": "Andare in vacanza con gli amici, senza il tuo amore",
+      "text_pl": "Wakacje ze znajomymi bez drugiej połówki",
+      "text_fr": "Partir en vacances entre potes, sans ta moitié",
+      "text_ja": "恋人抜きで友達と旅行する",
+      "text_nl": "Zonder je partner met vrienden op vakantie"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Letting the pet sleep in your bed",
+      "text_tr": "Evcil hayvanın yatakta uyuması",
+      "text_es": "Dejar que la mascota duerma en la cama",
+      "text_pt": "Deixar o pet dormir na cama",
+      "text_de": "Das Haustier im Bett schlafen lassen",
+      "text_it": "Far dormire l'animale nel letto",
+      "text_pl": "Zwierzak śpiący w łóżku",
+      "text_fr": "Laisser l'animal dormir dans le lit",
+      "text_ja": "ペットと同じベッドで寝る",
+      "text_nl": "Het huisdier in bed laten slapen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Staying in every single weekend",
+      "text_tr": "Her hafta sonu evde oturmak",
+      "text_es": "Quedarse en casa todos los fines de semana",
+      "text_pt": "Ficar em casa todo fim de semana",
+      "text_de": "Jedes Wochenende zu Hause bleiben",
+      "text_it": "Restare a casa ogni weekend",
+      "text_pl": "Siedzenie w domu w każdy weekend",
+      "text_fr": "Rester à la maison tous les week-ends",
+      "text_ja": "毎週末ずっと家で過ごす",
+      "text_nl": "Elk weekend thuisblijven"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Leaving the dishes until tomorrow",
+      "text_tr": "Bulaşıkları ertesi güne bırakmak",
+      "text_es": "Dejar los platos para mañana",
+      "text_pt": "Deixar a louça pra amanhã",
+      "text_de": "Den Abwasch auf morgen verschieben",
+      "text_it": "Lasciare i piatti per domani",
+      "text_pl": "Zostawianie naczyń na jutro",
+      "text_fr": "Laisser la vaisselle pour demain",
+      "text_ja": "洗い物を次の日に回す",
+      "text_nl": "De afwas tot morgen laten staan"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Scrolling your phone during dinner together",
+      "text_tr": "Birlikte yemekteyken telefonla oynamak",
+      "text_es": "Mirar el móvil durante la cena en pareja",
+      "text_pt": "Ficar no celular durante o jantar a dois",
+      "text_de": "Beim gemeinsamen Abendessen am Handy hängen",
+      "text_it": "Stare sul telefono durante la cena insieme",
+      "text_pl": "Przeglądanie telefonu przy wspólnej kolacji",
+      "text_fr": "Scroller sur son téléphone pendant le dîner à deux",
+      "text_ja": "ふたりでごはん中にスマホを見る",
+      "text_nl": "Op je telefoon zitten tijdens het samen eten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Making a big purchase without asking first",
+      "text_tr": "Büyük bir alışverişi sormadan yapmak",
+      "text_es": "Hacer una compra grande sin consultar",
+      "text_pt": "Fazer uma compra grande sem consultar",
+      "text_de": "Etwas Teures kaufen, ohne vorher zu fragen",
+      "text_it": "Fare un acquisto importante senza chiedere",
+      "text_pl": "Duży zakup bez pytania",
+      "text_fr": "Faire un gros achat sans en parler avant",
+      "text_ja": "相談なしで高い買い物をする",
+      "text_nl": "Iets duurs kopen zonder te overleggen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Eating off your partner's plate without asking",
+      "text_tr": "Partnerinin tabağından sormadan yemek",
+      "text_es": "Comer del plato de tu pareja sin preguntar",
+      "text_pt": "Comer do prato do seu amor sem pedir",
+      "text_de": "Ungefragt vom Teller deines Schatzes essen",
+      "text_it": "Mangiare dal piatto del tuo amore senza chiedere",
+      "text_pl": "Podjadanie z talerza drugiej połówki bez pytania",
+      "text_fr": "Piocher dans l'assiette de ta moitié sans demander",
+      "text_ja": "恋人のお皿から勝手に食べる",
+      "text_nl": "Zonder te vragen van het bord van je partner eten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Watching the next episode without your partner",
+      "text_tr": "Dizinin yeni bölümünü partnersiz izlemek",
+      "text_es": "Ver el siguiente capítulo sin tu pareja",
+      "text_pt": "Ver o próximo episódio sem o seu amor",
+      "text_de": "Die nächste Folge ohne deinen Schatz schauen",
+      "text_it": "Guardare la puntata dopo senza il tuo amore",
+      "text_pl": "Oglądanie kolejnego odcinka bez drugiej połówki",
+      "text_fr": "Regarder l'épisode suivant sans ta moitié",
+      "text_ja": "一緒に見てるドラマの続きを先に見る",
+      "text_nl": "De volgende aflevering zonder je partner kijken"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going to bed angry",
+      "text_tr": "Küs yatmak",
+      "text_es": "Irse a dormir sin hacer las paces",
+      "text_pt": "Dormir sem fazer as pazes",
+      "text_de": "Im Streit ins Bett gehen",
+      "text_it": "Andare a letto senza aver fatto pace",
+      "text_pl": "Kładzenie się spać bez pogodzenia się",
+      "text_fr": "Aller dormir en pleine dispute",
+      "text_ja": "ケンカしたまま寝る",
+      "text_nl": "Boos naar bed gaan"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Not telling your partner how much you earn",
+      "text_tr": "Ne kadar kazandığını partnerine söylememek",
+      "text_es": "No decirle a tu pareja cuánto ganas",
+      "text_pt": "Não contar pro seu amor quanto você ganha",
+      "text_de": "Deinem Schatz nicht sagen, wie viel du verdienst",
+      "text_it": "Non dire al tuo amore quanto guadagni",
+      "text_pl": "Ukrywanie przed drugą połówką, ile zarabiasz",
+      "text_fr": "Ne pas dire à ta moitié combien tu gagnes",
+      "text_ja": "恋人に自分の収入を教えない",
+      "text_nl": "Je partner niet vertellen hoeveel je verdient"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Telling your friends about your fights",
+      "text_tr": "Kavgalarınızı arkadaşlara anlatmak",
+      "text_es": "Contarles a tus amigos sus peleas",
+      "text_pt": "Contar as brigas pros amigos",
+      "text_de": "Freunden von euren Streits erzählen",
+      "text_it": "Raccontare i vostri litigi agli amici",
+      "text_pl": "Opowiadanie znajomym o waszych kłótniach",
+      "text_fr": "Raconter vos disputes à tes potes",
+      "text_ja": "ケンカの内容を友達に話す",
+      "text_nl": "Je vrienden over jullie ruzies vertellen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Giving cash as a birthday gift",
+      "text_tr": "Doğum gününde hediye olarak para vermek",
+      "text_es": "Regalar dinero por el cumpleaños",
+      "text_pt": "Dar dinheiro de presente de aniversário",
+      "text_de": "Geld zum Geburtstag schenken",
+      "text_it": "Regalare soldi per il compleanno",
+      "text_pl": "Pieniądze jako prezent urodzinowy",
+      "text_fr": "Offrir de l'argent pour un anniversaire",
+      "text_ja": "誕生日プレゼントが現金",
+      "text_nl": "Geld geven als verjaardagscadeau"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Wearing the same sweatpants at home all week",
+      "text_tr": "Evde bütün hafta aynı eşofmanla dolaşmak",
+      "text_es": "Andar con la misma ropa de casa toda la semana",
+      "text_pt": "Usar a mesma calça de moletom em casa a semana toda",
+      "text_de": "Zu Hause die ganze Woche dieselbe Jogginghose tragen",
+      "text_it": "Girare per casa con la stessa tuta tutta la settimana",
+      "text_pl": "Te same dresy w domu przez cały tydzień",
+      "text_fr": "Porter le même jogging à la maison toute la semaine",
+      "text_ja": "1週間ずっと同じ部屋着で過ごす",
+      "text_nl": "Een hele week thuis in dezelfde joggingbroek lopen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Eating in bed",
+      "text_tr": "Yatakta yemek yemek",
+      "text_es": "Comer en la cama",
+      "text_pt": "Comer na cama",
+      "text_de": "Im Bett essen",
+      "text_it": "Mangiare a letto",
+      "text_pl": "Jedzenie w łóżku",
+      "text_fr": "Manger au lit",
+      "text_ja": "ベッドでごはんを食べる",
+      "text_nl": "In bed eten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sleeping with the AC on all night",
+      "text_tr": "Bütün gece klima açık uyumak",
+      "text_es": "Dormir con el aire acondicionado toda la noche",
+      "text_pt": "Dormir com o ar-condicionado ligado a noite toda",
+      "text_de": "Die ganze Nacht mit Klimaanlage schlafen",
+      "text_it": "Dormire con l'aria condizionata accesa tutta la notte",
+      "text_pl": "Spanie z włączoną klimą całą noc",
+      "text_fr": "Dormir avec la clim toute la nuit",
+      "text_ja": "一晩中エアコンをつけて寝る",
+      "text_nl": "De hele nacht met de airco aan slapen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Planning the whole holiday without asking your partner",
+      "text_tr": "Tatili partnerine sormadan tek başına planlamak",
+      "text_es": "Planear todas las vacaciones sin preguntarle a tu pareja",
+      "text_pt": "Planejar a viagem inteira sem perguntar pro seu amor",
+      "text_de": "Den ganzen Urlaub planen, ohne deinen Schatz zu fragen",
+      "text_it": "Organizzare tutta la vacanza senza chiedere al tuo amore",
+      "text_pl": "Planowanie całego urlopu bez pytania drugiej połówki",
+      "text_fr": "Organiser toutes les vacances sans demander à ta moitié",
+      "text_ja": "旅行の計画を恋人に相談せず全部決める",
+      "text_nl": "De hele vakantie plannen zonder je partner te vragen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner calling their parents every single day",
+      "text_tr": "Partnerinin ailesiyle her gün telefonda konuşması",
+      "text_es": "Que tu pareja llame a sus padres todos los días",
+      "text_pt": "Seu amor ligar pros pais todo santo dia",
+      "text_de": "Dein Schatz telefoniert jeden Tag mit den Eltern",
+      "text_it": "Il tuo amore che chiama i genitori tutti i giorni",
+      "text_pl": "Druga połówka dzwoni do rodziców codziennie",
+      "text_fr": "Ta moitié qui appelle ses parents tous les jours",
+      "text_ja": "恋人が毎日親と電話してる",
+      "text_nl": "Je partner die elke dag de ouders belt"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner wanting an hour alone after work",
+      "text_tr": "Partnerinin işten gelince bir saat yalnız kalmak istemesi",
+      "text_es": "Que tu pareja quiera una hora a solas después del trabajo",
+      "text_pt": "Seu amor querer uma hora só pra si depois do trabalho",
+      "text_de": "Dein Schatz will nach der Arbeit erst mal eine Stunde Ruhe",
+      "text_it": "Il tuo amore che vuole un'ora per sé dopo il lavoro",
+      "text_pl": "Druga połówka chce godzinę dla siebie po pracy",
+      "text_fr": "Ta moitié qui veut une heure pour soi après le boulot",
+      "text_ja": "恋人が仕事のあと1時間ひとりになりたがる",
+      "text_nl": "Je partner die na het werk eerst een uur alleen wil zijn"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Moving in together before marriage",
+      "text_tr": "Evlenmeden aynı eve çıkmak",
+      "text_es": "Irse a vivir en pareja antes de la boda",
+      "text_pt": "Morar junto antes de casar",
+      "text_de": "Vor der Hochzeit zusammenziehen",
+      "text_it": "Andare a convivere prima del matrimonio",
+      "text_pl": "Wspólne mieszkanie przed ślubem",
+      "text_fr": "Emménager ensemble avant le mariage",
+      "text_ja": "結婚前に同棲する",
+      "text_nl": "Samenwonen voordat je trouwt"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Liking your ex's photo",
+      "text_tr": "Eski sevgilinin fotoğrafını beğenmek",
+      "text_es": "Darle like a una foto de tu ex",
+      "text_pt": "Curtir uma foto de ex",
+      "text_de": "Ein Foto von deinem Ex liken",
+      "text_it": "Mettere like a una foto del tuo ex",
+      "text_pl": "Lajk pod zdjęciem byłej miłości",
+      "text_fr": "Liker une photo de ton ex",
+      "text_ja": "元恋人の写真にいいねする",
+      "text_nl": "Een foto van je ex liken"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Staying friends with an ex",
+      "text_tr": "Eski sevgiliyle arkadaş kalmak",
+      "text_es": "Mantener la amistad con tu ex",
+      "text_pt": "Continuar amizade com ex",
+      "text_de": "Mit dem Ex befreundet bleiben",
+      "text_it": "Restare in amicizia con un ex",
+      "text_pl": "Przyjaźń z byłą miłością",
+      "text_fr": "Garder une amitié avec son ex",
+      "text_ja": "元恋人と友達でいる",
+      "text_nl": "Bevriend blijven met je ex"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Dinner alone with a close friend who's single",
+      "text_tr": "Bekâr bir yakın arkadaşla baş başa yemeğe çıkmak",
+      "text_es": "Cenar a solas con una amistad cercana que está soltera",
+      "text_pt": "Jantar a sós com uma amizade próxima que está solteira",
+      "text_de": "Abendessen zu zweit mit jemandem aus dem Freundeskreis, der Single ist",
+      "text_it": "Una cena a due con una persona amica e single",
+      "text_pl": "Kolacja sam na sam z bliską, wolną osobą",
+      "text_fr": "Dîner en tête-à-tête avec une personne proche et célibataire",
+      "text_ja": "シングルの仲いい友達とふたりでごはん",
+      "text_nl": "Met z'n tweeën uit eten met iemand uit je vriendenkring die single is"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Following attractive strangers on Instagram",
+      "text_tr": "Instagram'da çekici yabancıları takip etmek",
+      "text_es": "Seguir a gente atractiva desconocida en Instagram",
+      "text_pt": "Seguir gente bonita desconhecida no Instagram",
+      "text_de": "Attraktiven Fremden auf Instagram folgen",
+      "text_it": "Seguire su Instagram persone sconosciute molto attraenti",
+      "text_pl": "Obserwowanie atrakcyjnych obcych osób na Instagramie",
+      "text_fr": "Suivre des comptes de gens canon sur Instagram",
+      "text_ja": "インスタで知らない美男美女をフォローする",
+      "text_nl": "Aantrekkelijke vreemden volgen op Instagram"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Keeping the relationship off social media",
+      "text_tr": "İlişkiyi sosyal medyada hiç göstermemek",
+      "text_es": "No mostrar la relación en redes",
+      "text_pt": "Não mostrar o relacionamento nas redes",
+      "text_de": "Die Beziehung auf Social Media nicht zeigen",
+      "text_it": "Non mostrare la relazione sui social",
+      "text_pl": "Ukrywanie związku w social mediach",
+      "text_fr": "Ne jamais montrer le couple sur les réseaux",
+      "text_ja": "SNSで恋人の存在を出さない",
+      "text_nl": "De relatie niet laten zien op social media"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sharing your location with each other 24/7",
+      "text_tr": "Birbirinizle 7/24 konum paylaşmak",
+      "text_es": "Compartir la ubicación 24/7",
+      "text_pt": "Compartilhar a localização 24 horas por dia",
+      "text_de": "Rund um die Uhr den Standort teilen",
+      "text_it": "Condividere la posizione 24 ore su 24",
+      "text_pl": "Udostępnianie sobie lokalizacji 24/7",
+      "text_fr": "Partager sa localisation 24 h/24",
+      "text_ja": "位置情報をずっと共有する",
+      "text_nl": "24/7 je locatie met elkaar delen"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Checking when your partner was last online",
+      "text_tr": "Partnerinin son görülmesine bakmak",
+      "text_es": "Mirar la última conexión de tu pareja",
+      "text_pt": "Ficar olhando o visto por último do seu amor",
+      "text_de": "Checken, wann dein Schatz zuletzt online war",
+      "text_it": "Controllare l'ultimo accesso del tuo amore",
+      "text_pl": "Sprawdzanie, kiedy druga połówka była ostatnio online",
+      "text_fr": "Vérifier la dernière connexion de ta moitié",
+      "text_ja": "恋人の最終ログインをチェックする",
+      "text_nl": "Checken wanneer je partner voor het laatst online was"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going to a wedding without your partner",
+      "text_tr": "Bir düğüne partnersiz gitmek",
+      "text_es": "Ir a una boda sin tu pareja",
+      "text_pt": "Ir a um casamento sem o seu amor",
+      "text_de": "Ohne deinen Schatz auf eine Hochzeit gehen",
+      "text_it": "Andare a un matrimonio senza il tuo amore",
+      "text_pl": "Wesele bez drugiej połówki",
+      "text_fr": "Aller à un mariage sans ta moitié",
+      "text_ja": "恋人抜きで結婚式に行く",
+      "text_nl": "Zonder je partner naar een bruiloft gaan"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Texting an old crush “how are you?”",
+      "text_tr": "Eski bir hoşlantıya 'nasılsın' yazmak",
+      "text_es": "Escribirle «¿qué tal?» a un antiguo crush",
+      "text_pt": "Mandar um “tudo bem?” pra um antigo crush",
+      "text_de": "Einem alten Schwarm „Wie geht's?“ schreiben",
+      "text_it": "Scrivere «come va?» a una vecchia cotta",
+      "text_pl": "Pisanie „co słychać?” do dawnego crusha",
+      "text_fr": "Envoyer « ça va ? » à un ancien crush",
+      "text_ja": "昔好きだった人に「元気？」って送る",
+      "text_nl": "Een oude crush een “hoe gaat het?” sturen"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "A co-worker who brings your partner coffee every day",
+      "text_tr": "Partnerine her gün kahve getiren bir iş arkadaşı",
+      "text_es": "Alguien del trabajo que le lleva café a tu pareja cada día",
+      "text_pt": "Alguém do trabalho que leva café pro seu amor todo dia",
+      "text_de": "Jemand aus dem Büro, der deinem Schatz jeden Tag Kaffee bringt",
+      "text_it": "Una persona del lavoro che porta il caffè al tuo amore ogni giorno",
+      "text_pl": "Ktoś z pracy, kto codziennie przynosi drugiej połówce kawę",
+      "text_fr": "Quelqu'un du boulot qui apporte un café à ta moitié chaque jour",
+      "text_ja": "恋人に毎日コーヒーを持ってくる同僚",
+      "text_nl": "Iemand van het werk die je partner elke dag koffie brengt"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Keeping a friend's secret from your partner",
+      "text_tr": "Bir arkadaşının sırrını partnerinden saklamak",
+      "text_es": "Ocultarle a tu pareja el secreto de una amistad",
+      "text_pt": "Guardar o segredo de uma amizade até do seu amor",
+      "text_de": "Ein Geheimnis aus dem Freundeskreis vor deinem Schatz bewahren",
+      "text_it": "Tenere nascosto al tuo amore il segreto di una persona amica",
+      "text_pl": "Ukrywanie przed drugą połówką sekretu znajomych",
+      "text_fr": "Cacher à ta moitié le secret d'une personne amie",
+      "text_ja": "友達の秘密を恋人にも言わない",
+      "text_nl": "Het geheim van iemand uit je vriendengroep voor je partner houden"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going clubbing without your partner",
+      "text_tr": "Partnersiz kulübe gitmek",
+      "text_es": "Salir de antro o discoteca sin tu pareja",
+      "text_pt": "Ir pra balada sem o seu amor",
+      "text_de": "Ohne deinen Schatz in den Club gehen",
+      "text_it": "Andare in discoteca senza il tuo amore",
+      "text_pl": "Wyjście do klubu bez drugiej połówki",
+      "text_fr": "Aller en boîte sans ta moitié",
+      "text_ja": "恋人抜きでクラブに行く",
+      "text_nl": "Zonder je partner naar de club gaan"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner having an office best friend",
+      "text_tr": "Partnerinin iş yerinde bir 'ofis kankası' olması",
+      "text_es": "Que tu pareja tenga una persona inseparable en la oficina",
+      "text_pt": "Seu amor ter uma dupla inseparável no trabalho",
+      "text_de": "Dein Schatz und jemand im Büro sind unzertrennlich",
+      "text_it": "Il tuo amore ha una persona inseparabile in ufficio",
+      "text_pl": "Druga połówka ma w pracy swoją „biurową bratnią duszę”",
+      "text_fr": "Ta moitié et quelqu'un du bureau, inséparables",
+      "text_ja": "恋人に職場の「親友」がいる",
+      "text_nl": "Je partner heeft een beste maatje op kantoor"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Keeping up a chat with someone flirty",
+      "text_tr": "Flörtöz biriyle mesajlaşmaya devam etmek",
+      "text_es": "Seguir chateando con alguien que coquetea contigo",
+      "text_pt": "Continuar conversando com alguém que dá em cima de você",
+      "text_de": "Weiter mit jemandem schreiben, der mit dir flirtet",
+      "text_it": "Continuare a chattare con qualcuno che ci prova",
+      "text_pl": "Dalsze pisanie z kimś, kto z tobą flirtuje",
+      "text_fr": "Continuer à discuter avec quelqu'un qui te drague",
+      "text_ja": "口説いてくる人とやりとりを続ける",
+      "text_nl": "Blijven chatten met iemand die met je flirt"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner openly crushing on a celebrity",
+      "text_tr": "Partnerinin bir ünlüye açık açık hayran olması",
+      "text_es": "Que tu pareja tenga un crush declarado con alguien famoso",
+      "text_pt": "Seu amor ter um crush assumido em alguém famoso",
+      "text_de": "Dein Schatz schwärmt offen für jemand Berühmtes",
+      "text_it": "Il tuo amore che ha una cotta dichiarata per una persona famosa",
+      "text_pl": "Druga połówka otwarcie wzdycha do kogoś sławnego",
+      "text_fr": "Ta moitié qui craque ouvertement pour une célébrité",
+      "text_ja": "恋人が芸能人に本気でハマってる",
+      "text_nl": "Je partner met een openlijke crush op een beroemdheid"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Scrolling through your partner's phone while they sleep",
+      "text_tr": "Sevgilinin telefonunu o uyurken karıştırmak",
+      "text_es": "Revisar el móvil de tu pareja mientras duerme",
+      "text_pt": "Fuçar o celular do seu amor enquanto dorme",
+      "text_de": "Nachts heimlich das Handy deines Schatzes durchsuchen",
+      "text_it": "Frugare nel telefono del tuo amore mentre dorme",
+      "text_pl": "Przeglądanie telefonu drugiej połówki, gdy śpi",
+      "text_fr": "Fouiller le téléphone de ta moitié pendant son sommeil",
+      "text_ja": "恋人が寝てる間にスマホを見る",
+      "text_nl": "Door de telefoon van je partner scrollen terwijl die slaapt"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner still has photos of their ex",
+      "text_tr": "Partnerinin eski sevgilisinin fotoğraflarını hâlâ silmemesi",
+      "text_es": "Tu pareja aún guarda fotos de su ex",
+      "text_pt": "Seu amor ainda guarda fotos de ex",
+      "text_de": "Dein Schatz hat noch Fotos aus früheren Beziehungen",
+      "text_it": "Il tuo amore ha ancora le foto con l'ex",
+      "text_pl": "Druga połówka wciąż trzyma zdjęcia z byłą miłością",
+      "text_fr": "Ta moitié garde encore des photos de son ex",
+      "text_ja": "恋人が元恋人の写真をまだ消してない",
+      "text_nl": "Je partner heeft nog foto's van een ex"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Not being on your partner's Close Friends list",
+      "text_tr": "Partnerinin 'Yakın Arkadaşlar' listesinde olmamak",
+      "text_es": "No estar en los Mejores Amigos de tu pareja",
+      "text_pt": "Não estar nos Melhores Amigos do seu amor",
+      "text_de": "Nicht auf der „Enge Freunde“-Liste deines Schatzes stehen",
+      "text_it": "Non essere tra gli Amici più stretti del tuo amore",
+      "text_pl": "Brak miejsca na liście „Bliscy znajomi” drugiej połówki",
+      "text_fr": "Ne pas être dans les Amis proches de ta moitié",
+      "text_ja": "恋人の「親しい友達」リストに入ってない",
+      "text_nl": "Niet in de Close Friends-lijst van je partner staan"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Slow dancing with someone else at a party",
+      "text_tr": "Bir partide başkasıyla slow dans etmek",
+      "text_es": "Bailar lento con otra persona en una fiesta",
+      "text_pt": "Dançar coladinho com outra pessoa numa festa",
+      "text_de": "Auf einer Party mit jemand anderem eng tanzen",
+      "text_it": "Ballare un lento con un'altra persona a una festa",
+      "text_pl": "Wolny taniec z kimś innym na imprezie",
+      "text_fr": "Danser un slow avec quelqu'un d'autre en soirée",
+      "text_ja": "パーティーで恋人以外とチークダンスする",
+      "text_nl": "Op een feestje schuifelen met iemand anders"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Leaving a fire emoji under someone's selfie",
+      "text_tr": "Birinin selfie'sine ateş emojisi bırakmak",
+      "text_es": "Dejar un emoji de fuego en la selfie de alguien",
+      "text_pt": "Comentar foguinho na selfie de alguém",
+      "text_de": "Ein Feuer-Emoji unter das Selfie von jemandem setzen",
+      "text_it": "Lasciare un'emoji di fuoco sotto il selfie di qualcuno",
+      "text_pl": "Emotka ognia pod czyimś selfie",
+      "text_fr": "Mettre un emoji flamme sous le selfie de quelqu'un",
+      "text_ja": "誰かの自撮りに炎の絵文字でコメントする",
+      "text_nl": "Een vuur-emoji onder iemands selfie zetten"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sharing a bed with a friend on a trip",
+      "text_tr": "Tatilde bir arkadaşla aynı yatakta uyumak",
+      "text_es": "Compartir cama con una amistad en un viaje",
+      "text_pt": "Dividir a cama com uma amizade numa viagem",
+      "text_de": "Auf einer Reise mit jemandem aus dem Freundeskreis ein Bett teilen",
+      "text_it": "Dividere il letto con una persona amica in viaggio",
+      "text_pl": "Spanie w jednym łóżku ze znajomą osobą na wyjeździe",
+      "text_fr": "Partager un lit avec une personne amie en voyage",
+      "text_ja": "旅行で友達と同じベッドで寝る",
+      "text_nl": "Op reis een bed delen met iemand uit je vriendenkring"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Texting your ex happy birthday",
+      "text_tr": "Eski sevgilinin doğum gününü kutlamak",
+      "text_es": "Felicitar a tu ex por su cumpleaños",
+      "text_pt": "Mandar parabéns pra ex no aniversário",
+      "text_de": "Dem Ex zum Geburtstag gratulieren",
+      "text_it": "Fare gli auguri di compleanno al tuo ex",
+      "text_pl": "Składanie życzeń urodzinowych byłej miłości",
+      "text_fr": "Souhaiter son anniversaire à ton ex",
+      "text_ja": "元恋人に誕生日おめでとうを送る",
+      "text_nl": "Je ex feliciteren met de verjaardag"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner ignoring your text but posting a story",
+      "text_tr": "Partnerinin mesajına cevap vermeyip story atması",
+      "text_es": "Que tu pareja no te conteste pero suba una story",
+      "text_pt": "Seu amor não responder, mas postar story",
+      "text_de": "Dein Schatz antwortet nicht, postet aber eine Story",
+      "text_it": "Il tuo amore non risponde ma pubblica una storia",
+      "text_pl": "Druga połówka nie odpisuje, ale wrzuca story",
+      "text_fr": "Ta moitié ne répond pas mais poste une story",
+      "text_ja": "LINEは未読なのにストーリーは更新してる",
+      "text_nl": "Je partner reageert niet, maar plaatst wel een story"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Telling a friend about a problem before your partner",
+      "text_tr": "Bir sorunu partnerinden önce arkadaşına anlatmak",
+      "text_es": "Contarle un problema a una amistad antes que a tu pareja",
+      "text_pt": "Contar um problema pra uma amizade antes do seu amor",
+      "text_de": "Ein Problem zuerst Freunden erzählen, nicht deinem Schatz",
+      "text_it": "Raccontare un problema agli amici prima che al tuo amore",
+      "text_pl": "Mówienie o problemie znajomym przed drugą połówką",
+      "text_fr": "Parler d'un problème à ses potes avant ta moitié",
+      "text_ja": "悩みを恋人より先に友達に話す",
+      "text_nl": "Een probleem eerst aan vrienden vertellen, niet aan je partner"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Mentioning someone just to make your partner jealous",
+      "text_tr": "Kıskandırmak için birinden bahsetmek",
+      "text_es": "Hablar de alguien solo para darle celos a tu pareja",
+      "text_pt": "Falar de alguém só pra fazer ciúme no seu amor",
+      "text_de": "Jemanden erwähnen, nur um deinen Schatz eifersüchtig zu machen",
+      "text_it": "Nominare qualcuno solo per far ingelosire il tuo amore",
+      "text_pl": "Wspominanie o kimś, żeby wzbudzić zazdrość drugiej połówki",
+      "text_fr": "Parler de quelqu'un juste pour rendre ta moitié jalouse",
+      "text_ja": "恋人を嫉妬させるためにわざと誰かの話をする",
+      "text_nl": "Iemand noemen alleen om je partner jaloers te maken"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Expecting a video call every night when apart",
+      "text_tr": "Ayrıyken her gece görüntülü arama beklemek",
+      "text_es": "Esperar videollamada cada noche cuando están lejos",
+      "text_pt": "Esperar chamada de vídeo toda noite quando estão longe",
+      "text_de": "Jeden Abend einen Videocall erwarten, wenn ihr getrennt seid",
+      "text_it": "Pretendere una videochiamata ogni sera quando c'è distanza",
+      "text_pl": "Oczekiwanie wideorozmowy co wieczór, gdy jesteście daleko",
+      "text_fr": "Exiger un appel vidéo chaque soir quand vous êtes loin",
+      "text_ja": "離れてる日は毎晩ビデオ通話してほしい",
+      "text_nl": "Elke avond een videocall verwachten als jullie apart zijn"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Not telling your partner someone hit on you",
+      "text_tr": "Birinin sana asıldığını partnerine söylememek",
+      "text_es": "No contarle a tu pareja que alguien coqueteó contigo",
+      "text_pt": "Não contar pro seu amor que alguém deu em cima de você",
+      "text_de": "Deinem Schatz verschweigen, dass jemand dich angeflirtet hat",
+      "text_it": "Non dire al tuo amore che qualcuno ci ha provato con te",
+      "text_pl": "Przemilczenie przed drugą połówką, że ktoś cię podrywał",
+      "text_fr": "Ne pas dire à ta moitié que quelqu'un t'a fait du rentre-dedans",
+      "text_ja": "誰かに口説かれたことを恋人に言わない",
+      "text_nl": "Je partner niet vertellen dat iemand met je flirtte"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Telling your partner what not to wear",
+      "text_tr": "Partnerinin kıyafetine karışmak",
+      "text_es": "Decirle a tu pareja qué no ponerse",
+      "text_pt": "Dizer pro seu amor o que não vestir",
+      "text_de": "Bei der Kleidung deines Schatzes mitbestimmen",
+      "text_it": "Dire al tuo amore cosa non mettersi",
+      "text_pl": "Mówienie drugiej połówce, czego ma nie zakładać",
+      "text_fr": "Imposer à ta moitié des règles sur ses tenues",
+      "text_ja": "恋人の服装に口出しする",
+      "text_nl": "Je partner vertellen wat niet aan mag"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner grabbing coffee alone with your best friend",
+      "text_tr": "Partnerinin en yakın arkadaşınla baş başa kahve içmesi",
+      "text_es": "Que tu pareja tome un café a solas con tu mejor amistad",
+      "text_pt": "Seu amor tomar um café a sós com sua melhor amizade",
+      "text_de": "Dein Schatz geht allein mit deinem Bestie Kaffee trinken",
+      "text_it": "Il tuo amore che prende un caffè col tuo bestie, senza di te",
+      "text_pl": "Druga połówka na kawie sam na sam z twoją najbliższą osobą z paczki",
+      "text_fr": "Ta moitié en tête-à-tête au café avec ton BFF",
+      "text_ja": "恋人が自分の親友とふたりでお茶する",
+      "text_nl": "Je partner die met je beste maatje koffie gaat drinken, zonder jou"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner locking certain apps on their phone",
+      "text_tr": "Partnerinin bazı uygulamalara ayrı şifre koyması",
+      "text_es": "Que tu pareja bloquee algunas apps con contraseña",
+      "text_pt": "Seu amor colocar senha em alguns apps",
+      "text_de": "Dein Schatz sperrt manche Apps mit einem extra Code",
+      "text_it": "Il tuo amore che blocca alcune app con un codice",
+      "text_pl": "Druga połówka blokuje niektóre aplikacje hasłem",
+      "text_fr": "Ta moitié qui verrouille certaines applis avec un code",
+      "text_ja": "恋人が一部のアプリにロックをかけてる",
+      "text_nl": "Je partner die sommige apps apart vergrendelt"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Kissing on public transport",
+      "text_tr": "Toplu taşımada öpüşmek",
+      "text_es": "Besarse en el transporte público",
+      "text_pt": "Beijar no ônibus ou no metrô",
+      "text_de": "In Bus oder Bahn knutschen",
+      "text_it": "Baciarsi sui mezzi pubblici",
+      "text_pl": "Całowanie się w komunikacji miejskiej",
+      "text_fr": "S'embrasser dans les transports en commun",
+      "text_ja": "電車の中でキスする",
+      "text_nl": "Zoenen in het openbaar vervoer"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Making out in the cinema",
+      "text_tr": "Sinemada öpüşüp koklaşmak",
+      "text_es": "Comerse a besos en el cine",
+      "text_pt": "Dar uns amassos no cinema",
+      "text_de": "Im Kino rumknutschen",
+      "text_it": "Pomiciare al cinema",
+      "text_pl": "Migdalenie się w kinie",
+      "text_fr": "S'embrasser fougueusement au cinéma",
+      "text_ja": "映画館でイチャイチャする",
+      "text_nl": "Uitgebreid zoenen in de bioscoop"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sending your partner a cheeky selfie",
+      "text_tr": "Partnerine cesur bir selfie atmak",
+      "text_es": "Mandarle a tu pareja una selfie atrevida",
+      "text_pt": "Mandar uma selfie ousada pro seu amor",
+      "text_de": "Deinem Schatz ein freches Selfie schicken",
+      "text_it": "Mandare un selfie audace al tuo amore",
+      "text_pl": "Wysłanie drugiej połówce odważnego selfie",
+      "text_fr": "Envoyer un selfie coquin à ta moitié",
+      "text_ja": "恋人にちょっと大胆な自撮りを送る",
+      "text_nl": "Je partner een ondeugende selfie sturen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Flirting with each other in front of friends",
+      "text_tr": "Arkadaşların yanında birbirinizle flörtleşmek",
+      "text_es": "Coquetearse delante de los amigos",
+      "text_pt": "Ficar de flerte na frente dos amigos",
+      "text_de": "Vor Freunden miteinander flirten",
+      "text_it": "Flirtare tra voi davanti agli amici",
+      "text_pl": "Flirtowanie ze sobą przy znajomych",
+      "text_fr": "Se draguer devant les potes",
+      "text_ja": "友達の前でふたりでイチャつく",
+      "text_nl": "Met elkaar flirten waar vrienden bij zijn"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Kissing in front of your parents",
+      "text_tr": "Ailenin önünde öpüşmek",
+      "text_es": "Besarse delante de tus padres",
+      "text_pt": "Se beijar na frente dos seus pais",
+      "text_de": "Vor deinen Eltern küssen",
+      "text_it": "Baciarsi davanti ai tuoi genitori",
+      "text_pl": "Całowanie się przy rodzicach",
+      "text_fr": "S'embrasser devant tes parents",
+      "text_ja": "親の前でキスする",
+      "text_nl": "Zoenen waar je ouders bij zijn"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Using pet names in front of everyone",
+      "text_tr": "Herkesin önünde 'bebeğim', 'aşkım' demek",
+      "text_es": "Decirse «bebé» o «amor» delante de todos",
+      "text_pt": "Chamar de “mozão” na frente de todo mundo",
+      "text_de": "Vor allen „Schatzi“ und „Baby“ sagen",
+      "text_it": "Chiamarsi «amore» e «cucciolo» davanti a tutti",
+      "text_pl": "Mówienie „kotku” i „misiu” przy wszystkich",
+      "text_fr": "S'appeler « bébé » devant tout le monde",
+      "text_ja": "人前で甘いあだ名で呼び合う",
+      "text_nl": "Elkaar “schatje” noemen waar iedereen bij is"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Getting matching tattoos",
+      "text_tr": "Çift dövmesi yaptırmak",
+      "text_es": "Hacerse tatuajes a juego",
+      "text_pt": "Fazer tatuagem de casal",
+      "text_de": "Partner-Tattoos stechen lassen",
+      "text_it": "Farsi un tatuaggio di coppia",
+      "text_pl": "Tatuaże do pary",
+      "text_fr": "Se faire des tatouages assortis",
+      "text_ja": "おそろいのタトゥーを入れる",
+      "text_nl": "Bijpassende tattoos laten zetten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Pretending to be strangers meeting at a bar",
+      "text_tr": "Barda yabancıymış gibi tanışma oyunu oynamak",
+      "text_es": "Fingir en un bar que no se conocen",
+      "text_pt": "Brincar de se conhecer pela primeira vez num bar",
+      "text_de": "In einer Bar so tun, als würdet ihr euch nicht kennen",
+      "text_it": "Fare finta di non conoscersi in un bar",
+      "text_pl": "Udawanie w barze, że się nie znacie",
+      "text_fr": "Faire semblant de ne pas se connaître dans un bar",
+      "text_ja": "バーで初対面のふりをして口説き合う",
+      "text_nl": "In een bar doen alsof jullie elkaar niet kennen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "A visible hickey on your neck",
+      "text_tr": "Boynunda belli olan bir öpücük izi",
+      "text_es": "Un chupetón visible en el cuello",
+      "text_pt": "Um chupão aparecendo no pescoço",
+      "text_de": "Ein sichtbarer Knutschfleck am Hals",
+      "text_it": "Un succhiotto ben visibile sul collo",
+      "text_pl": "Widoczna malinka na szyi",
+      "text_fr": "Un suçon bien visible dans le cou",
+      "text_ja": "首にキスマークが見えてる",
+      "text_nl": "Een zichtbare zuigzoen in je nek"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Dancing in the street when your song comes on",
+      "text_tr": "Şarkınız çalınca sokakta dans etmek",
+      "text_es": "Bailar en la calle cuando suena su canción",
+      "text_pt": "Dançar na rua quando toca a música de vocês",
+      "text_de": "Auf der Straße tanzen, wenn euer Lied läuft",
+      "text_it": "Ballare per strada quando parte la vostra canzone",
+      "text_pl": "Taniec na ulicy, gdy leci wasza piosenka",
+      "text_fr": "Danser dans la rue quand votre chanson passe",
+      "text_ja": "ふたりの曲が流れたら道で踊る",
+      "text_nl": "Op straat dansen als jullie nummer voorbijkomt"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Leaving love notes in their lunchbox",
+      "text_tr": "Yemek kabına aşk notu bırakmak",
+      "text_es": "Dejar notitas de amor en su táper",
+      "text_pt": "Deixar bilhetinho de amor na marmita",
+      "text_de": "Liebeszettel in die Brotdose legen",
+      "text_it": "Lasciare bigliettini d'amore nel portapranzo",
+      "text_pl": "Liściki miłosne w pudełku na lunch",
+      "text_fr": "Glisser des mots doux dans sa gamelle",
+      "text_ja": "お弁当にラブレターを忍ばせる",
+      "text_nl": "Liefdesbriefjes in de lunchtrommel stoppen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Recreating your first kiss",
+      "text_tr": "İlk öpücüğünüzü yeniden canlandırmak",
+      "text_es": "Recrear el primer beso",
+      "text_pt": "Recriar o primeiro beijo de vocês",
+      "text_de": "Euren ersten Kuss nachspielen",
+      "text_it": "Rifare il vostro primo bacio",
+      "text_pl": "Odtworzenie waszego pierwszego pocałunku",
+      "text_fr": "Rejouer votre premier baiser",
+      "text_ja": "ふたりのファーストキスを再現する",
+      "text_nl": "Jullie eerste kus naspelen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Holding hands literally everywhere",
+      "text_tr": "Her yerde el ele yürümek",
+      "text_es": "Ir de la mano a todas partes",
+      "text_pt": "Andar de mãos dadas em todo lugar",
+      "text_de": "Wirklich überall Händchen halten",
+      "text_it": "Tenersi per mano ovunque",
+      "text_pl": "Trzymanie się za ręce dosłownie wszędzie",
+      "text_fr": "Se tenir la main absolument partout",
+      "text_ja": "どこでも手をつないで歩く",
+      "text_nl": "Echt overal hand in hand lopen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Posting a kissing photo on your story",
+      "text_tr": "Story'de öpüşme fotoğrafı paylaşmak",
+      "text_es": "Subir una foto de un beso a tu story",
+      "text_pt": "Postar foto de beijo no story",
+      "text_de": "Ein Kussfoto in die Story stellen",
+      "text_it": "Pubblicare nelle storie una foto mentre vi baciate",
+      "text_pl": "Wrzucenie zdjęcia z pocałunkiem na story",
+      "text_fr": "Poster une photo de bisou en story",
+      "text_ja": "キス写真をストーリーに載せる",
+      "text_nl": "Een kusfoto in je story zetten"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Wearing your partner's perfume when you miss them",
+      "text_tr": "Özleyince partnerinin parfümünü sıkmak",
+      "text_es": "Ponerte el perfume de tu pareja cuando la extrañas",
+      "text_pt": "Passar o perfume do seu amor quando bate saudade",
+      "text_de": "Das Parfum deines Schatzes auftragen, wenn die Sehnsucht kommt",
+      "text_it": "Mettere il profumo del tuo amore quando ti manca",
+      "text_pl": "Psikanie się perfumami drugiej połówki z tęsknoty",
+      "text_fr": "Mettre le parfum de ta moitié quand le manque se fait sentir",
+      "text_ja": "会えない日に恋人の香水をつける",
+      "text_nl": "Het parfum van je partner opdoen als je elkaar mist"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Sitting side by side, not across, at a restaurant",
+      "text_tr": "Restoranda karşılıklı değil, yan yana oturmak",
+      "text_es": "Sentarse al lado, no enfrente, en un restaurante",
+      "text_pt": "Sentar lado a lado, não de frente, no restaurante",
+      "text_de": "Im Restaurant nebeneinander statt gegenüber sitzen",
+      "text_it": "Al ristorante sedersi fianco a fianco, non di fronte",
+      "text_pl": "Siedzenie obok siebie, a nie naprzeciwko, w restauracji",
+      "text_fr": "S'asseoir côte à côte au resto, pas face à face",
+      "text_ja": "レストランで向かい合わせじゃなく隣に座る",
+      "text_nl": "In een restaurant naast elkaar zitten, niet tegenover"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Whispering something flirty in their ear in a crowd",
+      "text_tr": "Kalabalıkta kulağına flörtöz bir şey fısıldamak",
+      "text_es": "Susurrarle algo coqueto al oído entre la gente",
+      "text_pt": "Sussurrar algo safadinho no ouvido no meio de todo mundo",
+      "text_de": "In der Menge etwas Flirtiges ins Ohr flüstern",
+      "text_it": "Sussurrare qualcosa di malizioso all'orecchio in mezzo alla gente",
+      "text_pl": "Szeptanie czegoś zalotnego do ucha w tłumie",
+      "text_fr": "Chuchoter un truc coquin à l'oreille au milieu des gens",
+      "text_ja": "人混みで耳元に甘いことをささやく",
+      "text_nl": "In een menigte iets flirterigs in het oor fluisteren"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Dropping by your partner's work just for a kiss",
+      "text_tr": "Sırf bir öpücük için partnerinin iş yerine uğramak",
+      "text_es": "Pasar por el trabajo de tu pareja solo para darle un beso",
+      "text_pt": "Passar no trabalho do seu amor só pra dar um beijo",
+      "text_de": "Nur für einen Kuss bei deinem Schatz auf der Arbeit vorbeikommen",
+      "text_it": "Passare al lavoro del tuo amore solo per un bacio",
+      "text_pl": "Wpadnięcie do pracy drugiej połówki tylko po buziaka",
+      "text_fr": "Passer au boulot de ta moitié juste pour un bisou",
+      "text_ja": "キスのためだけに恋人の職場に寄る",
+      "text_nl": "Alleen voor een kus langs het werk van je partner gaan"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Wearing matching outfits on holiday",
+      "text_tr": "Tatilde aynı kıyafetleri giymek",
+      "text_es": "Vestirse a juego en vacaciones",
+      "text_pt": "Usar roupa combinando nas férias",
+      "text_de": "Im Urlaub Partnerlook tragen",
+      "text_it": "Indossare outfit coordinati in vacanza",
+      "text_pl": "Pasujące stroje na wakacjach",
+      "text_fr": "Porter des tenues assorties en vacances",
+      "text_ja": "旅行でペアルックする",
+      "text_nl": "Op vakantie in bijpassende outfits lopen"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Feeding each other in front of friends",
+      "text_tr": "Arkadaşların yanında birbirinize yemek yedirmek",
+      "text_es": "Darse de comer en la boca delante de los amigos",
+      "text_pt": "Dar comidinha na boca na frente dos amigos",
+      "text_de": "Euch vor Freunden gegenseitig füttern",
+      "text_it": "Imboccarsi a vicenda davanti agli amici",
+      "text_pl": "Karmienie się nawzajem przy znajomych",
+      "text_fr": "Se donner la becquée devant les potes",
+      "text_ja": "友達の前で「あーん」し合う",
+      "text_nl": "Elkaar voeren waar vrienden bij zijn"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Singing a love song to your partner at karaoke",
+      "text_tr": "Karaokede partnerine aşk şarkısı söylemek",
+      "text_es": "Cantarle una canción de amor a tu pareja en el karaoke",
+      "text_pt": "Cantar uma música romântica pro seu amor no karaokê",
+      "text_de": "Deinem Schatz beim Karaoke ein Liebeslied singen",
+      "text_it": "Dedicare una canzone d'amore alla tua dolce metà al karaoke",
+      "text_pl": "Śpiewanie drugiej połówce piosenki o miłości na karaoke",
+      "text_fr": "Chanter une chanson d'amour à ta moitié au karaoké",
+      "text_ja": "カラオケで恋人にラブソングを歌う",
+      "text_nl": "Je partner een liefdesliedje toezingen bij karaoke"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Shouting “I love you” in public",
+      "text_tr": "Herkesin içinde 'seni seviyorum' diye bağırmak",
+      "text_es": "Gritar «te quiero» en plena calle",
+      "text_pt": "Gritar “eu te amo” no meio da rua",
+      "text_de": "In der Öffentlichkeit „Ich liebe dich“ rufen",
+      "text_it": "Urlare «ti amo» in mezzo alla gente",
+      "text_pl": "Krzyczenie „kocham cię” przy ludziach",
+      "text_fr": "Crier « je t'aime » en pleine rue",
+      "text_ja": "人前で「大好き！」って叫ぶ",
+      "text_nl": "In het openbaar “ik hou van je” roepen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Having your partner's photo as your lock screen",
+      "text_tr": "Kilit ekranında partnerinin fotoğrafı olması",
+      "text_es": "Tener a tu pareja de fondo de pantalla",
+      "text_pt": "Ter foto do seu amor na tela de bloqueio",
+      "text_de": "Ein Foto von deinem Schatz als Sperrbildschirm",
+      "text_it": "Avere la foto del tuo amore come sfondo del telefono",
+      "text_pl": "Zdjęcie drugiej połówki na ekranie blokady",
+      "text_fr": "Avoir ta moitié en fond d'écran",
+      "text_ja": "ロック画面を恋人の写真にする",
+      "text_nl": "Een foto van je partner als vergrendelscherm"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Kissing in the morning before brushing your teeth",
+      "text_tr": "Sabah diş fırçalamadan öpüşmek",
+      "text_es": "Besarse por la mañana antes de lavarse los dientes",
+      "text_pt": "Beijar de manhã antes de escovar os dentes",
+      "text_de": "Morgens küssen, bevor die Zähne geputzt sind",
+      "text_it": "Baciarsi la mattina prima di lavarsi i denti",
+      "text_pl": "Poranny pocałunek przed myciem zębów",
+      "text_fr": "S'embrasser le matin avant de se brosser les dents",
+      "text_ja": "朝、歯みがき前にキスする",
+      "text_nl": "'s Ochtends zoenen vóór het tandenpoetsen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Saving your partner under a flirty nickname",
+      "text_tr": "Partnerini telefona flörtöz bir isimle kaydetmek",
+      "text_es": "Guardar a tu pareja en el móvil con un apodo pícaro",
+      "text_pt": "Salvar seu amor no celular com um apelido safadinho",
+      "text_de": "Deinen Schatz mit einem frechen Spitznamen einspeichern",
+      "text_it": "Salvare il tuo amore in rubrica con un nomignolo malizioso",
+      "text_pl": "Zapisanie drugiej połówki w kontaktach pod zalotną ksywką",
+      "text_fr": "Enregistrer ta moitié sous un surnom coquin",
+      "text_ja": "恋人の連絡先を甘いニックネームで登録する",
+      "text_nl": "Je partner opslaan onder een ondeugend koosnaampje"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Reading your partner a love letter out loud",
+      "text_tr": "Partnerine aşk mektubu yazıp yüksek sesle okumak",
+      "text_es": "Leerle en voz alta una carta de amor a tu pareja",
+      "text_pt": "Ler uma carta de amor em voz alta pro seu amor",
+      "text_de": "Deinem Schatz einen Liebesbrief laut vorlesen",
+      "text_it": "Leggere ad alta voce una lettera d'amore alla tua dolce metà",
+      "text_pl": "Czytanie drugiej połówce listu miłosnego na głos",
+      "text_fr": "Lire une lettre d'amour à voix haute à ta moitié",
+      "text_ja": "恋人にラブレターを読み上げる",
+      "text_nl": "Je partner een liefdesbrief voorlezen"
+    }
+  },
+  {
+    "category_id": "ok_nok_first",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Showing up at their door at midnight, unannounced",
+      "text_tr": "Gece yarısı habersizce kapısına gitmek",
+      "text_es": "Aparecer en su puerta a medianoche sin avisar",
+      "text_pt": "Aparecer na porta do seu amor à meia-noite sem avisar",
+      "text_de": "Um Mitternacht unangekündigt vor der Tür stehen",
+      "text_it": "Presentarsi alla porta a mezzanotte senza avvisare",
+      "text_pl": "Niezapowiedziana wizyta o północy",
+      "text_fr": "Débarquer à minuit sans prévenir",
+      "text_ja": "夜中に連絡なしで会いに行く",
+      "text_nl": "Om middernacht onaangekondigd voor de deur staan"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Gifting your partner homemade “kiss coupons”",
+      "text_tr": "Partnerine kendi yaptığın 'öpücük kuponları' hediye etmek",
+      "text_es": "Regalarle a tu pareja «cupones de besos» hechos a mano",
+      "text_pt": "Dar “vale-beijos” feitos à mão pro seu amor",
+      "text_de": "Deinem Schatz selbst gemachte „Kussgutscheine“ schenken",
+      "text_it": "Regalare al tuo amore dei «buoni bacio» fatti a mano",
+      "text_pl": "Ręcznie robione „bony na buziaki” dla drugiej połówki",
+      "text_fr": "Offrir à ta moitié des « bons pour un bisou » faits main",
+      "text_ja": "手作りの「キス券」をプレゼントする",
+      "text_nl": "Je partner zelfgemaakte “kusbonnen” geven"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Dressing up fancy for a dinner date at home",
+      "text_tr": "Evde yemek için bile şık giyinmek",
+      "text_es": "Ponerse elegante para una cena romántica en casa",
+      "text_pt": "Caprichar no visual pra um jantar romântico em casa",
+      "text_de": "Sich für ein Dinner zu Hause schick machen",
+      "text_it": "Mettersi in tiro per una cena romantica a casa",
+      "text_pl": "Strojenie się na romantyczną kolację w domu",
+      "text_fr": "Se mettre sur son trente-et-un pour un dîner à la maison",
+      "text_ja": "家ディナーのためにおしゃれする",
+      "text_nl": "Je mooi aankleden voor een etentje thuis"
+    }
+  },
+  {
+    "category_id": "ok_nok_long",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Ending an argument with a kiss",
+      "text_tr": "Tartışmayı öpüşerek bitirmek",
+      "text_es": "Terminar una discusión con un beso",
+      "text_pt": "Terminar uma briga com um beijo",
+      "text_de": "Einen Streit mit einem Kuss beenden",
+      "text_it": "Chiudere una discussione con un bacio",
+      "text_pl": "Kończenie kłótni pocałunkiem",
+      "text_fr": "Finir une dispute par un baiser",
+      "text_ja": "ケンカをキスで終わらせる",
+      "text_nl": "Een ruzie beëindigen met een kus"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Still using a gift from your ex",
+      "text_tr": "Eski sevgilinin hediyesini hâlâ kullanmak",
+      "text_es": "Seguir usando un regalo de tu ex",
+      "text_pt": "Ainda usar um presente de ex",
+      "text_de": "Ein Geschenk von deinem Ex noch benutzen",
+      "text_it": "Usare ancora un regalo del tuo ex",
+      "text_pl": "Wciąż używać prezentu od byłej miłości",
+      "text_fr": "Utiliser encore un cadeau de ton ex",
+      "text_ja": "元恋人からのプレゼントを今も使う",
+      "text_nl": "Nog steeds een cadeau van je ex gebruiken"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner working with their ex",
+      "text_tr": "Partnerinin eski sevgilisiyle aynı yerde çalışması",
+      "text_es": "Que tu pareja trabaje con su ex",
+      "text_pt": "Seu par trabalhar com o ex",
+      "text_de": "Dein Partner arbeitet mit seinem Ex zusammen",
+      "text_it": "Il tuo partner che lavora con il suo ex",
+      "text_pl": "Partner pracuje ze swoją byłą miłością",
+      "text_fr": "Ton partenaire qui travaille avec son ex",
+      "text_ja": "恋人が元恋人と同じ職場で働いている",
+      "text_nl": "Je partner die met zijn of haar ex samenwerkt"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Someone texting your partner “you up?” at 2am",
+      "text_tr": "Partnerine gece 2'de 'uyudun mu?' mesajı gelmesi",
+      "text_es": "Que alguien le escriba a tu pareja “¿estás despierto?” a las 2 a. m.",
+      "text_pt": "Alguém mandar “tá acordado?” pro seu par às 2h",
+      "text_de": "Jemand schreibt deinem Partner um 2 Uhr „Bist du noch wach?“",
+      "text_it": "Qualcuno che scrive al tuo partner “sei sveglio?” alle 2 di notte",
+      "text_pl": "Ktoś pisze do twojego partnera „śpisz?” o 2 w nocy",
+      "text_fr": "Quelqu'un qui écrit « tu dors ? » à ton partenaire à 2 h du matin",
+      "text_ja": "深夜2時に恋人へ「起きてる？」とメッセージが来る",
+      "text_nl": "Iemand die je partner om 2 uur 's nachts “ben je nog wakker?” stuurt"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner going on holiday with friends, without you",
+      "text_tr": "Partnerinin sensiz, arkadaşlarıyla tatile gitmesi",
+      "text_es": "Que tu pareja se vaya de vacaciones con amigos, sin ti",
+      "text_pt": "Seu par viajar com os amigos, sem você",
+      "text_de": "Dein Partner fährt ohne dich mit Freunden in den Urlaub",
+      "text_it": "Il tuo partner che va in vacanza con gli amici, senza di te",
+      "text_pl": "Partner jedzie na wakacje ze znajomymi, bez ciebie",
+      "text_fr": "Ton partenaire qui part en vacances avec ses amis, sans toi",
+      "text_ja": "恋人があなた抜きで友達と旅行に行く",
+      "text_nl": "Je partner die zonder jou met vrienden op vakantie gaat"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Keeping a dating app installed, just not using it",
+      "text_tr": "Tanışma uygulamasını kullanmasa da silmemek",
+      "text_es": "Tener una app de citas instalada, aunque no la uses",
+      "text_pt": "Manter um app de namoro instalado, mesmo sem usar",
+      "text_de": "Eine Dating-App installiert lassen, auch ohne sie zu nutzen",
+      "text_it": "Tenere un'app di incontri installata, anche senza usarla",
+      "text_pl": "Mieć zainstalowaną aplikację randkową, nawet jej nie używając",
+      "text_fr": "Garder une appli de rencontre installée, sans l'utiliser",
+      "text_ja": "使っていないマッチングアプリを消さずに残しておく",
+      "text_nl": "Een datingapp laten staan, ook al gebruik je hem niet"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Complimenting someone's looks in front of your partner",
+      "text_tr": "Partnerinin yanında başkasının görünüşünü övmek",
+      "text_es": "Elogiar el físico de alguien delante de tu pareja",
+      "text_pt": "Elogiar a aparência de alguém na frente do seu par",
+      "text_de": "Vor deinem Partner das Aussehen von jemand anderem loben",
+      "text_it": "Fare complimenti sull'aspetto di qualcuno davanti al partner",
+      "text_pl": "Chwalić czyjś wygląd przy partnerze",
+      "text_fr": "Complimenter le physique de quelqu'un devant ton partenaire",
+      "text_ja": "恋人の前で他の人の見た目を褒める",
+      "text_nl": "Iemands uiterlijk complimenteren waar je partner bij is"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Asking for your partner's social media passwords",
+      "text_tr": "Partnerinin sosyal medya şifrelerini istemek",
+      "text_es": "Pedirle a tu pareja sus contraseñas de redes sociales",
+      "text_pt": "Pedir as senhas das redes sociais do seu par",
+      "text_de": "Deinen Partner nach seinen Social-Media-Passwörtern fragen",
+      "text_it": "Chiedere al partner le password dei social",
+      "text_pl": "Prosić partnera o hasła do social mediów",
+      "text_fr": "Demander à ton partenaire ses mots de passe de réseaux sociaux",
+      "text_ja": "恋人にSNSのパスワードを聞く",
+      "text_nl": "Je partner om zijn of haar social-mediawachtwoorden vragen"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Checking who your partner just followed",
+      "text_tr": "Partnerinin yeni kimi takip ettiğine bakmak",
+      "text_es": "Mirar a quién acaba de seguir tu pareja",
+      "text_pt": "Olhar quem seu par acabou de seguir",
+      "text_de": "Nachsehen, wem dein Partner gerade gefolgt ist",
+      "text_it": "Controllare chi ha appena seguito il tuo partner",
+      "text_pl": "Sprawdzać, kogo partner właśnie zaobserwował",
+      "text_fr": "Regarder qui ton partenaire vient de suivre",
+      "text_ja": "恋人が最近誰をフォローしたかチェックする",
+      "text_nl": "Checken wie je partner net is gaan volgen"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Going to a party your ex will be at",
+      "text_tr": "Eski sevgilinin de olacağı bir partiye gitmek",
+      "text_es": "Ir a una fiesta donde va a estar tu ex",
+      "text_pt": "Ir a uma festa onde seu ex vai estar",
+      "text_de": "Auf eine Party gehen, auf der dein Ex sein wird",
+      "text_it": "Andare a una festa dove ci sarà il tuo ex",
+      "text_pl": "Iść na imprezę, na której będzie twoja była miłość",
+      "text_fr": "Aller à une soirée où ton ex sera là",
+      "text_ja": "元恋人も来るパーティーに行く",
+      "text_nl": "Naar een feest gaan waar je ex ook is"
+    }
+  },
+  {
+    "category_id": "ok_nok_lines",
+    "question_type": "choice",
+    "have_answers": false,
+    "texts": {
+      "text_en": "Your partner texting a friend for hours every day",
+      "text_tr": "Partnerinin bir arkadaşıyla her gün saatlerce mesajlaşması",
+      "text_es": "Que tu pareja chatee horas cada día con un amigo",
+      "text_pt": "Seu par trocar mensagens com um amigo por horas todo dia",
+      "text_de": "Dein Partner schreibt jeden Tag stundenlang mit jemandem",
+      "text_it": "Il tuo partner che chatta per ore ogni giorno con un amico",
+      "text_pl": "Partner codziennie godzinami pisze z jednym znajomym",
+      "text_fr": "Ton partenaire qui écrit à un ami pendant des heures chaque jour",
+      "text_ja": "恋人が毎日何時間も同じ友達とメッセージしている",
+      "text_nl": "Je partner die elke dag urenlang met een vriend appt"
+    }
+  }
+]
