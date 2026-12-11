@@ -49,6 +49,7 @@ import {
   CLIENT_FEATURE_TWO_TRUTHS,
   CLIENT_FEATURE_SCALE,
   CLIENT_FEATURE_DRAW,
+  CLIENT_FEATURE_OK_NOK,
   CLIENT_FEATURE_SCENARIO,
   DailyTopic,
 } from "./types.js";
@@ -212,6 +213,8 @@ import {
   scaleSubjectSeat,
   scoreScaleRound,
 } from "./utils/scale.js";
+import { OK_NOK_QUESTION_COUNT } from "./utils/okNok.js";
+import { recordOkNokAnswers } from "./services/okNokStats.js";
 import {
   buildDrawRounds,
   DRAW_TURNS,
@@ -604,6 +607,10 @@ const supportsScenario = (clientFeatures: unknown): boolean =>
   Array.isArray(clientFeatures) &&
   clientFeatures.includes(CLIENT_FEATURE_SCENARIO);
 
+const supportsOkNok = (clientFeatures: unknown): boolean =>
+  Array.isArray(clientFeatures) &&
+  clientFeatures.includes(CLIENT_FEATURE_OK_NOK);
+
 /** Everything a joining app said it can play, as a seat stores it. */
 const playerFeatures = (clientFeatures: unknown): PlayerFeatures => ({
   supportsTextQuestions: supportsTextQuestions(clientFeatures),
@@ -616,6 +623,7 @@ const playerFeatures = (clientFeatures: unknown): PlayerFeatures => ({
   supportsScale: supportsScale(clientFeatures),
   supportsDraw: supportsDraw(clientFeatures),
   supportsScenario: supportsScenario(clientFeatures),
+  supportsOkNok: supportsOkNok(clientFeatures),
 });
 
 captureConsoleErrors();
@@ -1419,6 +1427,13 @@ async function completeRound(
     isScored = outcome.isScored;
     // "Matched" for scale = the guess was spot on.
     isMatched = outcome.isMatched;
+  } else if (
+    snapshot.settings.mode === "ok_nok" &&
+    (answer1 === NO_ANSWER || answer2 === NO_ANSWER)
+  ) {
+    // A card someone let run out says nothing about the two of them.
+    isMatched = false;
+    isScored = false;
   } else if (answer1 === NO_ANSWER || answer2 === NO_ANSWER) {
     isMatched = false;
   } else if (isText) {
@@ -1502,7 +1517,14 @@ async function completeRound(
   const displayDuration = getResultDisplayDuration(room.settings, question);
   // Single phone: the players are side by side, so they move on when they're
   // done talking about it. A result that isn't shown (0 s) still moves on.
-  const manualAdvance = displayDuration > 0 && advancesManually(room);
+  // OK/NOK: the reveal flashes on the card and the next one follows by
+  // itself, on one phone too (no button between cards).
+  const manualAdvance =
+    displayDuration > 0 && room.settings.mode !== "ok_nok" && advancesManually(room);
+  const okNokStat =
+    room.settings.mode === "ok_nok"
+      ? await recordOkNokAnswers(question.id, Object.values(completed.answers))
+      : null;
   const percentage = getGamePercentage(room);
   // With the button, the app shows the next question the moment it's tapped
   // instead of waiting for "next-question" (which then only confirms it).
@@ -1517,6 +1539,7 @@ async function completeRound(
     ...(similarity !== undefined && { similarity }),
     ...(completed.lies && { lies: completed.lies }),
     ...(completed.drawReveal && { drawReveal: completed.drawReveal }),
+    ...(okNokStat && { okNokStat }),
     displayDuration,
     ...(manualAdvance && { manualAdvance: true }),
     ...(upcoming && {
@@ -2236,11 +2259,15 @@ io.on(
         console.error("❌ Error syncing recovered socket rooms:", error),
       );
       console.log(`🔁 User reconnected: ${socket.id} from IP: ${clientIP}`);
-      captureServerEvent(
-        "server_socket_recovered",
-        { appUserId: socket.data.appUserId, socketId: socket.id },
-        { transport: socket.conn.transport.name },
-      );
+      // PostHog budget: only recoveries back into a room are events.
+      const recoveredRooms = [...socket.rooms].filter((room) => room !== socket.id);
+      if (recoveredRooms.length > 0) {
+        captureServerEvent(
+          "server_socket_recovered",
+          { appUserId: socket.data.appUserId, socketId: socket.id },
+          { transport: socket.conn.transport.name, room_code: recoveredRooms[0] },
+        );
+      }
     } else {
       console.log(`✅ New user connected: ${socket.id} from IP: ${clientIP}`);
     }
@@ -2258,7 +2285,9 @@ io.on(
       if (lastDisconnect) {
         console.log(`📴 ${appUserId} on socket ${socket.id} is back: ${lastDisconnect}`);
         const info = (payload as { lastDisconnect?: Record<string, unknown> }).lastDisconnect;
-        captureServerEvent(
+        // A drop while the app was in the background is iOS suspending it
+        // (~93% of these): the log line is enough for those.
+        if (info?.backgrounded !== true) captureServerEvent(
           "server_client_reconnected",
           { appUserId, socketId: socket.id },
           {
@@ -2347,6 +2376,7 @@ io.on(
             supportsScale(clientFeatures),
             supportsDraw(clientFeatures),
             supportsScenario(clientFeatures),
+            supportsOkNok(clientFeatures),
           );
           socket.join(room.roomCode);
           await recordSeatOwner(socket, room.roomCode);
@@ -2436,6 +2466,7 @@ io.on(
               supportsScale(clientFeatures),
               supportsDraw(clientFeatures),
               supportsScenario(clientFeatures),
+              supportsOkNok(clientFeatures),
             ),
           );
 
@@ -2628,6 +2659,7 @@ io.on(
           const scale = categoryMode === "scale";
           const draw = categoryMode === "draw";
           const scenarioMode = categoryMode === "scenario";
+          const okNok = categoryMode === "ok_nok";
 
           // Older builds would show these questions as yes/no or multiple choice.
           const supportsMode = (p: Player) =>
@@ -2645,7 +2677,9 @@ io.on(
                         ? p.supportsDraw === true
                         : scenarioMode
                           ? p.supportsScenario === true
-                          : true;
+                          : okNok
+                            ? p.supportsOkNok === true
+                            : true;
           if (!room.players.every(supportsMode)) {
             // A "Soon" category's app build isn't in the stores yet, so there's
             // nothing to update to: newer apps say "coming soon" instead. Older
@@ -2833,7 +2867,9 @@ io.on(
                     ? SCALE_QUESTION_COUNT
                     : draw
                       ? DRAW_TURNS * 2
-                      : room.settings.totalQuestions,
+                      : okNok
+                        ? OK_NOK_QUESTION_COUNT
+                        : room.settings.totalQuestions,
             supabaseAdmin,
             {
               // Votes and rankings are picked, never typed; two_truths topics
@@ -2844,11 +2880,13 @@ io.on(
                 !twoTruths &&
                 !scale &&
                 !draw &&
+                !okNok &&
                 room.players.every((p) => p.supportsTextQuestions === true),
               appUserIds: await roomAppUserIds(room),
               rankable: rankIt,
               scalable: scale,
               drawable: draw,
+              yesNoOnly: okNok,
             },
           );
           // draw: words pair up into turns; where each word lands among its
@@ -3853,7 +3891,9 @@ io.on(
     // 8. On Disconnect
     socket.on("disconnect", (reason) => {
       const connectedSec = Math.round((Date.now() - socket.handshake.issued) / 1000);
-      captureServerEvent(
+      // PostHog budget: a socket outside any room (an idle app) going away
+      // is ~45% of these and tells nothing; room drops stay events.
+      if (roomsAtDisconnect.length > 0) captureServerEvent(
         "server_socket_disconnected",
         { appUserId: socket.data.appUserId, socketId: socket.id },
         {

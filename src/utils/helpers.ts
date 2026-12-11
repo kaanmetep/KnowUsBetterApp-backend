@@ -1,4 +1,5 @@
 import { Server, Socket } from "socket.io";
+import { OK_NOK_QUESTION_DURATION, OK_NOK_RESULT_DISPLAY_DURATION } from "./okNok.js";
 import {
   Category,
   GameMode,
@@ -493,6 +494,7 @@ export function getQuestionDuration(
   question: Question | null | undefined,
 ): number {
   if (settings.mode === "rank_it") return RANK_QUESTION_DURATION;
+  if (settings.mode === "ok_nok") return OK_NOK_QUESTION_DURATION;
   if (settings.mode === "scale") return SCALE_QUESTION_DURATION + readingSeconds(question);
   if (settings.mode === "draw") {
     return question?.drawIt?.phase === "guess" ? DRAW_GUESS_DURATION : DRAW_DRAW_DURATION;
@@ -530,6 +532,7 @@ export function getResultDisplayDuration(
   question: Question | null | undefined,
 ): number {
   if (settings.mode === "rank_it") return RANK_RESULT_DISPLAY_DURATION;
+  if (settings.mode === "ok_nok") return OK_NOK_RESULT_DISPLAY_DURATION;
   if (settings.mode === "scale") return SCALE_RESULT_DISPLAY_DURATION;
   // The answers wait for the AI read; the game finishes straight away.
   if (settings.mode === "scenario" || question?.scenario) return 0;

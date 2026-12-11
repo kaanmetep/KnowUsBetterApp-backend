@@ -14,6 +14,7 @@ const GAME_MODES: readonly GameMode[] = [
   "scale",
   "draw",
   "scenario",
+  "ok_nok",
 ];
 
 export type CategoryDifficulty = "hard" | "intimacy";

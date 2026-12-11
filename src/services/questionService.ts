@@ -9,6 +9,7 @@ import { LANGS, QuestionAnswers, QuestionTexts } from "../languages.js";
 import { AnswerKey, parseAnswerKey } from "../utils/trivia.js";
 import { isRankable, RANK_IT_MAX_ITEMS, RANK_IT_MIN_ITEMS } from "../utils/rankIt.js";
 import { isScaleQuestion } from "../utils/scale.js";
+import { isOkNokCard } from "../utils/okNok.js";
 import { isDrawWord } from "../utils/draw.js";
 
 // Raw `correct_answer` per question id. Answer keys don't change during a game
@@ -229,6 +230,8 @@ export async function fetchRandomQuestions(
     rankable?: boolean;
     scalable?: boolean;
     drawable?: boolean;
+    /** ok_nok: only yes/no rows (a card is one situation, OK or NOK). */
+    yesNoOnly?: boolean;
   } = {}
 ): Promise<Question[]> {
   if (!supabaseAdmin) {
@@ -320,7 +323,9 @@ export async function fetchRandomQuestions(
         ? shown.filter(isScaleQuestion)
         : options.drawable
           ? shown.filter(isDrawWord)
-          : shown;
+          : options.yesNoOnly
+            ? shown.filter(isOkNokCard)
+            : shown;
     if (options.rankable && candidates.length < shown.length) {
       console.warn(
         `⚠️ ${shown.length - candidates.length} question(s) in rank category ${category} don't have ${RANK_IT_MIN_ITEMS}-${RANK_IT_MAX_ITEMS} options and were skipped`

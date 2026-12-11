@@ -257,6 +257,21 @@ export async function assertValidCategory(input: QuestionInput): Promise<void> {
       );
     }
   }
+  if (rows[0].group_id === "ok_nok") {
+    // A card: one situation both players call OK or NOK (see utils/okNok).
+    if (
+      input.question_type !== "choice" ||
+      input.have_answers ||
+      input.correct_answer != null ||
+      input.match_weight != null
+    ) {
+      throw new AppError(
+        "OK/NOK cards are yes/no questions: no answers, correct_answer or match_weight",
+        400,
+        "VALIDATION_ERROR",
+      );
+    }
+  }
   if (rows[0].group_id === "scale") {
     if (
       input.question_type !== "choice" ||

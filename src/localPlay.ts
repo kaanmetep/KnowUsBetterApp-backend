@@ -38,6 +38,7 @@ export function makeLocalPartner(
     supportsScale: host.supportsScale,
     supportsDraw: host.supportsDraw,
     supportsScenario: host.supportsScenario,
+    supportsOkNok: host.supportsOkNok,
     localOf: host.id,
     ...(manualAdvance && { manualAdvance: true }),
   };
@@ -56,6 +57,7 @@ export type PlayerFeatures = Pick<
   | "supportsScale"
   | "supportsDraw"
   | "supportsScenario"
+  | "supportsOkNok"
 >;
 
 /**

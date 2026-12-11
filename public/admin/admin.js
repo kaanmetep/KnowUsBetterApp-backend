@@ -429,6 +429,10 @@
           : { cls: " warn", label: "⚠ Oyunda gösterilmez (tam 2 uç gerekli)" }
       : isTwoTruthsCategory(q.category_id)
         ? { cls: "", label: "Konu" }
+      : isOkNokCategory(q.category_id)
+        ? q.question_type === "choice" && !q.have_answers
+          ? { cls: "", label: "OK / NOK kartı" }
+          : { cls: " warn", label: "⚠ OK / NOK kartı cevapsız olmalı" }
         : q.question_type === "text"
           ? { cls: " text", label: "Yazılı cevap" }
           : q.have_answers
@@ -556,6 +560,13 @@
 
   function isTwoTruthsCategory(categoryId) {
     return state.categories.find((c) => c.id === categoryId)?.group_id === TWO_TRUTHS_GROUP;
+  }
+
+  // "OK mu, NOK mu?" cards: one situation, both players call OK or NOK. Saved
+  // as a plain yes/no question (no answers, no correct answer, no weight).
+  const OK_NOK_GROUP = "ok_nok";
+  function isOkNokCategory(categoryId) {
+    return state.categories.find((c) => c.id === categoryId)?.group_id === OK_NOK_GROUP;
   }
 
   // Decorations AI output tends to add: "1.", "-", flag emojis, "EN:",
@@ -749,7 +760,10 @@
     const scale = isScaleCategory(category);
     // Scale locks the form the same way Rank It does, with two options.
     const rank = isRankCategory(category) || scale;
-    const twoTruths = isTwoTruthsCategory(category);
+    const okNok = isOkNokCategory(category);
+    // Two Truths topics and OK/NOK cards are both a bare prompt: choice with
+    // no answers, no trivia, no weight.
+    const twoTruths = isTwoTruthsCategory(category) || okNok;
     const locked = isTriviaCategory(category);
     if (rank) {
       setTextQuestion(false);
@@ -766,11 +780,16 @@
     $("trivia-row").classList.toggle("hidden", rank || twoTruths);
     $("rank-note").classList.toggle("hidden", !rank || scale);
     $("scale-note").classList.toggle("hidden", !scale);
-    $("two-truths-note").classList.toggle("hidden", !twoTruths);
-    $("f-texts-label").textContent = twoTruths
+    $("two-truths-note").classList.toggle("hidden", !twoTruths || okNok);
+    $("ok-nok-note").classList.toggle("hidden", !okNok);
+    $("f-texts-label").textContent = okNok
+      ? `Kart · her satır bir dil: ${LANG_ORDER}`
+      : twoTruths
       ? `Konu · her satır bir dil: ${LANG_ORDER}`
       : `Soru · her satır bir dil: ${LANG_ORDER}`;
-    $("f-texts").placeholder = twoTruths
+    $("f-texts").placeholder = okNok
+      ? "Splitting the bill on a first date\nİlk buluşmada hesabı bölüşmek\nDividir la cuenta en la primera cita\nDividir a conta no primeiro encontro"
+      : twoTruths
       ? "Your childhood\nÇocukluğun\nTu infancia\nSua infância"
       : "What is your partner's favorite movie?\nPartnerinin en sevdiği film ne?\n¿Cuál es la película favorita de tu pareja?\nQual é o filme favorito do seu amor?";
     $("f-answers-label").textContent = scale
@@ -795,7 +814,7 @@
   // its game mode, and anything but these plays as see your match.
 
   const DEFAULT_MATCH_WEIGHT = 5;
-  const NON_MATCH_GROUPS = ["know_each_other", "who_knows_better", "who_is_more_likely", "rank_it", "two_truths", "scale"];
+  const NON_MATCH_GROUPS = ["know_each_other", "who_knows_better", "who_is_more_likely", "rank_it", "two_truths", "scale", "ok_nok"];
 
   function isMatchCategory(categoryId) {
     const category = state.categories.find((c) => c.id === categoryId);

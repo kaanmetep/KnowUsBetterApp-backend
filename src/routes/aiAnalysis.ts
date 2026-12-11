@@ -467,7 +467,8 @@ export function createAiAnalysisRouter({
         game.mode === "daily_analysis" ||
         game.mode === "two_truths" ||
         game.mode === "scale" ||
-        game.mode === "draw"
+        game.mode === "draw" ||
+        game.mode === "ok_nok"
       ) {
         res.status(400).json({
           error: "AI analysis isn't available for this game.",
@@ -579,7 +580,8 @@ export function createAiAnalysisRouter({
         game.mode === "daily_analysis" ||
         game.mode === "two_truths" ||
         game.mode === "scale" ||
-        game.mode === "draw"
+        game.mode === "draw" ||
+        game.mode === "ok_nok"
       ) {
         res.status(400).json({
           error: "AI analysis isn't available for this game.",
